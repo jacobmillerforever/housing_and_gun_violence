@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parcel / History</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/">PARCEL <span>/</span> HISTORY</a><span class="edition">CHICAGO · 2010—2025</span><button id="present" disabled>Presentation mode ↗</button></header>
+<div class="shell">
+<aside class="controls">
+  <div class="eyebrow">THE HISTORY BUILDER</div><h1>One place.<br>Sixteen years.<br>Different stories.</h1>
+  <p class="intro">Put the land, the records, and the models in the same frame.</p>
+  <form id="search-form"><label for="search">Find a parcel</label><div class="search-box"><input id="search" type="search" placeholder="Address or parcel number" autocomplete="off"><button aria-label="Search parcels">→</button></div></form>
+  <div id="search-status" class="hint" role="status">Search any parcel in the saved catalog.</div><div id="results"></div><button id="more" class="subtle" hidden>More results</button>
+  <div class="control-section"><div class="eyebrow">01 / IMAGERY</div><fieldset class="segmented"><legend class="sr-only">Image view</legend><label><input type="radio" name="view" value="wide" checked><span>Wide aerial</span></label><label><input type="radio" name="view" value="close"><span>Close crop</span></label></fieldset><label class="check"><input id="outline" type="checkbox" checked> Show parcel outline when available</label><p class="hint" id="image-coverage"></p></div>
+  <div class="control-section"><div class="eyebrow">02 / MODEL EVOLUTION</div><p class="hint">Select the saved models to compare their annual predictions.</p><div id="model-options"></div><div class="button-row"><button id="all-models" class="subtle">Select all</button><button id="no-models" class="subtle">Clear</button></div></div>
+  <div class="control-section"><div class="eyebrow">03 / YOUR PRESENTATION</div><label for="note">Presenter note <span class="optional">optional</span></label><textarea id="note" maxlength="220" rows="3" placeholder="What should your audience look for?"></textarea><label for="speed">Time per year</label><select id="speed"><option value="500">0.5 seconds</option><option value="1200" selected>1.2 seconds</option><option value="2000">2 seconds</option><option value="3000">3 seconds</option></select><button class="primary" id="export" disabled>Build GIF + shareable history ↓</button><p class="hint">Exports preserve your imagery choice, model rows, title, and note. The HTML plays offline.</p><div id="export-status" role="status" aria-live="polite"></div><div id="downloads"></div></div>
+</aside>
+<main>
+  <div id="notice" role="status" aria-live="polite">Choose a parcel to build its history.</div>
+  <section id="empty"><div class="empty-year">2010 → 2025</div><h2>A history you can inspect,<br>pause, and pass around.</h2><p>Start with an address or PIN. Compare administrative records with aerials, then trace how successive models classified the same land.</p><button class="example" data-query="2503 W FILLMORE ST">Try 2503 W Fillmore St →</button></section>
+  <div id="workspace" hidden>
+    <section class="identity"><div><div class="eyebrow">A PARCEL HISTORY</div><h2 id="address"></h2><p id="identity"></p></div><div class="year-label"><span id="big-year">2010</span><small>OF 16 YEARS</small></div></section>
+    <section class="playback"><button id="play">▶ Play</button><button id="previous" aria-label="Previous year">←</button><input id="year" aria-label="Selected year" type="range" min="0" max="15" value="0"><button id="next" aria-label="Next year">→</button><span id="position">01 / 16</span></section>
+    <section class="evidence-grid">
+      <figure class="aerial"><div class="image-stage"><img id="aerial" alt="Selected parcel aerial"><div id="image-message" role="status">Loading aerial…</div><span id="view-label" class="image-tag">WIDE AERIAL</span></div><figcaption><span id="image-date"></span><span id="geometry-note"></span></figcaption></figure>
+      <div class="records"><div class="section-title">WHAT THE RECORDS SAY <span id="record-year"></span></div>
+        <article class="record"><div class="record-label">ASSESSOR CLASS <span id="assessor-count"></span></div><div id="assessor"></div><p class="caveat">Tax classification ≠ observed physical condition.</p></article>
+        <article class="record"><div class="record-label">CMAP VACANCY</div><h3 id="cmap"></h3><p id="cmap-detail"></p><p class="caveat">Inventory snapshots only. Intervening years stay blank.</p></article>
+        <article class="record"><div class="record-label">PERMITS ISSUED THIS YEAR</div><h3 id="permit-count"></h3><div id="permits"></div><p class="caveat">Issue date ≠ completion. No matched record ≠ no activity. The two feeds can describe the same permit.</p></article>
+      </div>
+    </section>
+    <section class="comparison"><div class="section-heading"><div><div class="eyebrow">SAME PLACE / DIFFERENT MEASURES</div><h3>The sixteen-year record</h3></div><span class="hint">Click any year to inspect it</span></div><div class="table-scroll"><table id="timeline"><caption class="sr-only">Annual administrative observations and selected model predictions</caption></table></div><div id="legend" class="legend"></div><p class="hint">Binary rows show vacancy percent (50% threshold); not vacant does not mean housing. CMAP rows show predicted land-use codes, separately from observed inventories. Letters are physical site states. “?” means unscored. Versions differ in training data and eligibility.</p></section>
+    <aside id="presenter-note" class="presenter-note" hidden></aside>
+    <section class="limits"><div><div class="eyebrow">READ THE GAPS</div><h3>Records describe a place.<br>They do not fully observe it.</h3></div><div id="coverage"></div></section>
+    <details class="source-details"><summary>Model versions, source snapshots & interpretation</summary><div id="provenance"></div><ol id="method"></ol><details><summary>Full records for this year</summary><pre id="raw-year"></pre></details><details><summary>Undated permits and permits outside 2010–2025</summary><pre id="outside-window"></pre></details></details>
+  </div>
+</main>
+</div><script src="/app.js"></script></body></html>

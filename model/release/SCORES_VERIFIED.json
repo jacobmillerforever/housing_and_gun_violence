@@ -1,0 +1,15 @@
+{
+  "version": "V12",
+  "plots": 488506,
+  "years": 16,
+  "rows": 7816096,
+  "shards": 128,
+  "first_year": 2010,
+  "last_year": 2025,
+  "model_sha256": "40b952a5f74daedbdde795e841b9e1a8cb8e82ee323842279edfb3a292bbe7c8",
+  "cohort_sha256": "311092c53e2e8a3e5074769f45df2007e8259c76c8802b2d6c382193ab913598",
+  "histories_sha256": "81cad9c460a021f7467152d52cabbc8c1a3633e41692bcb5b1825c9ea6d06a27",
+  "parcel_year_file_sha256": "86ac48fd43b5fff58b6327fcec6e7ed500ee097e6e3cbdaff2f49918cc75ddd4",
+  "heldout_years_replayed": 6608,
+  "heldout_label_disagreements": 0
+}

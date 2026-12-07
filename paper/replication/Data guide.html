@@ -1,0 +1,1048 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data guide · Chicago housing construction and shootings</title><style>
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;color:#202b2c;background:white;font:16px/1.58 system-ui,-apple-system,'Segoe UI',sans-serif}
+.wrap{max-width:1390px;margin:auto;display:grid;grid-template-columns:265px minmax(0,920px);gap:clamp(28px,4vw,72px);padding:0 32px;align-items:start;justify-content:center}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:32px 12px 22px 0;border-right:1px solid #e0e5e4;font-size:13px}
+nav strong{display:block;color:#354a46;margin:10px 0 5px}nav a{display:block;padding:3px 8px 3px 0;text-decoration:none}
+main{min-width:0;padding:36px 0 90px}a{color:#11655a;text-decoration-thickness:1px;text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:2px solid #176853}
+h1,h2,h3{line-height:1.19;color:#183d37;scroll-margin-top:18px}h1{font:600 clamp(28px,3vw,41px)/1.13 Georgia,serif;letter-spacing:-.02em}
+h2{font-size:25px;margin:40px 0 14px;padding-top:14px;border-top:1px solid #cfdad6}h3{font-size:21px;margin:29px 0 10px}p{margin:10px 0 13px}
+.links{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:14px}.paperlink{font:400 12px/1.4 system-ui;color:#49766c;white-space:nowrap;padding-left:10px}
+.cell{margin:12px 0 20px}.sourcetoggle{border-left:2px solid #c9dcd7;padding:3px 0 3px 12px;margin:8px 0}.sourcetoggle summary,.install summary{width:fit-content;cursor:pointer;color:#196154;font-size:14px}
+.output{margin:8px 0 18px;overflow-x:auto}.outtext{font-family:inherit;white-space:pre-wrap;margin:9px 0}.output img{display:block;max-width:100%;height:auto;margin:0 auto}pre{font:13px/1.48 Consolas,monospace;overflow:auto;margin:0}code{font-family:Consolas,monospace}
+.highlight, .install pre{padding:12px;background:#f7f9f8;border-radius:3px;overflow:auto}
+table{border-collapse:collapse;width:auto;max-width:100%;font-size:14px;margin:12px 0 16px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #dde5e1;padding:5px 10px}th{font-weight:600;color:#1e443c}
+thead{background:#edf3f1}td,th{text-align:right}tbody th{text-align:left}nav .group{margin-top:17px;color:#354a46;font-weight:650}
+.guide td,.guide th,.prose td,.prose th{text-align:left;vertical-align:top}.guide td:first-child{min-width:148px}.guide h3{overflow-wrap:anywhere}
+.guide td code{overflow-wrap:anywhere}.guide .wide{overflow-x:auto}.guide h3 a{color:inherit}
+.install{padding:12px 17px;background:#f1f6f3;border-radius:4px;margin:18px 0}.sourcebtn{border:1px solid #b6c9c2;color:#275b4f;background:white;border-radius:4px;font:inherit;padding:3px 10px;cursor:pointer}
+.meta{font-size:13px;color:#50645e}nav details{margin-top:10px}nav summary{cursor:pointer}nav .exhibit{padding-left:7px}.note{padding:9px 15px;background:#fbf6e7;border-left:3px solid #b69843;margin:16px 0}
+@media(max-width:860px){.wrap{display:block;padding:0 18px}nav{position:static;max-height:220px;border:0;border-bottom:1px solid #ccd9d3;padding:10px 0}main{padding-top:15px}}
+@media print{.wrap{display:block}nav,.links,.sourcebtn,.paperlink,.install{display:none}main{padding:0}.output img{max-height:75vh}h2,h3{break-after:avoid}}
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body><div class="wrap"><nav aria-label="Contents"><strong>Data guide</strong><a href="Start%20here.html">← Replication notebook</a><a href="Paper.pdf">Open the paper (PDF)</a><div class="group"><a href="#data-Shooting-victims-neighborhoods-and-population">Shooting victims, neighborhoods, and population</a></div><a href="#data-shooting-victims-csv">shooting victims</a><a href="#data-street-blocks-csv">street blocks</a><a href="#data-community-areas-csv">community areas</a><a href="#data-census-blocks-2020-csv">census blocks 2020</a><a href="#data-block-group-population-csv">block group population</a><div class="group"><a href="#data-West-Wilcox-Street-map">West Wilcox Street map</a></div><a href="#data-wilcox-plots-csv">wilcox plots</a><a href="#data-wilcox-block-group-csv-and-wilcox-aerial-2025-png">wilcox block group</a><a href="#data-wilcox-demolition-permits-csv">wilcox demolition permits</a><div class="group"><a href="#data-Citywide-2025-vacancy-and-ownership">Citywide 2025 vacancy and ownership</a></div><a href="#data-vacancy-roster-2025-csv">vacancy roster 2025</a><a href="#data-vacant-plot-locations-csv">vacant plot locations</a><a href="#data-ownership-records-2025-csv">ownership records 2025</a><div class="group"><a href="#data-Plot-histories-assessor-records-and-validation">Plot histories, assessor records and validation</a></div><a href="#data-plot-screen-2010-csv-and-plot-histories-csv">plot screen 2010</a><a href="#data-site-state-codes-csv">site state codes</a><a href="#data-illustrated-plots-csv-and-aerials">illustrated plots</a><a href="#data-model-split-csv-and-held-out-labels-csv">model split</a><a href="#data-vacancy-comparison-2023-csv-tax-accounts-2023-csv-and-tax-class-codes-csv">vacancy comparison 2023</a><a href="#data-vacant-acreage-2023-csv">vacant acreage 2023</a><div class="group"><a href="#data-Plot-locations-census-geography-and-neighborhood-characteristics">Plot locations, census geography and neighborhood characteristics</a></div><a href="#data-plot-geography-csv">plot geography</a><a href="#data-block-groups-csv">block groups</a><a href="#data-census-blocks-2010-csv">census blocks 2010</a><a href="#data-housing-permits-csv">housing permits</a><a href="#data-block-group-maps-csv">block group maps</a><a href="#data-police-districts-csv">police districts</a><div class="group"><a href="#data-2010-assessment-records-and-parcel-areas">2010 assessment records and parcel areas</a></div><a href="#data-home-assessments-2010-csv">home assessments 2010</a><a href="#data-home-footprints-2010-csv">home footprints 2010</a><a href="#data-vacant-assessments-2010-csv">vacant assessments 2010</a><div class="group"><a href="#data-Public-sales-of-first-year-construction-plots">Public sales of first-year construction plots</a></div><a href="#data-first-year-construction-parcels-csv">first year construction parcels</a><a href="#data-city-land-records-csv">city land records</a><a href="#data-public-seller-deeds-csv">public seller deeds</a><div class="group"><a href="#data-Shared-boundaries-for-the-spillover-analysis">Shared boundaries for the spillover analysis</a></div><a href="#data-neighbor-edges-csv">neighbor edges</a><div class="group"><a href="#data-Published-historical-comparisons">Published historical comparisons</a></div><a href="#data-historical-murder-rates-csv">historical murder rates</a><a href="#data-new-york-housing-plan-csv">new york housing plan</a></nav><main class="guide"><h1>Data guide</h1>
+<p>Read the data used in a figure alongside its calculation. Each entry below identifies the source, the row represented by one observation, the author's preparation, and the meaning of the columns and codes. Click a filename to open its packaged CSV or image. When importing a CSV in a spreadsheet, set parcel numbers and Census identifiers to <strong>Text</strong> to keep leading zeros.</p>
+<p><strong>Three units recur throughout.</strong> A plot is a fixed site that can contain several assessor parcels. A block group is a Census neighborhood unit. A community area is one of Chicago's 77 named areas. One shooting case can include several victims. Figure 1 counts victims, and the event study counts cases.</p>
+<p><strong>Two samples of land serve different questions.</strong> The annual histories follow plots qualifying in 2010. The 2025 ownership maps also include plots qualifying in a later CMAP inventory and apply the railroad screen. Their 2025 vacancy totals therefore use different denominators.</p>
+<h2 id="data-Shooting-victims-neighborhoods-and-population">Shooting victims, neighborhoods, and population</h2>
+<h3 id="data-shooting-victims-csv"><code><a href="data/shooting_victims.csv">shooting_victims.csv</a></code></h3>
+<p>One row per gunshot-injury victim reported in Chicago in 2010–2025 (49,119 rows). This extract keeps the original police case and victim identifiers. Dates and coordinates are parsed from the Chicago Police Department’s archived September 2026 release. The geographic assignments and street matching are the author’s work. A single case can have several victim rows. <a href="https://data.cityofchicago.org/d/gumc-mgzr">CPD victim records</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>victim_id</code></td>
+<td>Original CPD <code>UNIQUE_ID</code>, a text identifier for one victim record.</td>
+</tr>
+<tr>
+<td><code>case_number</code></td>
+<td>Original CPD case identifier shared by victims of one incident.</td>
+</tr>
+<tr>
+<td><code>event_time</code></td>
+<td>CPD event date and local time. The earliest event for a case determines the incident year.</td>
+</tr>
+<tr>
+<td><code>source_row</code></td>
+<td>Original source row number used to break ties among valid coordinates recorded at the same time.</td>
+</tr>
+<tr>
+<td><code>latitude</code>, <code>longitude</code></td>
+<td>CPD-supplied coordinates in decimal degrees. Police displace locations to protect privacy. A blank denotes a missing coordinate.</td>
+</tr>
+<tr>
+<td><code>valid_coordinate</code></td>
+<td>True if the source processing accepted the coordinate pair; False for a missing or invalid location. A valid point can fall outside the study roster.</td>
+</tr>
+<tr>
+<td><code>block_group</code></td>
+<td>Author’s spatial match of this victim record’s valid location to the 2020 TIGER/Line polygon in the study roster. Twelve-digit GEOID, blank if unassigned. The lower GEOID resolves an exact boundary tie. For incidents, select the first valid location and then use its block group, keeping a blank if that location lies outside the roster.</td>
+</tr>
+<tr>
+<td><code>community_area</code></td>
+<td>Author’s spatial match of the displaced point to a Chicago community area, numbered 1–77. Blank for the 83 unassigned victim records. Find the full code-to-name key in <code>community_areas.csv</code>.</td>
+</tr>
+<tr>
+<td><code>reported_block</code></td>
+<td>Original CPD block-level street address text (<code>BLOCK</code>).</td>
+</tr>
+<tr>
+<td><code>street_block</code></td>
+<td>Author’s matched street hundred-block identifier. Blank when the address cannot be matched, the reference geometry is ambiguous, or the coordinates conflict with the address. Join to <code>street_blocks.csv</code>.</td>
+</tr>
+<tr>
+<td><code>primary_included</code></td>
+<td>True for all rows in this fixed extract. The victim outcome retains reported victims on hospital blocks. The street-ranking calculation separately screens hospital blocks.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-street-blocks-csv"><code><a href="data/street_blocks.csv">street_blocks.csv</a></code></h3>
+<p>One row per street hundred-block in the project’s Chicago street reference (36,685 rows). The full roster includes blocks with zero shooting victims, which matter for percentile ranks. <code>street_block</code> is the canonical zero-padded hundred plus direction, name and street type. <code>hospital_evidence</code> is empty for eligible blocks. “Hospital address reference” means a hospital operating during 2020–2024 matched this block; “CPD hospital location, 2020–2024” means a CPD record carried a hospital location label. Both descriptions can occur together. Entries come from the project’s hospital crosswalk and CPD location descriptions. Fifty-four blocks have at least one flag.</p>
+<h3 id="data-community-areas-csv"><code><a href="data/community_areas.csv">community_areas.csv</a></code></h3>
+<p>One row per official Chicago community area. <code>community_area</code> is the City’s integer code (1–77) and <code>community_name</code> gives its full name. <code>boundary_wkt</code> is its polygon or multipolygon in well-known text, projected to NAD83 / Illinois East, US survey feet (EPSG:3435). Display outlines have a six-foot simplification tolerance. Geographic assignments used the original polygons. Source: City of Chicago community area boundaries, September 2026 extract.</p>
+<h3 id="data-census-blocks-2020-csv"><code><a href="data/census_blocks_2020.csv">census_blocks_2020.csv</a></code></h3>
+<p>One row per 2020 Census block in the study’s 2,167 block groups, including blocks with zero population. <code>block_geoid</code> is the Census’s 15-digit identifier (the first 12 digits are the 2020 block group). <code>population</code> is the raw 2020 Census block count, <code>POP100</code>, in people. <code>community_area</code> is the author’s assignment of the Census internal point to a Chicago community area (1–77, with 0 outside). These rows calculate the population weights in Figure 1 and the number of census blocks in each group. <a href="https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/Tracts_Blocks/MapServer/2">2020 Census blocks</a></p>
+<h3 id="data-block-group-population-csv"><code><a href="data/block_group_population.csv">block_group_population.csv</a></code></h3>
+<p>One row per 2020 study block group. <code>block_group</code> is its 12-digit Census GEOID. Each column from <code>population_2010</code> through <code>population_2025</code> gives the project’s estimated resident population, in people, for the year in the header. These are the population columns of the archived project file <code>chicago_block_group_population_and_housing_2010_2025.csv</code>. The upstream estimation files for that series were unavailable in the source project. The notebook starts from those estimates and shows the entire allocation to community areas.</p>
+<h2 id="data-West-Wilcox-Street-map">West Wilcox Street map</h2>
+<h3 id="data-wilcox-plots-csv"><code><a href="data/wilcox_plots.csv">wilcox_plots.csv</a></code></h3>
+<p>One row per fixed-cohort plot assigned to 2020 census block group 170312607001. The map combines the fixed-cohort footprint with the 2025 county tax roll and DePaul certificate match. For this block group, every plot links to one distinct tax account. <a href="https://datacatalog.cookcountyil.gov/d/vgzx-68gb">Cook County exempt parcels</a> · <a href="https://datacatalog.cookcountyil.gov/d/3723-97qp">Cook County parcel addresses</a> · <a href="https://www.arcgis.com/home/item.html?id=32e072b995314adeb0d14ac71af65ec8">December 2025 certificate list</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plot_id</code></td>
+<td>Research plot identifier. Look up the 16 annual land-use labels in <code>plot_histories.csv</code>.</td>
+</tr>
+<tr>
+<td><code>pin</code></td>
+<td>Fourteen-digit 2025 property index number identifying the linked county tax account. Read as text.</td>
+</tr>
+<tr>
+<td><code>public_owner_on_2025_roll</code></td>
+<td>Author’s match of exemption and mailing roll names: <code>city</code> = City of Chicago; <code>county</code> = Cook County or its Land Bank; blank = neither identified. All Wilcox public matches agree across the two rolls.</td>
+</tr>
+<tr>
+<td><code>forfeited_certificate_dec_2025</code></td>
+<td>True if the PIN appears in DePaul’s December 2025 forfeited-certificate file, otherwise False.</td>
+</tr>
+<tr>
+<td><code>owner_address_name</code></td>
+<td>Cook County Assessor’s 2025 mailing-roll owner or taxpayer name. Generic entries include <code>TAXPAYER OF</code>. A blank means no listed mailing name.</td>
+</tr>
+<tr>
+<td><code>boundary_wkt</code></td>
+<td>Research plot polygon clipped to the block group. Well-known text in EPSG:3435 (US survey feet).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-wilcox-block-group-csv-and-wilcox-aerial-2025-png"><code><a href="data/wilcox_block_group.csv">wilcox_block_group.csv</a></code> and <code><a href="data/wilcox_aerial_2025.png">wilcox_aerial_2025.png</a></code></h3>
+<p>The one-row geometry file contains <code>block_group_geoid</code> (the 12-digit 2020 Census identifier), <code>aland_m2</code> (Census land area in square meters), and <code>boundary_wkt</code> (projected Census polygon in EPSG:3435). <code>address_x_ft</code> and <code>address_y_ft</code> locate 4000 W Wilcox Street in the same projection, using the 2025 county assessor address matched to its parcel point. The PNG is the county’s archived 2025 aerial for a rectangle around the block group, with no plot or incident overlays. Its lower-left corner is (1,148,310, 1,898,600) and its upper-right corner is (1,149,846, 1,899,790), in projected US survey feet. The 1,536 × 1,190 image covers one square foot per pixel. <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2020.html">Census TIGER/Line</a> · <a href="https://gis.cookcountyil.gov/imagery/rest/services/CookOrtho2025/ImageServer">Cook County aerial imagery</a></p>
+<h3 id="data-wilcox-demolition-permits-csv"><code><a href="data/wilcox_demolition_permits.csv">wilcox_demolition_permits.csv</a></code></h3>
+<p>One row for each of the 21 Wilcox plots with housing in 2010 that became vacant and remained vacant through 2025. The archived City wrecking/demolition file matched 15 plots at the exact same-year county situs address and another five after removing the apartment suffix. Every matched building address identified a single ground PIN citywide in the permit year, and every permit was issued in the year of the first vacant image or the preceding year. Two corresponding permits also appeared in the county’s parcel-linked municipal permit reports. <a href="https://data.cityofchicago.org/d/ydr8-5enu">Chicago building permits</a> · <a href="https://datacatalog.cookcountyil.gov/d/3723-97qp">Cook County parcel addresses</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plot_id</code>, <code>pin10</code></td>
+<td>Research plot identifier and its 10-digit county ground PIN.</td>
+</tr>
+<tr>
+<td><code>assessor_address</code></td>
+<td>County situs (property) address, including the apartment suffix if present.</td>
+</tr>
+<tr>
+<td><code>city_permit</code>, <code>city_address</code>, <code>city_issue_date</code></td>
+<td>City wrecking/demolition permit number, work address, and date of issuance. Blank when the search found no matching permit for 2010–2025.</td>
+</tr>
+<tr>
+<td><code>work_description</code></td>
+<td>Original City permit description.</td>
+</tr>
+<tr>
+<td><code>description_class</code></td>
+<td>Project coding of the permit text. <code>residential demolition</code> means the description identifies housing; <code>ambiguous demolition</code> means demolition is explicit but the building use was unresolved by the text screen. Blank for an unmatched plot.</td>
+</tr>
+<tr>
+<td><code>county_reported_permit</code></td>
+<td>Corresponding local permit number in the Cook County Assessor’s PIN-linked municipal reports, when present. The City’s leading <code>B</code> does not appear in the county’s number.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-Citywide-2025-vacancy-and-ownership">Citywide 2025 vacancy and ownership</h2>
+<h3 id="data-vacancy-roster-2025-csv"><code><a href="data/vacancy_roster_2025.csv">vacancy_roster_2025.csv</a></code></h3>
+<p>One row per research plot qualifying in at least one of five land-use inventories, before the final railroad exclusion (498,836 rows). Flags and physical-use labels are author-produced. <a href="https://cmap.illinois.gov/data/land-use/">CMAP land-use inventories</a> · <a href="https://datacatalog.cookcountyil.gov/d/nj4t-kc8j">Cook County parcel universe</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plot_id</code></td>
+<td>Fixed research plot identifier. Plots qualifying after 2010 can appear here even if absent from the event-study cohort.</td>
+</tr>
+<tr>
+<td><code>cmap_2010</code>, <code>cmap_2013</code>, <code>cmap_2015</code>, <code>cmap_2020</code>, <code>cmap_2023</code></td>
+<td>For the named inventory, 1 means the plot passed the project’s dated-geometry and coverage checks and at least half of its area qualified as residential or vacant residential. 0 means it failed at least one requirement. The screen includes residential CMAP codes 1111, 1112, 1130, 1140, 1151 and 4110 (vacant residential). It requires at least 99% known area and rejects overlaps above 100.1% and held geometries.</td>
+</tr>
+<tr>
+<td><code>rail_excluded</code></td>
+<td>1 = railroad site removed from this exhibit; 0 = retained. The project screened 2025 railroad assessments and overlaps, CMAP transportation and railroad designations, previously reviewed sites, and operator names. It visually reviewed ambiguous candidates.</td>
+</tr>
+<tr>
+<td><code>state_2025</code></td>
+<td>Physical use assigned by the author’s 2010–2025 sequence classifier. The existing model also scored plots added by later inventories. R = residential building; N = identifiable nonresidential building; B = building of unknown use; C = construction or demolition; A = accessory structure only; Y = side yard; O = other active open land; V = unused vacant land. The broad sample applies the railroad exclusion after scoring.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-vacant-plot-locations-csv"><code><a href="data/vacant_plot_locations.csv">vacant_plot_locations.csv</a></code></h3>
+<p>One row per unused vacant plot in the five-inventory 2025 sample. <code>plot_id</code> joins to the roster and ownership records. <code>community_area</code> gives the containing area (1–77, see <code>community_areas.csv</code>). <code>x_ft</code> and <code>y_ft</code> are the coordinates in US survey feet (EPSG:3435) of a point inside the analysis plot’s 2025 footprint. <code>plot_area_sqft</code> is the footprint area in square feet, used to rank vacant plots by size. The footprints are the author’s assembled Cook County parcel boundaries. Where an exact-year footprint was unavailable, the original analysis used its available reference geometry.</p>
+<h3 id="data-ownership-records-2025-csv"><code><a href="data/ownership_records_2025.csv">ownership_records_2025.csv</a></code></h3>
+<p>One row per linked account and historical plot-member combination on a vacant plot. Several accounts can belong to a plot. Retired parcel identifiers were bridged to successors when 2025 parcel polygons covered their historical footprint. The county name fields below retain the upper-case normalized text used by the project. A vertical bar separates distinct names found for the same PIN and source. Blank text denotes an unavailable field. The notebook shows how conflicting evidence is reconciled. <a href="https://data.cityofchicago.org/d/aksk-kvfp">City land inventory</a> · <a href="https://datacatalog.cookcountyil.gov/d/vgzx-68gb">Assessor exempt parcels</a> · <a href="https://datacatalog.cookcountyil.gov/d/3723-97qp">Assessor mailing records</a> · <a href="https://datacatalog.cookcountyil.gov/d/wvhk-k5uv">Assessor sales</a> · <a href="https://www.arcgis.com/home/item.html?id=32e072b995314adeb0d14ac71af65ec8">DePaul forfeited certificates</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plot_id</code></td>
+<td>Research plot to which the account evidence is assigned.</td>
+</tr>
+<tr>
+<td><code>original_pin10</code>, <code>pin10</code></td>
+<td>Original 10-digit ground-parcel identifier and the 10-digit identifier used for the 2025 match. They can differ after a parcel was divided or combined.</td>
+</tr>
+<tr>
+<td><code>tax_pin</code></td>
+<td>Fourteen-digit 2025 county tax-account identifier, blank if no current account could be matched. Read PINs as text.</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>Name on the 2025 property-tax exemption roll. A taxable account commonly has no exempt name.</td>
+</tr>
+<tr>
+<td><code>owner_address_name</code></td>
+<td>Name on the 2025 parcel mailing roll. It can name a private owner, agency, or generic taxpayer.</td>
+</tr>
+<tr>
+<td><code>last_buyer</code>, <code>last_deed</code></td>
+<td>Buyer name(s) and sale date on the latest dated sale through December 31, 2025. The exhibit uses a sale to fill a missing roll classification only if that sale occurred in 2025.</td>
+</tr>
+<tr>
+<td><code>owner_name_type</code>, <code>owner_address_name_type</code>, <code>last_buyer_type</code></td>
+<td>Author-coded owner type for the adjacent source name: <code>city</code> = City of Chicago or recognized city department; <code>county</code> = Cook County or Land Bank; <code>other_public</code> = another identified public body, including CHA; <code>unknown</code> = missing, generic, or ambiguous name; <code>private</code> = other named person or organization. Source text alongside each code permits hand review. For the top-100 calculation, <code>CHICAGO HSING AUTHORTI</code> is the abbreviated exempt-roll name for CHA.</td>
+</tr>
+<tr>
+<td><code>city_inventory_2025</code></td>
+<td>True if a linked City-Owned Land Inventory record showed city ownership on December 31, 2025 (acquired by that date and still held).</td>
+</tr>
+<tr>
+<td><code>certificate_dec_2025</code></td>
+<td>True if this account appeared in the December 2025 forfeited-tax-certificate list. A certificate is a tax claim. Public ownership is assigned before certificate status.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-Plot-histories-assessor-records-and-validation">Plot histories, assessor records and validation</h2>
+<h3 id="data-plot-screen-2010-csv-and-plot-histories-csv"><code><a href="data/plot_screen_2010.csv">plot_screen_2010.csv</a></code> and <code><a href="data/plot_histories.csv">plot_histories.csv</a></code></h3>
+<p><strong>Population.</strong> The screen contains 523,200 candidate research plots from the project's broad Chicago roster. It includes the candidates subsequently excluded. The histories contain the 488,506 plots that pass the 2010 screen. The notebook reconstructs the selection and checks the identifiers against the histories. Each annual observation concerns land use on the entire research plot. A multiunit building contributes one plot.</p>
+<p><strong>Construction.</strong> The author grouped adjoining parcels that were linked by the assessor in the same tax year. Grouping allowed gaps of up to two feet and rejected overlaps above 10% of the smaller parcel’s area. Plot membership stays fixed. The author overlaid each dated 2010 plot with the 2010 CMAP inventory. The columns below are shares of total plot area, measured on a 0–1 scale. Overlapping inventory polygons can produce sums slightly above 1. Source snapshots are <code>homework_cmap2010_v1/cmap_observed_2010.parquet</code> and <code>site-state-v12/parcel_histories_2010_2025.parquet</code>. <a href="https://cmap.illinois.gov/data/land-use/">CMAP inventories</a> · <a href="https://gis.cookcountyil.gov/traditional/rest/services/parcelHistorical/MapServer">Historical parcel boundaries</a> · <a href="https://datacatalog.cookcountyil.gov/d/nj4t-kc8j">Assessor parcel universe</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both</td>
+<td><code>plot_id</code></td>
+<td>Author-assigned stable research plot identifier. Use it to join plot records.</td>
+</tr>
+<tr>
+<td>Screen</td>
+<td><code>has_boundary</code></td>
+<td>True if a dated 2010 research-plot footprint was available.</td>
+</tr>
+<tr>
+<td>Screen</td>
+<td><code>boundary_hold</code></td>
+<td>True if the project's geographic quality checks withheld the footprint from the analysis.</td>
+</tr>
+<tr>
+<td>Screen</td>
+<td><code>covered</code></td>
+<td>Sum of CMAP polygon overlap shares, including unknown use.</td>
+</tr>
+<tr>
+<td>Screen</td>
+<td><code>unknown</code></td>
+<td>Share coded 9999 (unknown). Subtract it from covered to obtain known coverage.</td>
+</tr>
+<tr>
+<td>Screen</td>
+<td><code>qualifying</code></td>
+<td>Combined share in codes 1111, 1112, 1130, 1140, 1151 and 4110.</td>
+</tr>
+<tr>
+<td>Histories</td>
+<td><code>2010</code> through <code>2025</code></td>
+<td>One column per calendar year. Each cell holds one of the eight final V12 state codes. All 16 years are present on every row.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Annual labels.</strong> The author manually reviewed plot histories. The model used annual aerials at two scales and information from county property records and permits. CMAP supplied additional land-use training labels. A second model scored changes between years. The author combined these scores to assign one sequence to each plot, without replacing the final predictions with human labels. The notebook reads the released sequences and dates transitions directly. <a href="https://gis.cookcountyil.gov/imagery/rest/services">Cook County annual aerials</a> · <a href="https://data.cityofchicago.org/d/ydr8-5enu">City building permits</a> · <a href="https://datacatalog.cookcountyil.gov/d/6yjf-dfxs">County permit records</a></p>
+<h3 id="data-site-state-codes-csv"><code><a href="data/site_state_codes.csv">site_state_codes.csv</a></code></h3>
+<p>This code table defines every land-use label in the histories, manual reviews and test predictions. <code>code</code> is the one-letter value, <code>name</code> is its display label, and <code>definition</code> states the physical-use criterion. R = residential, V = unused vacant, C = construction or demolition, N = nonresidential building, B = building of unknown use, A = accessory structure only, Y = side yard, and O = other active open land. Table 3 adds N and B together under “Other buildings.”</p>
+<h3 id="data-illustrated-plots-csv-and-aerials"><code><a href="data/illustrated_plots.csv">illustrated_plots.csv</a></code> and <code><a href="data/aerials/">aerials/</a></code></h3>
+<p>Eleven plot-year observations supply the three Hamlin photographs in Figure 4 and the eight examples in Table 8. Each PNG contains only the aerial view and outlined boundary. The author cropped the original wide Cook County GIS photograph and used its registered plot mask to draw the yellow outline. All Hamlin years use the same view. The CSV aligns those images to the original manual review, model or county records. The notebook assembles the exhibit and shows the assessor fields separately. <a href="https://gis.cookcountyil.gov/imagery/rest/services">Cook County aerials</a> · <a href="https://datacatalog.cookcountyil.gov/d/uzyt-m557">Certified assessments</a> · <a href="https://datacatalog.cookcountyil.gov/d/x54s-btds">Building characteristics</a> · <a href="https://data.cityofchicago.org/d/aksk-kvfp">City land inventory</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td>Name of the corresponding PNG inside <code>aerials/</code>.</td>
+</tr>
+<tr>
+<td><code>plot_id</code>, <code>address</code>, <code>year</code></td>
+<td>Research-plot key, street address from the review record, and calendar year of the aerial and assessment.</td>
+</tr>
+<tr>
+<td><code>reviewed</code></td>
+<td>Manually reviewed annual state, defined in the site-state code table.</td>
+</tr>
+<tr>
+<td><code>predicted</code></td>
+<td>Released model state for the Hamlin example. Blank for the eight specifically manual illustrations.</td>
+</tr>
+<tr>
+<td><code>pin</code></td>
+<td>14-character Cook County assessor parcel identification number. Read as text to preserve leading zeros.</td>
+</tr>
+<tr>
+<td><code>tax_class</code></td>
+<td>County parcel-universe classification in that year. See the tax-class code table.</td>
+</tr>
+<tr>
+<td><code>building_assessment</code></td>
+<td>Certified assessed value of improvements in dollars. Zero is a recorded value.</td>
+</tr>
+<tr>
+<td><code>card</code></td>
+<td>County residential building card identifier. Blank when no residential card is present.</td>
+</tr>
+<tr>
+<td><code>building_sq_ft</code>, <code>year_built</code></td>
+<td>Building square feet and year built on the county card. Blank when unavailable.</td>
+</tr>
+<tr>
+<td><code>city_acquired</code></td>
+<td>Date of acquisition in the City inventory for the Wood Street example. Other illustrative records have blank entries.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-model-split-csv-and-held-out-labels-csv"><code><a href="data/model_split.csv">model_split.csv</a></code> and <code><a href="data/held_out_labels.csv">held_out_labels.csv</a></code></h3>
+<p><strong>Source and scope.</strong> The first file covers every reviewed plot assigned to the V12 model splits. The second covers all 7,104 test plot-years. Sources are the author's frozen split manifest (<code>site_state_v12/split_manifest.parquet</code>) and paired manual labels and V12 predictions (<code>site-state-v12/test_predictions.parquet</code>). The model assigned whole plots to geographic splits, keeping years together. Some review rounds showed earlier predictions and targeted difficult histories. The test estimates describe these reviewed plots.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both</td>
+<td><code>plot_id</code></td>
+<td>Research plot key, linked across years and files.</td>
+</tr>
+<tr>
+<td>Split</td>
+<td><code>split</code></td>
+<td><code>train</code> was used to fit the classifier, <code>validation</code> for selecting the model, and <code>test</code> for held-out evaluation.</td>
+</tr>
+<tr>
+<td>Held-out</td>
+<td><code>year</code></td>
+<td>Calendar year, 2010–2025.</td>
+</tr>
+<tr>
+<td>Held-out</td>
+<td><code>reviewed</code>, <code>predicted</code></td>
+<td>The author's manual state and final V12 predicted state for that plot-year, respectively. Use the site-state code table for both fields.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-vacancy-comparison-2023-csv-tax-accounts-2023-csv-and-tax-class-codes-csv"><code><a href="data/vacancy_comparison_2023.csv">vacancy_comparison_2023.csv</a></code>, <code><a href="data/tax_accounts_2023.csv">tax_accounts_2023.csv</a></code> and <code><a href="data/tax_class_codes.csv">tax_class_codes.csv</a></code></h3>
+<p><strong>CMAP.</strong> The first file contains one 2023 CMAP overlay for each fixed-cohort plot. The author intersected dated footprints and inventory polygons. The archived source is <code>homework-v12/citywide-counts/comparison_plot_evidence.parquet</code>. The notebook applies the coverage and majority-use rules shown in Appendix A. <a href="https://cmap.illinois.gov/data/land-use/">CMAP land-use inventories</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plot_id</code></td>
+<td>Research plot key.</td>
+</tr>
+<tr>
+<td><code>covered</code>, <code>unknown</code></td>
+<td>Total area share covered by CMAP polygons and the share coded unknown, respectively.</td>
+</tr>
+<tr>
+<td><code>housing</code></td>
+<td>Combined plot area share in codes 1111, 1112, 1130, 1140, 1151 and 1216. The 2023 benchmark includes mixed residential/commercial use.</td>
+</tr>
+<tr>
+<td><code>vacant</code></td>
+<td>Combined plot area share in CMAP codes 4110, 4120, 4130 and 4140. The denominator is the entire dated footprint.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>CMAP code</th>
+<th>Meaning in the inventories</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1111, 1112</td>
+<td>Single-family residential, detached and attached, respectively</td>
+</tr>
+<tr>
+<td>1130, 1140, 1151</td>
+<td>Multifamily residential, mobile-home residential, and residential common open space, respectively</td>
+</tr>
+<tr>
+<td>1216</td>
+<td>Urban mix with residential use</td>
+</tr>
+<tr>
+<td>4110, 4120, 4130, 4140</td>
+<td>Vacant land classified as residential, commercial, industrial, and other/exempt or unknown, respectively</td>
+</tr>
+<tr>
+<td>9999</td>
+<td>Unknown land use</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>County accounts.</strong> The second file joins the author's fixed research-plot membership to the September 21, 2026 extract of the county's 2023 parcel universe. It preserves each underlying tax account and the ground parcel key, including unmatched member parcels. The county fields keep their source values and the author contributes <code>plot_id</code>. <a href="https://datacatalog.cookcountyil.gov/d/nj4t-kc8j">Cook County historical parcel universe</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plot_id</code></td>
+<td>Research plot containing the ground parcel. One plot may contain multiple ground parcels.</td>
+</tr>
+<tr>
+<td><code>pin10</code></td>
+<td>Ten-character ground-parcel identifier. Multiple county tax accounts may share it. Read as text.</td>
+</tr>
+<tr>
+<td><code>pin</code></td>
+<td>Full 14-character assessor PIN. Blank if there is no matched 2023 county account.</td>
+</tr>
+<tr>
+<td><code>tax_class</code></td>
+<td>County's recorded class. Blank indicates unavailable classification or an unmatched parcel.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tax-class lookup.</strong> <code>tax_class_codes.csv</code> defines each of the 70 distinct nonblank codes in these records. <code>tax_class</code> holds the source code and <code>description</code> its county class description. <code>use_in_comparison</code> is the author's grouping for the 2023 comparison. Its four values are <code>housing</code> (dwelling classes), <code>vacant</code> (100 or 190), <code>exempt</code> (EX), and <code>other</code> (all other observed classes). The notebook reconciles classes across accounts belonging to the same plot. County descriptions come from the archived October 16, 2026 lookup. <a href="https://raw.githubusercontent.com/ccao-data/data-architecture/ae10574e4dca78ace73ac255085b789a31bb0160/dbt/seeds/ccao/ccao.class_dict.csv">Cook County Assessor class dictionary</a></p>
+<h3 id="data-vacant-acreage-2023-csv"><code><a href="data/vacant_acreage_2023.csv">vacant_acreage_2023.csv</a></code></h3>
+<p>The unit is a piece of a parcel's polygon in 2023 CMAP-mapped vacant land within Chicago’s September 2026 residential zoning (RS, RT and RM). Each parcel can contribute multiple pieces, and separate parcels may overlap. This comparison uses September 2026 parcel geography. It measures acreage independently from the fixed 2010 research-plot screen. Starting from the author's archived zoning and vacancy masks, the package clips ground-parcel footprints to those masks and joins county classification counts by PIN10. Boundary coordinates are stored to 0.0001 survey foot. The notebook unions the pieces and obtains both missing-acreage bounds before rounding. <a href="https://data.cityofchicago.org/d/dj47-wfun">Chicago zoning districts</a> · <a href="https://cmap.illinois.gov/data/land-use/">CMAP inventories</a> · <a href="https://datacatalog.cookcountyil.gov/d/nj4t-kc8j">Cook County parcel universe</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pin10</code></td>
+<td>Ten-character ground parcel key, as text.</td>
+</tr>
+<tr>
+<td><code>tax_units</code></td>
+<td>Count of 2023 tax accounts joined to this ground parcel. Blank means no match.</td>
+</tr>
+<tr>
+<td><code>vac_units</code></td>
+<td>Number of those accounts with class 100 or 190.</td>
+</tr>
+<tr>
+<td><code>unknown_units</code></td>
+<td>Number with a missing or unrecognized classification. Recognized exempt codes, including EX/000, are treated as observed outside the vacancy classes in this acreage check.</td>
+</tr>
+<tr>
+<td><code>wkt</code></td>
+<td>Polygon (or multipolygon) in well-known text. Coordinates are Illinois East State Plane, NAD83, US survey feet, EPSG 3435.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-Plot-locations-census-geography-and-neighborhood-characteristics">Plot locations, census geography and neighborhood characteristics</h2>
+<h3 id="data-plot-geography-csv"><a href="data/plot_geography.csv">plot_geography.csv</a></h3>
+<p>One row per plot in the fixed 2010 cohort. The author took a point inside each Cook County plot footprint and intersected it with 2020 Census block groups and Chicago community areas. In a boundary tie, the smaller geographic identifier wins. Ten plot points fall outside the block-group roster. All 488,506 match a community area. The two assignments can differ because the boundaries differ. <a href="https://gis.cookcountyil.gov/traditional/rest/services/parcelHistorical/MapServer">Cook County parcel boundaries</a> · <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2020.html">Census geography</a> · <a href="https://data.cityofchicago.org/d/igwz-8jzy">Chicago community areas</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plot_id</td>
+<td>Author's stable identifier for the fixed group of tax parcels forming one research plot. Joins to the same row in plot_histories.csv.</td>
+</tr>
+<tr>
+<td>block_group</td>
+<td>Twelve-digit 2020 Census GEOID. Blank for a point outside the 2,167 panel groups.</td>
+</tr>
+<tr>
+<td>community_area</td>
+<td>City community-area number (1–77). The number-to-name key is in community_areas.csv.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-block-groups-csv"><a href="data/block_groups.csv">block_groups.csv</a></h3>
+<p>One row per 2020 Census block group in the Chicago panel. This is an author-prepared geographic crosswalk. Land area comes from TIGER/Line. Income comes from the 2006–2010 American Community Survey, aligned to 2020 boundaries. The notebook averages the available median incomes within each sample group. Figures 5, 8 and 11 use the map files below. Appendix B uses the community number for the spatial jackknife. <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2020.html">Census geography</a> · <a href="https://api.census.gov/data/2010/acs/acs5/groups/B19013.html">ACS median income (B19013)</a> · <a href="https://api.census.gov/data/2010/acs/acs5/groups/B19001.html">ACS income distributions (B19001)</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>group</td>
+<td>Twelve-digit Census GEOID. The first two digits identify the state, the next three the county, the next six the tract and the last the block group. Matches block_group in the plot and victim files.</td>
+</tr>
+<tr>
+<td>land_m2</td>
+<td>Census ALAND, land area in square meters.</td>
+</tr>
+<tr>
+<td>center_east_ft, center_north_ft</td>
+<td>Centroid of the full 2020 Census polygon, projected to Illinois East State Plane (EPSG:3435), in US survey feet. These coordinates determine distance to State and Madison.</td>
+</tr>
+<tr>
+<td>community_area</td>
+<td>Author's assignment to the City community area with the largest overlap in square feet. The lower City number resolves a tie. See community_areas.csv for names.</td>
+</tr>
+<tr>
+<td>income_2010</td>
+<td>Median household income of residents, in nominal 2010 dollars. Blank when a numerical estimate was unavailable.</td>
+</tr>
+<tr>
+<td>income_method</td>
+<td>How the ACS median was obtained. The codes below distinguish published and reconstructed medians.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>income_method</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>single_source_published_median</td>
+<td>One contributing source group with positive household weight. Use its published ACS B19013 median.</td>
+</tr>
+<tr>
+<td>interpolated_income_brackets</td>
+<td>Allocate ACS B19001 household counts to the target using household weights. Interpolate the 50th percentile within its income bracket and round to dollars.</td>
+</tr>
+<tr>
+<td>no_household_estimate</td>
+<td>No contributing source with positive household weight and a positive household estimate. Income is blank.</td>
+</tr>
+<tr>
+<td>censored_above_250000</td>
+<td>ACS reported an open-ended median above $250,000. Income is blank.</td>
+</tr>
+<tr>
+<td>median_bracket_below_10000</td>
+<td>The 50th percentile fell in an open-ended bracket below $10,000. Income is blank.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-census-blocks-2010-csv"><a href="data/census_blocks_2010.csv">census_blocks_2010.csv</a></h3>
+<p>One row per 2010 Census block in Cook or DuPage County whose TIGER internal point matched the study geography. The author matched blocks to 2020 boundaries by this point and combined the male and female counts for each published age bracket. Race counts are source fields from Summary File 1. A zero is a count. The notebook sums residents within each target group before computing percentages and mean age. <a href="https://www.census.gov/data/datasets/2010/dec/summary-file-1.html">Census Summary File 1, tables P5 and P12</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>block_2010</td>
+<td>Fifteen-digit 2010 Census block GEOID. A block identifier belongs to its own Census vintage.</td>
+</tr>
+<tr>
+<td>group</td>
+<td>Author's match to the containing 2020 block group.</td>
+</tr>
+<tr>
+<td>residents</td>
+<td>Total population, P005001.</td>
+</tr>
+<tr>
+<td>white_non_hispanic</td>
+<td>Non-Hispanic White alone, P005003, persons.</td>
+</tr>
+<tr>
+<td>black_non_hispanic</td>
+<td>Non-Hispanic Black or African American alone, P005004, persons.</td>
+</tr>
+<tr>
+<td>hispanic</td>
+<td>Hispanic or Latino, any race, P005010, persons.</td>
+</tr>
+<tr>
+<td>age_0_4 through age_85_plus</td>
+<td>Resident counts by age in completed years. A pair of numbers gives an inclusive interval. age_20 and age_21 are single-year counts. age_85_plus is open-ended. In file order, these fields add male P012003–025 to female P012027–049, cell by cell. The notebook lists the 23 midpoints in this same order.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-housing-permits-csv"><a href="data/housing_permits.csv">housing_permits.csv</a></h3>
+<p>One row per city permit from the study's permitting file with an issue date in 2006–2009 and a work classification of new housing or mixed-use housing. The permit identifiers, issue dates and coordinates are selected City records. The author used permit type and work descriptions to classify the work and matched permit points to Census polygons. The resulting counts match the archived construction panel for all 2,167 groups. <a href="https://data.cityofchicago.org/d/ydr8-5enu">Chicago building permits</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>record_id</td>
+<td>City's permit record identifier.</td>
+</tr>
+<tr>
+<td>permit_number</td>
+<td>Permit number from the City file.</td>
+</tr>
+<tr>
+<td>issue_date, year</td>
+<td>Date of issue and its calendar year.</td>
+</tr>
+<tr>
+<td>classification</td>
+<td>new housing indicates new residential construction. new housing mixed use includes housing together with a nonresidential use. Each retained row counts as one permit.</td>
+</tr>
+<tr>
+<td>longitude, latitude</td>
+<td>City permit point in decimal degrees. A blank indicates a missing coordinate.</td>
+</tr>
+<tr>
+<td>group</td>
+<td>Author's match to a 2020 block group. Blank when the point could not be assigned.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-block-group-maps-csv"><a href="data/block_group_maps.csv">block_group_maps.csv</a></h3>
+<p>One row per panel block group. These author-prepared display boundaries use well-known text (WKT) in Illinois East State Plane, US survey feet. Data readers can join by group without parsing the geometry. Counts, distances, and neighborhood adjacency were determined from the original geography. <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2020.html">Census TIGER/Line including area water</a> · <a href="https://data.cityofchicago.org/d/igwz-8jzy">Chicago community areas</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>group</td>
+<td>Twelve-digit 2020 Census block-group GEOID.</td>
+</tr>
+<tr>
+<td>land_wkt</td>
+<td>TIGER area-water polygons removed from the Census footprint. Outline simplified to 10 feet for Figure 5.</td>
+</tr>
+<tr>
+<td>city_wkt</td>
+<td>Census footprint clipped to the city outline. Outline simplified to 5 feet for Figures 8 and 11.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-police-districts-csv"><a href="data/police_districts.csv">police_districts.csv</a></h3>
+<p>One row per Chicago police district displayed in Figure 5. district is the City's district number. boundary_wkt is its polygon or multipolygon in well-known text, Illinois East State Plane (US survey feet), simplified to 10 feet for display. The author used the City's December 2012 boundary series. <a href="https://data.cityofchicago.org/d/24zt-jpfn">Chicago Police District boundaries</a></p>
+<h2 id="data-2010-assessment-records-and-parcel-areas">2010 assessment records and parcel areas</h2>
+<h3 id="data-home-assessments-2010-csv"><a href="data/home_assessments_2010.csv">home_assessments_2010.csv</a></h3>
+<p>One row per eligible <strong>tax record</strong>, including a separate row for each residential condo unit. The 553,196 observations are the inputs for the denominator of the 99.2% match rate. The author's screening joins the 2010 county parcel list, characteristics and certified assessments, then assigns a 2020 block group using the county parcel coordinates. The tax class, PIN, and assessment come from county records. The geographic assignment and sample selection are author-produced. <a href="https://datacatalog.cookcountyil.gov/d/nj4t-kc8j">Parcel Universe</a> · <a href="https://datacatalog.cookcountyil.gov/d/x54s-btds">Residential characteristics</a> · <a href="https://datacatalog.cookcountyil.gov/d/3r7i-mrz4">Condo characteristics</a> · <a href="https://datacatalog.cookcountyil.gov/d/uzyt-m557">Assessed values</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>group</td>
+<td>Twelve-digit 2020 census block-group GEOID. Eligible study groups had zero housing conversions in 2011.</td>
+</tr>
+<tr>
+<td>pin</td>
+<td>Fourteen-digit Cook County property index number. Its first ten digits identify the ground parcel. Its final four distinguish tax interests such as individual condo units. Read as text.</td>
+</tr>
+<tr>
+<td>class</td>
+<td>Cook County property class in 2010. See the code table below and <code>tax_class_codes.csv</code>.</td>
+</tr>
+<tr>
+<td>assessment</td>
+<td>Board of Review total certified assessed value of this tax record, in nominal 2010 dollars.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For houses, townhouses and two-flats, the author retained positive building and total assessments, positive building and lot area, a single characteristic card with full proration, and recorded construction years from 1800 through 2010. Class 211 enters only for records with two apartments. Class 299 includes residential condo units with a positive building and total assessment and a valid year built in the same range. The condo screen removes parking and common-area records and permits missing unit floor area. Each eligible record must have a county location inside a study block group. The notebook takes these screened records through the ground-footprint match, division by acreage and quartile assignment.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>County description in this extract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>202, 203, 204</td>
+<td>One-story houses. For these three codes, respectively, floor area is up to 999, 1,000–1,800, or at least 1,801 square feet.</td>
+</tr>
+<tr>
+<td>205, 206</td>
+<td>Houses of at least two stories, over 62 years old. Up to 2,200 or 2,201–4,999 square feet, respectively.</td>
+</tr>
+<tr>
+<td>207, 278, 208</td>
+<td>Houses of at least two stories, up to 62 years old. Up to 2,000, 2,001–3,800, or 3,801–4,999 square feet, respectively.</td>
+</tr>
+<tr>
+<td>209</td>
+<td>Houses of at least two stories, any age, at least 5,000 square feet.</td>
+</tr>
+<tr>
+<td>210</td>
+<td>Old-style townhouses over 62 years old.</td>
+</tr>
+<tr>
+<td>211</td>
+<td>Apartment buildings with two to six units. The extract retains two-flats.</td>
+</tr>
+<tr>
+<td>234</td>
+<td>Split-level residences with a lower level below grade.</td>
+</tr>
+<tr>
+<td>295</td>
+<td>Individually owned rowhouses or townhouses up to 62 years old.</td>
+</tr>
+<tr>
+<td>299</td>
+<td>Condominiums. The extract retains eligible residential units.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Class meanings follow the <a href="https://raw.githubusercontent.com/ccao-data/data-architecture/ae10574e4dca78ace73ac255085b789a31bb0160/dbt/seeds/ccao/ccao.class_dict.csv">County Assessor's property classification dictionary</a>.</p>
+<h3 id="data-home-footprints-2010-csv"><a href="data/home_footprints_2010.csv">home_footprints_2010.csv</a></h3>
+<p>One row per ten-digit site appearing among eligible homes with exactly one ground-level county polygon of positive area (358,978 sites). The author selected polygons with both recorded elevation bounds zero, treating empty bounds as zero. Each polygon's county area is carried through to the CSV. The notebook also requires the site's homes to belong to one block group before counting the footprint. <a href="https://gis.cookcountyil.gov/traditional/rest/services/parcelHistorical/MapServer">Cook County historical parcel boundaries</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>site</td>
+<td>Ten-digit ground parcel number. Matches the first ten digits of a home tax PIN.</td>
+</tr>
+<tr>
+<td>square_feet</td>
+<td>Area of the ground parcel polygon in square feet. Count once per matched site, including sites containing several condos. There are 43,560 square feet per acre.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-vacant-assessments-2010-csv"><a href="data/vacant_assessments_2010.csv">vacant_assessments_2010.csv</a></h3>
+<p>One row per eligible taxable vacant ground parcel in the 2,088 study groups. All 30,020 rows can be inspected. The paper's 29,960 parcels are the subset in the 2,062 groups with an eligible home. The author joined county tax records to one ground-level polygon with positive area, and assigned its point-on-surface to a study block group. Every tax interest on a retained site is class 100 (vacant land) with zero building assessment. Land assessments must be present and nonnegative, and their sum must be positive. <a href="https://datacatalog.cookcountyil.gov/d/uzyt-m557">County assessed values</a> · <a href="https://gis.cookcountyil.gov/traditional/rest/services/parcelHistorical/MapServer">County parcel boundaries</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>group</td>
+<td>Twelve-digit 2020 block-group GEOID assigned by the author.</td>
+</tr>
+<tr>
+<td>site</td>
+<td>Ten-digit ground parcel number, stored as text.</td>
+</tr>
+<tr>
+<td>assessment</td>
+<td>Sum of Board of Review certified land assessments for the site's tax PINs in nominal 2010 dollars.</td>
+</tr>
+<tr>
+<td>square_feet</td>
+<td>Area in square feet of the site's ground-level polygon.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-Public-sales-of-first-year-construction-plots">Public sales of first-year construction plots</h2>
+<h3 id="data-first-year-construction-parcels-csv"><a href="data/first_year_construction_parcels.csv">first_year_construction_parcels.csv</a></h3>
+<p>One row for each first-year plot and source parcel link (874 rows). The author linked the released V12 conversion histories to block groups and selected plots that began converting in the same year as their group's first housing construction. Each plot can contain several ground parcel numbers. Those parcel numbers link the model's plot units to the public sale records.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plot_id</td>
+<td>Stable identifier for an author-defined plot. Matches the plot labels and plot geography.</td>
+</tr>
+<tr>
+<td>group</td>
+<td>Twelve-digit 2020 block-group GEOID of the plot.</td>
+</tr>
+<tr>
+<td>cohort</td>
+<td>Calendar year when the plot and its group's first construction began. From 2012 through 2025.</td>
+</tr>
+<tr>
+<td>pin10</td>
+<td>Ten-digit county ground parcel number belonging to the plot.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-city-land-records-csv"><a href="data/city_land_records.csv">city_land_records.csv</a></h3>
+<p>One row from the City's September 21, 2026 land-inventory extract for each record whose ground-level PIN ends in 0000 and matches a first-year plot's ground parcel number (66 rows). Fields are selected from the inventory. The notebook retains dated sales in the relevant six-calendar-year window. <a href="https://data.cityofchicago.org/d/aksk-kvfp">City-Owned Land Inventory</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pin</td>
+<td>Fourteen-digit county property index number, standardized without punctuation. The first ten digits join to the construction parcel link.</td>
+</tr>
+<tr>
+<td>property_status</td>
+<td>City's status in the extract. <code>Sold</code> marks a disposition, <code>Owned by City</code> marks continuing city ownership, and <code>Not City Owned</code> records a parcel outside city ownership. Only <code>Sold</code> supports the paper's sale indicator.</td>
+</tr>
+<tr>
+<td>date_of_disposition</td>
+<td>City's recorded disposition date. A blank means the inventory supplies no date.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-public-seller-deeds-csv"><a href="data/public_seller_deeds.csv">public_seller_deeds.csv</a></h3>
+<p>One row per distinct ground-parcel deed record with an identified City or Land Bank seller, matched by PIN to a first-year parcel (66 rows). The author's excerpt covers the onset year and five preceding calendar years. The selection matched “CITY OF CHICAGO” or “THE CITY OF CHICAGO” after standardizing case and spaces, or a seller name containing “COOK COUNTY LAND BANK.” Recorded seller spellings are preserved. The notebook combines these records with City dispositions and counts distinct block groups. One sale can appear in both sources. <a href="https://datacatalog.cookcountyil.gov/d/wvhk-k5uv">Cook County Assessor parcel sales</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pin</td>
+<td>Fourteen-digit property index number of the ground-level tax parcel, ending in 0000.</td>
+</tr>
+<tr>
+<td>doc_no</td>
+<td>County recorded instrument number. Several parcels can appear on one instrument. Read as an identifier.</td>
+</tr>
+<tr>
+<td>sale_year</td>
+<td>Calendar year of the recorded sale in the assessor's file.</td>
+</tr>
+<tr>
+<td>seller_name</td>
+<td>Seller as recorded on the county record. Seller names containing Cook County Land Bank identify Land Bank sales. The remaining records in this selected file identify the City of Chicago.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-Shared-boundaries-for-the-spillover-analysis">Shared boundaries for the spillover analysis</h2>
+<h3 id="data-neighbor-edges-csv"><a href="data/neighbor_edges.csv">neighbor_edges.csv</a></h3>
+<p>One row per pair of Chicago block groups sharing a boundary segment (5,463 unique unordered pairs among 2,167 groups). The author used the full 2020 Census polygons, tested which touched, and retained pairs whose intersection had positive length above numerical tolerance (more than 0.000000001 degrees in NAD83). A shared corner is insufficient. The notebook uses all pairs to date exposures, then applies the study's baseline restriction. A missing neighbor onset means no first conversion in the observed years. <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2020.html">2020 Census TIGER/Line block groups</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>group_a</td>
+<td>Twelve-digit census block-group GEOID on one side of the shared boundary.</td>
+</tr>
+<tr>
+<td>group_b</td>
+<td>Twelve-digit GEOID on the other side. Either group can expose the other.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-Published-historical-comparisons">Published historical comparisons</h2>
+<h3 id="data-historical-murder-rates-csv"><a href="data/historical_murder_rates.csv">historical_murder_rates.csv</a></h3>
+<p>Four city-year rows transcribed from the paper's published UCR comparison. Table 1 covers New York City and Table 6 covers Chicago. <a href="https://www.cga.ct.gov/2005/rpt/2005-R-0639.htm">Coppolo and O'Neil (2005), Tables 1 and 6</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>city</td>
+<td>Chicago or New York City, as defined in the source's city tables.</td>
+</tr>
+<tr>
+<td>year</td>
+<td>Calendar year of the UCR count (1990 or 2000).</td>
+</tr>
+<tr>
+<td>murders</td>
+<td>Number of murders and non-negligent manslaughters recorded for the city.</td>
+</tr>
+<tr>
+<td>rate_per_100000</td>
+<td>Published annual count per 100,000 residents. The source reports rates to one decimal.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-new-york-housing-plan-csv"><a href="data/new_york_housing_plan.csv">new_york_housing_plan.csv</a></h3>
+<p>Four cells transcribed from the published distribution of New York City's Ten-Year Plan units completed during 1987–2000. Only the two interventions cited in the conclusion are included. The notebook adds the two program orientations. <a href="https://www.furmancenter.org/wp-content/uploads/2002/07/Revitalizing_Inner_City_Neighborhoods.pdf">Schill, Ellen, Schwartz and Voicu (2002), Table 2</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>program</td>
+<td><code>Owner-oriented</code> or <code>Renter-oriented</code>, the source's classification of housing assistance.</td>
+</tr>
+<tr>
+<td>intervention</td>
+<td><code>New construction</code> denotes newly built housing. <code>Rehabilitation of vacant units</code> denotes rehabilitation of vacant housing.</td>
+</tr>
+<tr>
+<td>units</td>
+<td>Number of housing units in that program and intervention, as reported in the source.</td>
+</tr>
+</tbody>
+</table></div>
+</main></div></body></html>

@@ -1,0 +1,12 @@
+{
+  "version": "assessor-commercial-dated-groups-v1",
+  "source": "https://datacatalog.cookcountyil.gov/resource/csik-bsws.json",
+  "metadata_url": "https://datacatalog.cookcountyil.gov/api/views/csik-bsws.json",
+  "analysis_years": [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+  "source_scope": "All Cook County rows in the analysis years; retain all group members, including those outside the frozen residential universe.",
+  "temporal_policy": "Exact source-year observations only. No forward fill, backward fill, nearest-year substitution, or inferred legal effective date. These are reassessment observations, not annual complete coverage.",
+  "grouping_policy": "A dated commercial entity is defined by year, key PIN14 and the explicitly listed member PIN14 set. Repeated model/class rows remain separate records. Inconsistent membership or overlapping entity claims are flagged, not silently unioned.",
+  "identity_policy": "Preserve all frozen plot IDs, image footprints/hashes, original splits, labels and model scores. Publish full-universe dated links and a plot-year analysis-unit crosswalk. An assessment entity is not a certified legal parcel merger, building footprint, or construction event.",
+  "metrics_policy": "Source values describe the whole assessment entity. Do not add repeated rows, allocate the full units/area to every parcel, or treat assessment vacancy as land vacancy. Conflicting or absent measures remain null.",
+  "split_policy": "Audit all source-observed cross-plot links for evaluation dependence. Retain original assignments and flag cross-split components for future evaluation; do not silently rewrite existing splits."
+}

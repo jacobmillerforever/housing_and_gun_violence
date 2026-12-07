@@ -1,0 +1,64 @@
+## Data sources {#data-sources}
+
+[**Parcel boundaries and aerial photographs.**]{#source-imagery} Cook County GIS supplies dated parcel boundaries and annual aerial photographs for 2010–2025 [@cookboundaries; @cookimagery]. I use a close view to identify what stands on the plot and a wider view to see how the land relates to its neighbors. A house first visible in 2021 could have been completed any time since the 2020 photograph. I do not have dates the images were taken.
+
+[**Assessor records.**]{#source-assessor} The Cook County Assessor’s parcel files link tax accounts and give each parcel’s annual tax class. Building records report structure type, floor area, and year built. Certified assessments distinguish the value assigned to land and improvements. Classes 100 and 190 identify vacant land or minor improvements on vacant land. An exempt account can carry the general code EX with little indication of physical use [@cookuniverse; @cookcharacteristics; @cookvalues]. Using September 2026 parcel boundaries and residential zoning (RS, RT, and RM), I compared the 2023 tax classes with the Chicago Metropolitan Agency for Planning (CMAP) inventory. Of the 2,701 acres CMAP mapped as vacant in those districts in 2023, 41.4–41.7% fell outside classes 100 and 190, depending on how I treated missing or conflicting records [@cmapinventories; @cookuniverse].
+
+[**Land-use inventories.**]{#source-cmap} CMAP maps land use across taxable and exempt property. I use its 2010, 2013, 2015, 2020, and 2023 inventories to identify residential land, supply training labels, and compare citywide counts. CMAP can classify a house and its adjoining yard as residential even when they occupy separate plots. The gaps between inventories leave the year of construction uncertain [@cmapinventories; @cmapcategories].
+
+[**Building permits.**]{#source-permits} I match plots to permits issued by the Chicago Department of Buildings and to municipal permit reports filed with the Cook County Assessor. Work descriptions distinguish new construction, renovation, and demolition. The two files can describe the same project. An issue date records authorization to begin work [@citypermits; @cookpermits].
+
+[**Shooting incidents.**]{#source-outcomes} I use Chicago Police Department victim records with a recorded gunshot injury. Victims who share a case number count as one incident. I use the earliest recorded event to assign the year and the earliest valid coordinates to assign the 2020 census block group. Of 37,760 incidents in 2011–2025, I could locate 37,699 in a study block group [@cpdvictims; @censustiger].
+
+**Census geography, population, and income.** I assign 2010 Census blocks to 2020 block groups using their Census internal points. The 2010 Census supplies baseline population, age, race, and ethnicity. The 2006–2010 American Community Survey supplies median household income in 2010 dollars. For community-area shooting rates, I allocate annual block-group population estimates using the distribution of residents across 2020 Census blocks [@censussf1; @censustiger; @censusacs; @censusblocks2020].
+
+The city and county citations dated 2026 identify the extracts used here. Ownership refers to the 2025 tax year and forfeited tax certificates to December 2025.
+
+## Research plots and conversion dates {#source-sample}
+
+A research plot usually consists of one tax parcel. I combine parcels when the assessor links them in the same tax year and their boundaries form a continuous site. I allow gaps up to two feet and reject overlaps greater than 10% of the smaller parcel’s area. Membership stays fixed. A building erected across four parcels therefore counts once if they form one research plot and four times if each is a separate plot [@cookboundaries; @cookuniverse].
+
+For the event study, I require a usable 2010 boundary, known CMAP land use on at least 99% of the plot, and residential use (codes 1111, 1112, 1130, 1140, 1151) or vacant residential use (4110) on at least half its total area. Mixed residential and commercial use (1216) does not count toward the threshold. Fixing the 488,506 plots in 2010 excludes later conversions from other uses, such as a school cleared for housing [@cmapinventories].
+
+I date a conversion to the first year of construction on previously unused vacant land if a later image confirms housing. Where a dwelling appears directly after vacancy, I use the first year it is visible. Of 2,730 conversions on 2,729 distinct plots, 877 passed through visible construction and 1,853 went directly from vacancy to housing. Another 15 sequences ended in construction without confirmed housing by 2025. I assign each confirmed conversion to the block group containing a point inside its plot. @tbl-study-sample gives the counts after the 2011 baseline restriction.
+
+### Ownership and tax certificates in 2025 {#ownership-methods}
+
+The 2025 ownership map uses a broader sample. I include plots that qualified in *any* of the five CMAP inventories and exclude railroad sites. Of 498,193 eligible plots, 30,499 were vacant in 2025. The fixed 2010 cohort had 30,058 vacant plots that year [@cmapinventories].
+
+I trace changed parcel numbers through county boundaries and match 2025 accounts to the City-Owned Land Inventory, assessor exemption and mailing records, and recorded sales. I use the December 2025 file from DePaul University’s Institute for Housing Studies to identify forfeited tax certificates. Public ownership takes precedence over a certificate. The certificate category includes named private owners and generic taxpayer entries. I assign a plot with multiple accounts a status only when the accounts agree. Of the 464 mixed or unresolved plots, 162 had conflicting records and 302 lacked sufficient ownership information [@cookboundaries; @cookuniverse; @cityland; @cookexempt; @cookaddresses; @cooksales; @ihscertificates].
+
+## Site states and manual review {#clear-histories}
+
+I label the physical use inside the plot boundary in each annual image. I review the full 16-year sequence, consulting the wider aerial, building records, and permits when an image is ambiguous. A year of excavation between a vacant lot and a completed home, for example, can establish when construction began.
+
+| Site state and definition | Reviewed plot and assessor record |
+|:---|:---|
+| **Residential (R)**<br>A completed dwelling stands on the plot. This includes housing in a mixed-use building and houses that appear unoccupied. | ![](data_construction_assets/site-state-r.png){.lightbox fig-alt="10634 S Throop Ave, 2021. The outlined plot contains a house. Assessor class 207, certified building assessment $17,782. The residential card lists 1,658 square feet and a 2014 year built."} |
+| **Unused vacant land (V)**<br>The plot has no standing building or identifiable active use. Grass or other vegetation can cover an unused lot. | ![](data_construction_assets/site-state-v.png){.lightbox fig-alt="5206 S Wood St, 2025. The outlined lot between houses is overgrown. The City of Chicago acquired it in 2004. Assessor class EX, exempt property, certified building assessment $0. No residential card on file."} |
+| **Construction or demolition (C)**<br>A principal building is going up or coming down. Visible signs include a foundation excavation, an unfinished structure, or active dismantling. | ![](data_construction_assets/site-state-c.png){.lightbox fig-alt="434 W Melrose St, 2014. Walls of an unfinished structure are visible. Assessor class 100, vacant land, certified building assessment $0. No residential card on file."} |
+| **Nonresidential building (N)**<br>A principal building has an identifiable nonhousing use, such as a shop, school, church, or utility building. | ![](data_construction_assets/site-state-n.png){.lightbox fig-alt="3700 W Huron St, 2015. The outlined lot contains a church. Assessor class EX, exempt property, certified building assessment $0. No residential card on file."} |
+| **Building of unknown use (B)**<br>A principal building is visible, but its residential or nonresidential use cannot be established. | ![](data_construction_assets/site-state-b.png){.lightbox fig-alt="2159 W 51st St, 2018. A building stands on the plot, with its use unresolved in manual review. Assessor class 100, vacant land, certified building assessment $0. No residential card on file."} |
+| **Accessory structure only (A)**<br>A garage, shed, or similar outbuilding occupies the plot without a principal building. A structure with a documented dwelling counts as residential. | ![](data_construction_assets/site-state-a.png){.lightbox fig-alt="4856 S Marshfield Ave, 2017. A garage occupies one end of the plot. Assessor class 201, residential garage, certified building assessment $181. No residential card on file."} |
+| **Side yard (Y)**<br>The plot functions as part of a neighboring home’s yard. A shared enclosure, patio, or play area can establish that connection. Mowed grass alone is insufficient. | ![](data_construction_assets/site-state-y.png){.lightbox fig-alt="9020 S Brandon Ave, 2016. The outlined parcel extends the adjacent yard. Assessor class 241, vacant land under common ownership with the adjacent residence, certified building assessment $0. No residential card on file."} |
+| **Other active open land (O)**<br>The plot has an identifiable outdoor use, such as parking, a community garden, recreation, or outdoor commerce, without a principal building. | ![](data_construction_assets/site-state-o.png){.lightbox fig-alt="155 N Central Ave, 2013. Marked spaces and cars occupy the outlined lot. Assessor class 390, minor improvement related to rental use, certified building assessment $1,484. No residential card on file."} |
+
+: Site states in annual aerial imagery {#tbl-site-states tbl-colwidths="[38,62]"}
+
+The annual model scores each state using the aerials and administrative records. A second model estimates whether the state changed between consecutive years. I combine the two scores to assign a sequence of states to each plot. The annual totals in @tbl-annual-land-use group N and B as “other buildings.”
+
+## Accuracy on held-out plots {#heldout-performance}
+
+I kept each plot’s years together and split the reviewed plots geographically. I used 985 plots for training, 102 to select the model, and 444 for testing. The review rounds targeted difficult histories, and earlier model suggestions were visible in some rounds. These results describe the reviewed plots. Predictions matched my labels in 6,548 of 7,104 plot-years (92.2%) and in every year on 284 of the 444 plots (64.0%).
+
+::: {#heldout-confusion}
+
+![Confusion matrix for the 7,104 held-out plot-years](data_construction_assets/heldout-confusion.png){#fig-validation-confusion .lightbox fig-alt="Rows give the manually reviewed state and columns the predicted state. The cells count plot-years. The largest off-diagonal count is 71 construction years classified as housing."}
+
+:::
+
+The model identified 3,344 of 3,391 reviewed housing years and 2,511 of 2,594 unused vacancy years. Construction was harder to distinguish. Of 154 reviewed construction or demolition years, the model identified 54, called 71 housing, and called 29 vacant. It classified all 17 reviewed nonresidential building years as housing.
+
+For the one-way conversion measure, a plot begins vacant, gains housing, and keeps it through 2025. The model identified 183 of 185 plots with that reviewed history (98.9% recall). Of the 196 plots it flagged, 183 had such a conversion (93.4% precision, 96.1% F1). Counting all conversion episodes, I recorded 190 starts and the model predicted 203. The start year matched exactly for 160 of the 190 reviewed starts (84.2%). For the first year a dwelling was visible, 113 of the 190 arrivals matched exactly and 183 matched within one year.
+
+[**Citywide comparison.**]{#count-comparisons} In the fixed 2010 cohort, the classifier counted 30,194 unused vacant plots in 2023, CMAP counted 27,968, and assessor classes 100 and 190 identified 23,302. I require CMAP coverage of at least 99%, exclude conflicting overlaps above 100.1%, and count a plot as vacant if codes 4110–4140 cover at least half its area. The CMAP comparison leaves 4,637 plots unresolved. Missing, exempt-only, or conflicting records leave 17,475 unresolved in the assessor comparison. Because CMAP supplied training labels, its count serves as a check on scale [@cmapinventories; @cookuniverse].

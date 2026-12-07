@@ -1,0 +1,12 @@
+file,plot_id,address,year,reviewed,predicted,pin,tax_class,building_assessment,card,building_sq_ft,year_built,city_acquired
+1336-n-hamlin-ave-2019.png,plot_1f9e397e8aa8c6bd79f4,1336 N Hamlin Ave,2019,V,V,16021180290000,100,0,,,,
+1336-n-hamlin-ave-2020.png,plot_1f9e397e8aa8c6bd79f4,1336 N Hamlin Ave,2020,C,C,16021180290000,100,0,,,,
+1336-n-hamlin-ave-2021.png,plot_1f9e397e8aa8c6bd79f4,1336 N Hamlin Ave,2021,R,R,16021180290000,211,45058,1,3714,2021,
+10634-s-throop-ave-2021.png,plot_a8433c722e5cfb231782,10634 S Throop Ave,2021,R,,25171240200000,207,17782,1,1658,2014,
+5206-s-wood-st-2025.png,plot_5c26a9d8453cb3cb48c6,5206 S Wood St,2025,V,,20074110240000,EX,0.0,,,,2004-07-26
+434-w-melrose-st-2014.png,plot_88687ad8ef79ebaf34e0,434 W Melrose St,2014,C,,14213120380000,100,0,,,,
+3700-w-huron-st-2015.png,plot_568c1b79c3cd494e22d7,3700 W Huron St,2015,N,,16111050380000,EX,0,,,,
+2159-w-51st-st-2018.png,plot_a115fb96ab5c9c04a929,2159 W 51st St,2018,B,,20073020010000,100,0,,,,
+4856-s-marshfield-ave-2017.png,plot_748dbecefdf7fbc22c93,4856 S Marshfield Ave,2017,A,,20072140470000,201,181,,,,
+9020-s-brandon-ave-2016.png,plot_5a253de7ff99633dd1ba,9020 S Brandon Ave,2016,Y,,26062260200000,241,0,,,,
+155-n-central-ave-2013.png,plot_042bfa14694aaaf75be3,155 N Central Ave,2013,O,,16093140030000,390,1484,,,,

@@ -1,0 +1,5 @@
+alias,canonical,rule,source_url,source_file,retrieval_date
+S KING DR,S DR MARTIN LUTHER KING JR DR,Explicit King Drive synonym in Park District legislation,https://chicagoparkdistrict.legistar.com/LegislationDetail.aspx?ID=8061359,data/raw/shooting_geography_references/2026-09-22/king_drive_park_district.html,2026-09-22
+S MARTIN LUTHER KING DR,S DR MARTIN LUTHER KING JR DR,Optional honorific and generational suffix on the same full named street,https://data.cityofchicago.org/Transportation/Chicago-Street-Names/i6bp-fvbx,data/raw/shooting_geography_references/2026-09-22/street_names_king.json,2026-09-22
+S DR MARTIN LUTHER KING DR,S DR MARTIN LUTHER KING JR DR,Optional generational suffix on the same full named street,https://data.cityofchicago.org/Transportation/Chicago-Street-Names/i6bp-fvbx,data/raw/shooting_geography_references/2026-09-22/street_names_king.json,2026-09-22
+S MARTIN LUTHER KING JR DR,S DR MARTIN LUTHER KING JR DR,Optional honorific on the same full named street,https://data.cityofchicago.org/Transportation/Chicago-Street-Names/i6bp-fvbx,data/raw/shooting_geography_references/2026-09-22/street_names_king.json,2026-09-22

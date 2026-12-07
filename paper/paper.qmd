@@ -1,0 +1,343 @@
+---
+title: "Residential Construction on Vacant Land and Shooting Incidents in Chicago"
+author:
+  - name: Jacob Miller
+    affiliations:
+      - name: "Department of Economics, University of Illinois Chicago"
+thesis:
+  year: 2026
+subtitle: "Master’s Thesis, {{< meta thesis.year >}}"
+lang: en
+# Quarto's bundled citation style is Chicago author–date.
+bibliography: references.bib
+link-citations: true
+crossref:
+  title-delim: "."
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    format-links: false
+    other-links:
+      - text: Read the PDF
+        href: replication/Paper.pdf
+        icon: file-pdf
+    embed-resources: true
+    html-math-method: mathml
+    lightbox:
+      effect: none
+    include-after-body: data_construction_assets/evidence.html
+    include-in-header:
+      text: |
+        <meta name="chicago-infill-paper" content="working-manuscript">
+        <style>
+        main.content { min-width: 0; }
+        .table-wrap, .quarto-float-tbl > div, #heldout-confusion details { max-width: 100%; overflow-x: auto; }
+        #refs a { overflow-wrap: anywhere; }
+        .table-wrap caption { caption-side: top; text-align: left; }
+        .baseline-groups table { min-width: 42rem; font-size: .88em; font-variant-numeric: tabular-nums; }
+        .baseline-groups td, .baseline-groups thead th { text-align: right; vertical-align: bottom; }
+        .baseline-groups th[scope="colgroup"] { text-align: center; }
+        .baseline-groups thead tr:first-child th:first-child, .baseline-groups tbody th { text-align: left; }
+        .baseline-groups th[scope="rowgroup"] { background: var(--bs-tertiary-bg, #f3f4f5); }
+        .baseline-groups .area-range { white-space: nowrap; }
+        #table-annual table { min-width: 38rem; font-variant-numeric: tabular-nums; }
+        #table-annual-transitions table { width: auto; font-variant-numeric: tabular-nums; }
+        figure img { max-width: 100%; height: auto; }
+        #tbl-site-states .figure-img { display: block; margin: 0; }
+        @media (max-width: 900px) {
+          #tbl-site-states colgroup { display: none; }
+          #tbl-site-states thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+          #tbl-site-states table, #tbl-site-states tbody, #tbl-site-states tr, #tbl-site-states td { display: block; }
+          #tbl-site-states td:first-child { border-bottom: 0; }
+          #tbl-site-states td:last-child { padding-top: 0; }
+        }
+        .study-map { display: block; width: 100%; max-width: 660px; aspect-ratio: 6.6 / 7.4; margin: auto; }
+        </style>
+  typst:
+    papersize: us-letter
+    fontsize: 11pt
+    mainfont: New Computer Modern
+    margin:
+      x: 0.9in
+      y: 0.82in
+    citeproc: true
+    extract-media: paper_files/print
+    filters: [_print.lua]
+    template: _print.typ
+---
+
+## Abstract {.unnumbered .unlisted}
+
+Across Chicago census block groups where housing construction began on previously vacant land, I estimate 0.128 fewer shooting incidents per block group per year during follow-up (95% CI for the difference −0.242 to −0.014). I use annual aerial imagery and administrative data to identify vacant unused residential land, and then identify when housing is subsequently built on this land.
+
+# Introduction
+
+Gun violence and residential vacancy illustrate how two persistent problems in Chicago can reinforce one another. Vacant lots provide settings conducive to gun violence, and residents who might otherwise help deter violence are absent. Gun violence, in turn, makes it harder to justify the cost of repairing homes to keep them occupied or the cost of building new homes where others once stood.
+
+From 2010 through 2025, Chicago community areas with a larger share of vacant and unused residential plots generally recorded more shooting victims per 100,000 residents per year.^[I use my plot histories, Chicago Police Department victim records [@cpdvictims], and population estimates allocated to community areas using 2020 Census block counts [@censusblocks2020].] This strong association does not establish causality in either direction, but it does suggest that these are problems that are consistently co-occurring.
+
+![Shooting victimization and residential land vacancy across Chicago community areas, 2010–2025](exhibits/community-regression.png){#fig-community fig-alt="The fitted line slopes upward across Chicago’s 77 community areas. The 15 labeled areas have more than 300 annual shooting victims per 100,000 residents or more than 20% of residential plot-years vacant."}
+
+Long-term progress on either problem will require strategies that reach the neighborhoods where gun violence and vacancy are most concentrated. The 4000 block of West Wilcox Street in West Garfield Park was one of only three Chicago blocks in the 99th percentile for shooting victims in each year from 2020 through 2024. The block lies in census block group 170312607001, which covers 0.048 square miles, or roughly six Chicago city blocks. In 2010, 73 of the block group’s 195 residential plots were vacant and unused. By 2025, no new homes had been built in the block group. Of the plots with homes in 2010, 21 became vacant and stayed vacant through 2025. I matched city wrecking permits to 20 of them [@citypermits]. Over those 16 years, the block group recorded 104 shooting incidents and 133 shooting victims.
+
+![Shooting incidents and vacant residential land around 4000 W Wilcox Street](exhibits/4000_W_Wilcox_V12_2010_2025_summary.png){#fig-wilcox fig-alt="Aerial map of the Wilcox block group showing 104 shooting incidents from 2010 through 2025 and 92 residential plots vacant in 2025. The sidebar reports 133 shooting victims over the period."}
+
+*Note.* Numbered markers group nearby incidents reported from 2010 through 2025. Land use, ownership, and tax status describe 2025 in census block group 170312607001. *Sources.* Cook County aerial imagery [@cookimagery], Chicago Police Department victim records [@cpdvictims], and the ownership and tax records described in @tbl-wilcox-ownership.
+
+Of the 92 vacant plots in the block group in 2025, the City of Chicago owned 31 and the Cook County Land Bank Authority owned three. Cook County held claims for unpaid property taxes on another 36 plots for which the records identified no public owner.
+
+| 2025 status among vacant plots | Plots |
+|:---|---:|
+| City of Chicago | 31 |
+| Cook County or Cook County Land Bank Authority | 3 |
+| Forfeited tax certificate and a named private owner on the 2025 roll | 35 |
+| Forfeited tax certificate and a generic taxpayer entry on the 2025 roll | 1 |
+| Other vacant plots without either flag | 22 |
+| Total vacant | 92 |
+
+: Ownership and tax status of vacant plots in the Wilcox block group, 2025 {#tbl-wilcox-ownership}
+
+*Sources.* Author’s plot classifications, Cook County Assessor parcel records [@cookaddresses; @cookexempt], and December 2025 tax certificate records [@ihscertificates].
+
+Through existing ownership and the opportunity to acquire additional plots, the city and county have substantial, largely untapped scope to shape how vacant land is used in a neighborhood with persistently high levels of gun violence.
+
+The geographic concentration of vacancy and gun violence leaves open whether shootings change when vacant land returns to residential use. I ask how annual shootings changed in a Chicago census block group after housing construction first began on previously vacant land.
+
+# Chicago setting and related research
+
+## Chicago’s vacant residential land {#chicago-vacant-land}
+
+Vacant lots have been a persistent problem on Chicago's south and west sides for decades. In North Lawndale on the west side, the Cook County Treasurer [-@cooktreasurer2022] traced one block where about a quarter of the properties became vacant lots between 1938 and 1973. By 2022, 19 of its 43 properties were vacant lots. On the south side, @searcy2014 reports that Woodlawn had 1,169 vacant lots by 1990.
+
+The private market is not the only source of distressed vacant residential land. The Chicago Housing Authority (CHA) owned 34 of the 100 largest vacant residential plots in my 2025 sample, ranked by land area. CHA’s ten-year *Plan for Transformation*, dated January 6, 2000, called for replacing distressed family high-rises with mixed-income housing [@cha2000]. Demolition was already underway at the Robert Taylor Homes on the South Side, where it began in 1997 and ended in 2007. The effort to redevelop the land these high rises once stood on has largely been a failure. In a report for Impact for Equity, @brownmeeder2024 documented nearly 110 acres of vacant land across six CHA redevelopment sites.
+
+How do privately owned residential lots become vacant unused land? Homeowners may defer maintenance when they cannot finance repairs. Landlords may do the same when expected rental income is too low to justify the expense. As a building deteriorates, rehabilitation can cost more than it adds to the property’s value, leaving the building at risk of abandonment and demolition [@cmap2017]. Once the site is cleared, it can remain vacant for years if the expected value of a new home falls below the cost of construction [@glaesergyourko2005].
+
+There are several paths from private ownership of a vacant plot to public ownership. When the City of Chicago pays to demolish an unsafe building, it can record a lien against the property for the cost of the work. The owner retains title. If the lien remains unpaid, the City can seek foreclosure in court and can acquire the parcel at the resulting sale.^[Illinois Municipal Code, [65 ILCS 5/11-31-1(a)](https://www.ilga.gov/documents/legislation/ilcs/documents/006500050K11-31-1.htm).] The City’s land inventory also includes land acquired through Cook County’s tax scavenger sale, condemnation, and direct purchase [@cityland].
+
+Unpaid code-violation fines can also lead to the sale of privately owned land. In one case, companies owned by Suzie B. Wilson and Swedlana Dass accumulated more than $15 million in unpaid fines on neglected properties, many of them vacant lots on the South and West Sides [@bloomtoner2025]. After the City sued, the companies filed for bankruptcy. A federal bankruptcy judge authorized the companies to auction their properties to pay creditors, including the City. The companies held 812 properties when they filed in October 2024 and sold 275 parcels before the case entered liquidation in October 2025 [@wilson2026, 1–2].
+
+The City can also enforce a final code-violation judgment by recording a lien and seeking a judicial sale.^[Illinois Municipal Code, [65 ILCS 5/1-2.1-8(b)–(d)](https://www.ilga.gov/documents/legislation/ilcs/documents/006500050K1-2.1-8.htm).] In a separate case, Block Club Chicago reported in October 2026 that a Cook County judge had ordered eight South and West Side properties owned by Paul Cawley or his company sold to recover $1.15 million in unpaid fines. [@reed2026].
+
+Unpaid property taxes provide another route into public ownership. During the study period, the Cook County Land Bank Authority acquired tax certificates at the county’s scavenger sales [@landbankcertificates]. A tax certificate gives its holder a claim against the property for unpaid taxes. When no bidder buys that claim at the annual tax sale, Cook County holds it on behalf of the local taxing districts. This is what it means for a tax certificate to be forfeited to the county.^[Illinois Property Tax Code, [35 ILCS 200/21-225](https://www.ilga.gov/documents/legislation/ilcs/documents/003502000K21-225.htm).] The owner keeps title and can clear the claim by paying the redemption amount before the deadline. The certificate holder can petition the circuit court before that deadline for a tax deed. The court can order the deed if the redemption period passes without payment and the holder meets the legal requirements.^[Illinois Property Tax Code, [35 ILCS 200/22-30](https://www.ilga.gov/documents/legislation/ilcs/documents/003502000K22-30.htm).] The Land Bank can also acquire property by purchase, donation, or transfer from another public body [@landbank2022, sec. 4].
+
+### Residential vacancy in 2025 {#vacancy-2025}
+
+In 2025, 30,499 of Chicago’s 498,193 qualifying residential plots (6.12%) were vacant and unused. A plot qualifies for this descriptive analysis if CMAP mapped at least half of it as residential or vacant residential in 2010, 2013, 2015, 2020, or 2023. Vacancy was concentrated on the South and West Sides. Englewood alone had 3,657 vacant plots and West Englewood had 3,282. Together, those two community areas accounted for 22.8% of the citywide total.
+
+The City of Chicago owned 6,933 vacant plots, and Cook County, including its Land Bank Authority, owned 926. Together they held 25.8% of vacant plots [@cityland; @cookexempt]. In December 2025, 10,696 vacant residential plots (35.1%) remained in limbo [@ihscertificates]. They had no apparent use, and while Cook County held liens for unpaid property taxes, the deed was still held by the private owner. On the West Side and across much of the South Side, plots with certificates cluster in many of the same neighborhoods as publicly owned land.
+
+![Vacant residential plots by ownership and forfeited tax certificate status, Chicago, 2025](exhibits/vacant-residential-ownership-2025.png){#fig-vacancy-ownership fig-alt="Six maps of Chicago show concentrations of city-owned, county-owned and certificate-listed vacant plots on the South and West Sides. Private plots without a listed certificate extend farther across the city. The final panels locate other public owners and plots with mixed or unresolved records."}
+
+*Note.* Each dot represents one research plot. All six maps use the same scale and show community area boundaries. The ownership categories and sources are given in @tbl-city-ownership.
+
+| Recorded status in 2025 | Vacant plots | Share of vacant plots |
+|:---|---:|---:|
+| City of Chicago | 6,933 | 22.7% |
+| Cook County, including the Land Bank Authority | 926 | 3.0% |
+| Forfeited tax certificate, no identified public owner | 10,696 | 35.1% |
+| Named private owner, no listed certificate | 10,327 | 33.9% |
+| Other public owner, including the Chicago Housing Authority | 1,153 | 3.8% |
+| Mixed or unresolved records | 464 | 1.5% |
+| Total | 30,499 | 100.0% |
+
+: Ownership and tax status of vacant residential plots in Chicago, 2025 {#tbl-city-ownership}
+
+*Sources.* Author’s plot classifications, the City-Owned Land Inventory [@cityland], Cook County Assessor ownership records [@cookexempt; @cookaddresses; @cooksales], and the December 2025 forfeited tax certificate file [@ihscertificates].
+
+[Appendix A gives the ownership and tax certificate rules.](#ownership-methods)
+
+Public agencies owned 9,012 plots and Cook County held forfeited tax certificates on another 10,696, together accounting for 19,708 of Chicago’s 30,499 vacant residential plots (64.6%). Local government has significant unused leverage in Chicago's distressed housing markets.
+
+## Vacant land, housing investment, and gun violence {#related-research}
+
+In Philadelphia, @moyer2019 studied 541 blighted vacant lots in 110 clusters randomly assigned to greening, mowing and trash removal, or no intervention. Giving more weight to shootings closer to each lot, they estimated that the monthly rate of shootings causing injury or death fell by 6.8% with greening and by 9.2% with mowing and trash removal, each relative to untreated lots.^[The authors also counted shootings within 300 meters of each cluster. The estimated reductions were 10.6% for greening and 8.4% for mowing and trash removal. Both 95% confidence intervals included zero [@moyer2019, table 1].]
+
+@asa2026 followed 254 Philadelphia lots after demolition, 41 of which were redeveloped for housing or a business. Using a staggered difference-in-differences design, they estimated that redevelopment was associated with a 14.7% decline in the local density of violent crimes involving a firearm, or 27.3 fewer crimes per square mile per year. This outcome includes homicide, aggravated assault, and robbery. The study pooled housing and business construction, leaving the effect of residential infill alone unresolved.
+
+Chicago’s public housing demolitions offer evidence on the reverse transition, from occupied housing to cleared land. Homicides and calls reporting shots fired declined on blocks surrounding Chicago Housing Authority high-rises after they closed. Assaults increased in some neighborhoods where residents relocated, though researchers detected no increase in homicides there [@aliprantishartley2015]. Near the high-rises, crime began falling around the time residents moved out, before demolition [@sandler2017].
+
+New York City’s Ten-Year Plan invested roughly \$5 billion in building homes on vacant land and rehabilitating existing housing. Sale prices rose for homes near these investments [@schill2002], and researchers estimated that the additional property-tax revenue near new construction exceeded the city’s construction subsidies [@furmancenter2006]. Fewer shootings could explain some of the price gains if buyers valued safer streets, but I know of no study that estimates the plan’s effect on shootings near the homes it built.
+
+To my knowledge, this is the first study to use annual citywide imagery to track residential construction on previously vacant land and estimate its effect on nearby shootings. I follow 488,506 Chicago plots from 2010 through 2025 and identify 2,730 conversions from unused vacant land to housing. I pool all qualifying conversions regardless of how the housing was financed. A privately financed home, a home built on discounted public land, and a market-rate home built with both land and cash subsidies all count the same way. I compare changes in shootings in block groups where construction began with changes over the same years in groups that had yet to see a conversion. I follow each cohort through the end of the panel in 2025.
+
+# Data construction
+
+## Plot histories and housing conversions
+
+I follow 488,506 Chicago plots annually from 2010 through 2025 to identify where and when unused vacant land became housing. I define the sample using the 2010 land-use inventory from the Chicago Metropolitan Agency for Planning (CMAP), which maps how land is used across the region [@cmapinventories]. I include plots where CMAP identified land use on at least 99% of the plot and classified at least half its area as residential or vacant residential land. Mixed residential and commercial land does not count toward that threshold. A plot usually consists of one tax parcel. I group contiguous parcels when the Cook County Assessor links them for assessment in the same tax year, and I keep each plot’s membership fixed throughout the study.
+
+Assessor records alone can miss when construction begins. At 1336 N Hamlin Avenue, for example, the assessor still classified the plot as vacant in 2020, although construction was visible that year. To track physical changes, I use annual aerial photographs and historical parcel boundaries from Cook County GIS [@cookimagery; @cookboundaries]. I train a machine-learning classifier using plot histories I reviewed by hand. The classifier uses images of each plot and its surroundings, along with assessor records and construction and demolition permits [@cookuniverse; @cookcharacteristics; @citypermits]. CMAP’s 2010, 2013, 2015, 2020, and 2023 inventories provide additional land-use labels for training [@cmapinventories].
+
+The annual tables report seven land-use categories. [Appendix A](#clear-histories) defines the states and explains how I distinguish a side yard or another active open use from unused vacant land. I count a housing conversion when an unused vacant plot becomes housing, either directly or after one or more years of visible construction. When construction is visible, I date treatment to the first year of construction once a later image confirms housing. When housing appears directly after vacancy, I use the first year the dwelling is visible. On 444 held-out plots selected to include difficult histories, the model achieved an F1 score of 96.1% for identifying plots with a one-way vacancy-to-housing conversion. The [confusion matrix](#fig-validation-confusion) reports performance for each annual state.
+
+![Predicted land use at 1336 N Hamlin Avenue, 2019–2021. The model and manual review both date the start of construction to 2020.](data_construction_assets/hamlin-conversion-2019-2021.png){#fig-hamlin-conversion .lightbox fig-alt="Three annual aerial photographs of 1336 N Hamlin Avenue. The plot outlined in yellow is vacant in 2019, under construction in 2020, and occupied by a residential structure in 2021. The assessor listed vacant land with a $0 building assessment in 2019 and 2020. In 2021 the assessor recorded a class 211 apartment building, a $45,058 building assessment, and a 3,714-square-foot building constructed that year."}
+
+### Annual land use and housing transitions {#annual-v12}
+
+Unused vacancy increased over most of the study period. The number of unused vacant plots rose from 27,028 in 2010 to 30,272 in 2022, then fell in each of the next three years. By 2025, the count was 214 below its peak and 3,030 above its 2010 level.
+
+::: {#table-annual .table-wrap}
+
+{{< include data_construction_assets/table-annual.md >}}
+
+: Annual land use on the 488,506 study plots {#tbl-annual-land-use}
+
+:::
+
+*Note.* Each plot appears once per year. Other active open land includes uses such as parking lots and community gardens. Other buildings combines nonresidential buildings and buildings of unknown use.
+
+Across 2011–2025, I identify 2,730 transitions from unused vacancy to housing and 6,618 from housing to unused vacancy (@tbl-annual-transitions). In 2023, for the first time in the series, more plots began a transition to housing (222) than to vacancy (216). The same was true in 2024 (205 to housing and 201 to vacancy) and 2025 (142 and 115). The 2025 housing count includes only direct transitions because the imagery ends before I can confirm housing on plots still under construction.
+
+::: {#table-annual-transitions .table-wrap}
+
+{{< include data_construction_assets/table-annual-transitions.md >}}
+
+: Confirmed transitions between unused vacant land and housing, by year the transition began {#tbl-annual-transitions}
+
+:::
+
+*Note.* As in the event study, I count a housing conversion in the first year construction is visible if later imagery confirms housing. For the reverse transition, I use the first year of visible demolition if the plot subsequently becomes unused vacant land. For direct changes, I use the first year the new land use appears. Changes in total vacancy in @tbl-annual-land-use also reflect transitions involving other land uses.
+
+## Census block groups and pretreatment characteristics
+
+I measure housing conversions and shootings within fixed 2020 census block groups. A block group is a statistical subdivision of a census tract made up of neighboring census blocks. In Chicago, a census block often corresponds to a street block, although rail lines and waterways can also define its edges [@censusglossary]. Among the 2,088 block groups in my event-study sample, the median land area is 41 acres and the median number of census blocks is 16.
+
+I assign each housing conversion to the block group containing a point inside the plot and count how many conversions begin in each group each year. For shootings, I count one incident per Chicago Police Department case number, including cases with multiple victims [@cpdvictims]. I assign each incident to the year of its earliest recorded event and to the block group containing its earliest valid coordinates. Of the 37,760 recorded incidents in 2011–2025, I could assign 37,699 to a study block group.
+
+The 2010 images establish each plot’s initial land use, making 2011 the first year I can identify a conversion. Of the 2,167 Chicago block groups in the panel, I exclude the 79 that already had a conversion in 2011. Among the remaining groups, 621 experienced their first observed conversion between 2012 and 2025. I call these groups *switchers*. The other 1,467 are *non-switchers*. For the pretreatment comparison, I divide non-switchers according to whether at least one plot in the study sample was classified as unused vacant land in 2011.
+
+![Chicago block groups by first housing conversion, 2011–2025](exhibits/switcher-map.svg){#fig-first-conversions fig-alt="Chicago census block groups by first housing conversion. Teal marks switchers, gray marks non-switchers, and gold marks groups with a conversion in the 2011 baseline."}
+
+<!-- Descriptive statistics from output/citywide-2011-vacancy-controls/baseline-comparison.csv. -->
+
+::: {.table-wrap}
+
+| Characteristic | Switchers | Non-switchers with a qualifying vacant plot in 2011 | Non-switchers without a qualifying vacant plot in 2011 |
+|:---|---:|---:|---:|
+| Block groups | 621 | 715 | 752 |
+| Median land area (acres) | 42.5 | 42.2 | 40.1 |
+| Median number of qualifying vacant plots in 2011 | 4 | 4 | 0 |
+| Residents per block group | 1,296 | 1,199 | 1,245 |
+| Mean age (years) | 34.3 | 35.4 | 36.9 |
+| Black, non-Hispanic (%) | 33.3 | 62.5 | 14.1 |
+| Hispanic, any race (%) | 29.8 | 21.3 | 26.9 |
+| White, non-Hispanic (%) | 30.7 | 12.9 | 49.4 |
+| Median household income (2010 dollars) | \$48,284 | \$40,797 | \$59,386 |
+| Shooting incidents per block group in 2010 | 1.22 | 1.74 | 0.33 |
+
+: Chicago block groups before housing conversion^[Each block group receives equal weight. Land area uses 2020 boundaries [@censustiger], demographics and shootings use 2010 records [@censussf1; @cpdvictims], and income averages the block-group medians from the 2006–2010 American Community Survey [@censusacs].] {#tbl-pretreatment}
+
+:::
+
+Of the 621 future switchers, 573 already had a qualifying vacant plot in 2011. Future switchers and non-switchers with vacant land each had a median of four such plots, but their shooting counts differed before construction began. In 2010, future switchers averaged 1.22 shooting incidents per block group, compared with 1.74 among non-switchers with vacant land and 0.33 among non-switchers without it.
+
+# Empirical design
+
+The unit of observation is a 2020 census block group observed annually from 2011 through 2025. The outcome is its annual number of shooting incidents. A group enters treatment in the first year housing construction begins on previously vacant land within its boundaries. It remains treated in subsequent years, including years when additional plots convert.
+
+I date a conversion to the first year of visible construction when subsequent imagery confirms housing. For a direct transition from vacant land to housing, I use the first year housing is visible. My labeled plot histories start in 2010. The study includes block groups with zero recorded conversions in 2011.
+
+I use the event-study estimator developed by @dechaisemartin2022 [sec. 1]. The comparison allows changes in shootings after first construction to vary across groups and over time.
+
+I group switchers into cohorts by the calendar year of their first conversion. For example, to estimate the effect at event year +2 for the 2016 cohort, I compare the change in shootings from 2015 to 2018 in that cohort with the change over the same years in block groups with no conversion through 2018. A group that first converts in 2019 can therefore serve as a control. I average the cohort estimates, weighting each cohort by the number of switching block groups it contributes at +2. With a zero-conversion baseline, these post-event estimates coincide with those of @callawaysantanna2021 when treatment is coded as having ever converted and the same controls and cohort weights are used [@dechaisemartin2022, 13–16, eq. (5)].
+
+For the main estimate, I average the annual shooting differences over every observed year from first construction through 2025. I weight each event year by the number of switching groups still observed, so each observed year in each treated group receives equal weight. I calculate the confidence interval by omitting one block group at a time and repeating the full comparison, including that group’s contributions as a control for earlier cohorts. The event-year intervals in the figure use analytical standard errors clustered by block group.
+
+A causal interpretation requires that future construction has no effect on shootings before its recorded onset. It also requires parallel trends [@dechaisemartin2022, assumptions 3–4]. Without conversions, future switchers and their eligible controls would have experienced the same expected year-to-year changes in shootings. The start of the imagery record gives me no particular reason to expect neighborhoods to be on similar development or violence trajectories in 2011.
+I estimate pre-construction placebos to assess whether shootings were already changing differently in block groups that would receive housing construction and those that would serve as their controls. A difference before construction would raise concern that the groups would also have followed different shooting trends in its absence. I make these comparisons separately for each cohort, defined by the year construction first began. For example, the +1 estimate for the 2014 cohort compares its change in annual shootings from 2013 to 2015 with the change in block groups that remained untreated through 2015. Those controls include groups that first switched in 2016 or later and groups that never switched during the study. The −3 placebo asks how those same groups had fared over the preceding two years. Keeping 2013 as the reference year, I subtract each block group’s 2013 shooting count from its 2011 count and compare the average difference for the 2014 cohort with the average difference for its controls. At each placebo horizon, I average the estimates across all cohorts with the required years of data, weighting each by the number of switching block groups it contributes.
+
+## Event-study sample {#geography-and-sample}
+
+::: {#sample-counts}
+
+{{< include exhibits/_geographic-counts.md >}}
+
+: Block groups and housing conversions in the event-study sample {#tbl-study-sample}
+
+:::
+
+# Results
+
+## Annual shootings after first construction {#citywide-shooting-difference}
+
+During 5,207 years of follow-up across 621 treated block groups, I estimate 0.128 fewer shooting incidents per block group per year relative to changes in groups where construction had yet to begin (95% CI for the difference −0.242 to −0.014). The interval corresponds to about 1 to 24 fewer incidents per 100 block-group years. Groups where construction began near the end of the study contribute fewer years to this average.
+
+## Chicago event study
+
+@fig-citywide-event-study shows the estimates before and after first construction. In [Appendix B](#appendix-robustness), @tbl-annual-shootings gives the coefficient, standard error, confidence interval, and group counts for each event year.
+
+![Annual shooting differences around first housing construction on vacant land in Chicago](exhibits/citywide-event-study-1.png){#fig-citywide-event-study fig-alt="Shooting differences from event year −8 through +13 with pointwise confidence intervals and counts of contributing block groups."}
+
+*Note.* Points show differences in annual shooting incidents per switching block group relative to year −1, the year before first construction (open diamond). Year 0 is the first conversion. Each estimate compares switching groups with eligible controls over the same calendar years. Whiskers show pointwise 95% confidence intervals with standard errors clustered by block group.
+
+{{< include exhibits/_citywide-placebos.md >}}
+
+One year after construction began, the 2020–2024 cohorts accounted for 191 of the 592 contributing block groups (32%). Together they contributed −0.142 shootings per group to the citywide estimate of −0.165, or about 86% of the estimated decline.  Noticing this difference prompted me to examine whether the neighborhoods where construction began in 2020–2025 differed from those where it began in 2012–2019.
+
+![Cohort contributions to the citywide shooting estimates by event year](exhibits/weighted-contributions.png){#fig-cohort-contributions fig-alt="Heatmap with first-construction cohorts in rows and all observed post-construction years, 0 through +13, in columns. At +1 every cohort from 2020 through 2024 makes a negative contribution, together accounting for most of the citywide estimate."}
+
+*Note.* Each cell is the cohort’s estimated shooting difference multiplied by its share of switchers observed at that event year. Each column sums to the citywide estimate before rounding. Gray cells are beyond the end of follow-up in 2025.
+
+## Heterogeneity {#heterogeneity}
+
+### Where construction occurred {#housing-prices-before-construction}
+
+I rank block groups by total assessed value per residential acre in 2010. I add the assessed value of eligible homes and vacant residential lots and divide by their combined acreage [@cookvalues; @cookboundaries]. Across the 2,062 groups with at least one eligible home, the median was \$296,726 per residential acre, or about \$2.97 million per acre in estimated 2010 market value at Cook County’s 10% assessment level.^[See the [county assessment levels](https://cook-county.legistar.com/LegislationDetail.aspx?ID=3023801&GUID=C455074B-3778-42B2-BEBE-3CF298548D51) and the [per-acre calculation](#assessed-value-per-acre).]
+
+Construction shifted toward neighborhoods with less assessed value per acre. Among groups that first switched in 2012–2019, 31% (123 of 401) fell below the median. Among ranked groups that first switched in 2020–2025, 65% (143 of 219) fell below it. One additional group first switched in 2022 and had no eligible home in 2010.
+
+Recent switchers were also farther from downtown. I measure straight-line distance from the geographic center of each 2020 census block group to the intersection of State and Madison streets. The 220 recent switchers averaged 6.76 miles from the intersection, compared with 5.84 miles for the 401 earlier switchers, a difference of 0.92 miles.
+
+Recent switchers had fewer permits for new housing in 2006–2009, with a median of one per block group compared with two for earlier switchers. They had more unused vacant plots in 2011, with a median of six per block group compared with four. In 2010, recent switchers averaged 1.82 shooting incidents per block group, about twice the average for earlier switchers (0.88). Together, these differences suggest that after 2019, housing construction on vacant land reached neighborhoods with greater barriers to development.
+
+![Chicago block groups by period of first housing construction on previously vacant land](exhibits/early-recent-switchers.png){#fig-first-switchers-2021 fig-alt="Side-by-side Chicago maps show 401 switching block groups in 2012–2019 in purple on the left and 220 in 2020–2025 in teal on the right."}
+
+### Shooting differences by assessed value per residential acre {#shooting-differences-by-baseline-housing-price}
+
+| First construction year | Lower half | Upper half |
+|:---|---:|---:|
+| 2012–2019 | +0.059 | −0.019 |
+| 2020–2024 | −0.454 | −0.206 |
+
+: Shooting differences one year after first construction, by cohort period and baseline assessed value {#tbl-assessed-value}
+
+*Note.* Entries are differences in annual shooting incidents per switching block group. Within each period, both halves of the assessed-value distribution use the same cohort weights. Groups first switching in 2025 have no year +1 observation.
+
+Among 2020–2024 switchers, I estimate 0.454 fewer shootings per group one year after construction in the lower half (95% CI for the difference −0.865 to −0.042) and 0.206 fewer in the upper half (−0.505 to +0.093). The estimated difference between halves was −0.248 shootings per group (−0.755 to +0.260). These estimates include construction on both publicly and privately sold land. The City of Chicago or the Cook County Land Bank Authority sold at least one first-year construction plot in 28 of 220 groups (12.7%) where construction began in 2020–2025, up from 11 of 401 (2.7%) in 2012–2019.^[I count sales in the year construction began or the preceding five years. I match plots by parcel number to dated dispositions in the City-Owned Land Inventory [@cityland] and to sales naming the City or the Land Bank as seller in the Cook County Assessor’s sales records [@cooksales].] Of the 28 later groups with a documented public sale, 22 (79%) were in the lower half of assessed value, compared with 143 of all 219 ranked groups in those cohorts (65%). The increase in public sales came chiefly from the Land Bank, which sold first-year plots in 19 later groups and one earlier group.
+
+![Shooting differences around first construction by baseline assessed value per residential acre](exhibits/assessed-per-acre-event-study.png){#fig-market-event-study fig-alt="Two panels show annual shooting differences in the lower and upper halves of assessed value per acre. Among 2020–2024 switchers, the estimated decline one year after construction is larger in the lower half."}
+
+## Robustness checks
+
+Among the 2,062 ranked block groups, comparing switchers with controls in the same quartile of total assessed value per residential acre gave a pooled estimate of −0.085 shootings per treated group per year (95% CI −0.196 to +0.027). The lowest quartile had the largest estimated decline (−0.321, 95% CI −0.794 to +0.152). I also examined whether shootings shifted across block-group boundaries. That does not appear to be occurring. After construction began next door, adjacent groups with no conversion of their own by that year averaged 0.029 more shootings per year than predicted (95% CI −0.117 to +0.175). The annual estimates show no sustained increase. [Appendix B reports the robustness checks.](#appendix-robustness)
+
+# Discussion
+
+My results suggest that building housing on vacant residential lots may help reduce gun violence in Chicago. In the main analysis, I estimate 0.128 fewer shootings per block group per year after construction began, relative to groups where construction had yet to begin (95% confidence interval for the difference, −0.242 to −0.014). When I restrict comparisons to block groups in the same quartile of total assessed value per residential acre, the estimate is −0.085 shootings per block group per year. The 95% confidence interval for this within-quartile estimate includes zero (−0.196 to +0.027).
+
+A causal interpretation depends on the parallel trends assumption. In the absence of construction, shootings in block groups where construction began would have followed the same trend, on average, as in groups where construction had yet to begin. The event-study estimates show no clear divergence before construction, but they are too imprecise to rule out meaningful differences in those trends.
+
+After 2019, housing construction on vacant land reached neighborhoods that began the study with more vacancy and more shootings. In 12.7% of block groups where construction began in 2020–2025, the City of Chicago or the Cook County Land Bank Authority had sold at least one of the first plots developed, up from 2.7% in 2012–2019. Of the 28 later groups with a public sale, 22 were in the lower half of assessed value per residential acre. Among all groups where construction began in 2020–2024, including those with and without a recorded public sale, I estimate a larger decline in shootings one year later in that same half. The difference between halves is imprecisely estimated and sensitive to how neighborhood value is measured. To me, these findings suggest that public land transfers and subsidies for market-rate housing could help get homes built in distressed neighborhoods where construction has been difficult and, through that new housing, help reduce gun violence.
+
+# Conclusion
+
+In 1990, Chicago and New York each recorded about 31 homicides per 100,000 residents. By 2000, New York’s rate had fallen below 9, while Chicago’s remained near 22 [@coppolo2005, tables 1 and 6]. Prominent accounts of New York’s decline have emphasized changes in police management and deployment and the waning of the crack cocaine epidemic [@moskos2025; @messner2007]. Over the same period, New York was rebuilding neighborhoods that had experienced extensive abandonment. By 2000, its Ten-Year Plan had supported the construction of roughly 22,000 homes and the rehabilitation of another 44,000 in formerly vacant buildings [@schill2002, table 2].
+
+The Chicago findings raise the possibility that New York’s rebuilding and the persistence of vacant land on Chicago’s South and West Sides help explain why homicide fell so much further in New York. 1990s New York City and 2010s Chicago are obviously very different settings, and it is an over extension of my findings to apply them mechanically to New York City. That being said, I have been surprised at how little I have found attempting to estimate precisely them impact NYC's massive housing construction and rehabilitation spree had on declining violence in the city. Given the interest in explaining that decline and the results of my work here, it seems like an avenue for further work.
+
+Chicago’s vacant lots are usually understood in terms of what its neighborhoods have lost. In 2025, I identified 30,499 residential plots that stood vacant and unused. The City of Chicago owned 6,933 of them, giving it a direct role in deciding where homes are built and on what terms. A sustained effort to build homes that residents can afford could also make surrounding blocks safer and, where new tax revenue exceeds the public cost of development and services, strengthen the city’s finances. At a time when housing costs have put many major cities out of reach for working households, Chicago has the opportunity to build tens of thousands of affordable homes on transit-served lots with access to a first-class downtown core. Few cities are facing the fiscal challenges of the magnitude Chicago is currently grappling with, but none have an opportunity to build on this scale. 
+
+# Appendix A. Data construction {#appendix-data-construction}
+
+{{< include _data-construction-appendix-source.qmd >}}
+
+# Appendix B. Robustness and event-study estimates {#appendix-robustness}
+
+{{< include _robustness-appendix-source.qmd >}}
+
+# References
+
+::: {#refs}
+:::

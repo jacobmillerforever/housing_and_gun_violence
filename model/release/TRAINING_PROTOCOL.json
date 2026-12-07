@@ -1,0 +1,146 @@
+{
+  "candidates": {
+    "rich_equal": [
+      "rich",
+      false
+    ],
+    "rich_balanced": [
+      "rich",
+      true
+    ],
+    "compact_balanced": [
+      "compact",
+      true
+    ]
+  },
+  "decoders": [
+    {
+      "switch": 0.0,
+      "reversal": 0.0,
+      "adaptive": 0.0
+    },
+    {
+      "switch": 0.0,
+      "reversal": 0.0,
+      "adaptive": 0.7
+    },
+    {
+      "switch": 0.0,
+      "reversal": 0.0,
+      "adaptive": 1.4
+    },
+    {
+      "switch": 0.0,
+      "reversal": 1.5,
+      "adaptive": 0.0
+    },
+    {
+      "switch": 0.0,
+      "reversal": 1.5,
+      "adaptive": 0.7
+    },
+    {
+      "switch": 0.0,
+      "reversal": 1.5,
+      "adaptive": 1.4
+    },
+    {
+      "switch": 0.7,
+      "reversal": 0.0,
+      "adaptive": 0.0
+    },
+    {
+      "switch": 0.7,
+      "reversal": 0.0,
+      "adaptive": 0.7
+    },
+    {
+      "switch": 0.7,
+      "reversal": 0.0,
+      "adaptive": 1.4
+    },
+    {
+      "switch": 0.7,
+      "reversal": 1.5,
+      "adaptive": 0.0
+    },
+    {
+      "switch": 0.7,
+      "reversal": 1.5,
+      "adaptive": 0.7
+    },
+    {
+      "switch": 0.7,
+      "reversal": 1.5,
+      "adaptive": 1.4
+    },
+    {
+      "switch": 1.5,
+      "reversal": 0.0,
+      "adaptive": 0.0
+    },
+    {
+      "switch": 1.5,
+      "reversal": 0.0,
+      "adaptive": 0.7
+    },
+    {
+      "switch": 1.5,
+      "reversal": 0.0,
+      "adaptive": 1.4
+    },
+    {
+      "switch": 1.5,
+      "reversal": 1.5,
+      "adaptive": 0.0
+    },
+    {
+      "switch": 1.5,
+      "reversal": 1.5,
+      "adaptive": 0.7
+    },
+    {
+      "switch": 1.5,
+      "reversal": 1.5,
+      "adaptive": 1.4
+    }
+  ],
+  "iterations": 650,
+  "depth": 6,
+  "seed": 3821,
+  "balanced_weights": "Inverse square root of class frequency, relative to largest class, capped at three. Within each class scale by inverse square root of number of training parcels in that spatial group and class, normalized to retain the class total.",
+  "extra_features": "Assessor class 390 in given year, fraction over the entire retrospective history, and fraction over the adjacent five years.",
+  "folds": "Three deterministic folds of complete spatial components containing class-390 training sites. Omit all plots from each held component for its PCA, boundary and classifier fits.",
+  "loss": "0.50 full-validation annual error + 0.15 (1 - full-validation macro F1) + 0.10 (1 - full-validation active-open-land F1) + 0.20 class-390 spatial training-fold balanced annual error across O and other physical uses + 0.05 exact conversion-onset symmetric differences per complete validation history.",
+  "test_used_for_selection": false,
+  "spatial_training_folds": {
+    "227_343": 0,
+    "223_347": 1,
+    "223_355": 2,
+    "219_368": 0,
+    "221_366": 1,
+    "215_359": 2,
+    "224_353": 0,
+    "218_359": 1,
+    "218_365": 2,
+    "223_354": 0,
+    "214_367": 1,
+    "221_365": 2,
+    "224_355": 0,
+    "218_352": 1,
+    "221_354": 2,
+    "220_366": 0,
+    "220_346": 1,
+    "221_364": 2,
+    "222_354": 0,
+    "217_360": 1,
+    "222_361": 2,
+    "224_354": 0,
+    "222_351": 1,
+    "216_363": 2,
+    "220_350": 0,
+    "220_361": 1,
+    "218_357": 2
+  },
+  "split_lock_sha256": "ed0d0a20480813803a478ae6be563dcfe6cc0f7d52b0d0019a4e0e5773540c76"
+}

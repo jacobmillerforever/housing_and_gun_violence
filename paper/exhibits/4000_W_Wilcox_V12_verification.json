@@ -1,0 +1,295 @@
+{
+  "model": "V12",
+  "histories": "output\\site-state-v12\\parcel_histories_2010_2025.parquet",
+  "histories_sha256": "81cad9c460a021f7467152d52cabbc8c1a3633e41692bcb5b1825c9ea6d06a27",
+  "block_group": "170312607001",
+  "plots": 195,
+  "frames": [
+    {
+      "year": 2010,
+      "shootings": 4,
+      "running": 4,
+      "victims": 5,
+      "running_victims": 5,
+      "vacant": 73,
+      "gains": null,
+      "losses": null,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 30,
+        "county": 1,
+        "forfeited": 22,
+        "other": 20
+      }
+    },
+    {
+      "year": 2011,
+      "shootings": 5,
+      "running": 9,
+      "victims": 6,
+      "running_victims": 11,
+      "vacant": 75,
+      "gains": 0,
+      "losses": 2,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 1,
+        "forfeited": 23,
+        "other": 20
+      }
+    },
+    {
+      "year": 2012,
+      "shootings": 5,
+      "running": 14,
+      "victims": 5,
+      "running_victims": 16,
+      "vacant": 78,
+      "gains": 0,
+      "losses": 3,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 1,
+        "forfeited": 26,
+        "other": 20
+      }
+    },
+    {
+      "year": 2013,
+      "shootings": 2,
+      "running": 16,
+      "victims": 2,
+      "running_victims": 18,
+      "vacant": 82,
+      "gains": 0,
+      "losses": 5,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 2,
+        "forfeited": 29,
+        "other": 20
+      }
+    },
+    {
+      "year": 2014,
+      "shootings": 7,
+      "running": 23,
+      "victims": 8,
+      "running_victims": 26,
+      "vacant": 82,
+      "gains": 0,
+      "losses": 1,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 2,
+        "forfeited": 28,
+        "other": 21
+      }
+    },
+    {
+      "year": 2015,
+      "shootings": 5,
+      "running": 28,
+      "victims": 5,
+      "running_victims": 31,
+      "vacant": 82,
+      "gains": 0,
+      "losses": 0,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 2,
+        "forfeited": 28,
+        "other": 21
+      }
+    },
+    {
+      "year": 2016,
+      "shootings": 5,
+      "running": 33,
+      "victims": 6,
+      "running_victims": 37,
+      "vacant": 86,
+      "gains": 0,
+      "losses": 4,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 2,
+        "forfeited": 32,
+        "other": 21
+      }
+    },
+    {
+      "year": 2017,
+      "shootings": 2,
+      "running": 35,
+      "victims": 2,
+      "running_victims": 39,
+      "vacant": 87,
+      "gains": 0,
+      "losses": 1,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 2,
+        "forfeited": 33,
+        "other": 21
+      }
+    },
+    {
+      "year": 2018,
+      "shootings": 9,
+      "running": 44,
+      "victims": 11,
+      "running_victims": 50,
+      "vacant": 87,
+      "gains": 0,
+      "losses": 0,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 2,
+        "forfeited": 33,
+        "other": 21
+      }
+    },
+    {
+      "year": 2019,
+      "shootings": 7,
+      "running": 51,
+      "victims": 11,
+      "running_victims": 61,
+      "vacant": 88,
+      "gains": 0,
+      "losses": 2,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 3,
+        "forfeited": 34,
+        "other": 20
+      }
+    },
+    {
+      "year": 2020,
+      "shootings": 8,
+      "running": 59,
+      "victims": 11,
+      "running_victims": 72,
+      "vacant": 89,
+      "gains": 0,
+      "losses": 1,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 3,
+        "forfeited": 34,
+        "other": 21
+      }
+    },
+    {
+      "year": 2021,
+      "shootings": 12,
+      "running": 71,
+      "victims": 18,
+      "running_victims": 90,
+      "vacant": 90,
+      "gains": 0,
+      "losses": 0,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 3,
+        "forfeited": 35,
+        "other": 21
+      }
+    },
+    {
+      "year": 2022,
+      "shootings": 10,
+      "running": 81,
+      "victims": 16,
+      "running_victims": 106,
+      "vacant": 90,
+      "gains": 0,
+      "losses": 0,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 3,
+        "forfeited": 35,
+        "other": 21
+      }
+    },
+    {
+      "year": 2023,
+      "shootings": 10,
+      "running": 91,
+      "victims": 12,
+      "running_victims": 118,
+      "vacant": 90,
+      "gains": 0,
+      "losses": 0,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 3,
+        "forfeited": 35,
+        "other": 21
+      }
+    },
+    {
+      "year": 2024,
+      "shootings": 10,
+      "running": 101,
+      "victims": 12,
+      "running_victims": 130,
+      "vacant": 92,
+      "gains": 0,
+      "losses": 2,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 3,
+        "forfeited": 36,
+        "other": 22
+      }
+    },
+    {
+      "year": 2025,
+      "shootings": 3,
+      "running": 104,
+      "victims": 3,
+      "running_victims": 133,
+      "vacant": 92,
+      "gains": 0,
+      "losses": 0,
+      "plots": 195,
+      "vacant_by_status_2025": {
+        "city": 31,
+        "county": 3,
+        "forfeited": 36,
+        "other": 22
+      }
+    }
+  ],
+  "cumulative_frame": {
+    "running": 104,
+    "running_victims": 133,
+    "vacant": 92,
+    "plots": 195,
+    "distinct_gains": 0,
+    "infill_other_use": 0,
+    "vacant_by_status_2025": {
+      "city": 31,
+      "county": 3,
+      "forfeited": 36,
+      "other": 22
+    }
+  }
+}

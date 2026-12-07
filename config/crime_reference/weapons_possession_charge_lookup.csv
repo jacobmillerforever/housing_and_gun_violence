@@ -1,0 +1,364 @@
+statute,description,include,category,firearm_specific,reason,firearm_basis
+10-8-526,CTA - WEAPONS ON (98-126-1.15),True,other_possession_carry,False,Weapons carried on transit,ambiguous_or_nonfirearm_weapon
+10-8-526,CTA- WEAPONS ON (016-110-1.28),True,other_possession_carry,False,Weapons carried on transit,ambiguous_or_nonfirearm_weapon
+3-42-020-E,TAX IMPOSED-UNLWFL CONCEAL OF CIGARETTES/OFFER FOR SALE,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+4-144-190,REPLICA FIREARMS/PELLET GUNS,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+4-144-190,REPLICA FIREARMS/PELLET GUNS (SOLICITATION),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+4-332-140,WEAPONS VIOLATION SALE OF AIR RIFLE/TOY FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+430 ILCS 65.0/13.2,FAIL ADDRESS CHANGE/FOID,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+430 ILCS 65.0/14-D-5,FALSE INFO ON FOID APPLICATION,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+430 ILCS 65.0/2-A-1,FIREARM W/O VALID FOID/ELIG,True,foid_firearm_possession,True,Firearm or ammunition possession without valid FOID,foid_firearm_possession_65_2_a1
+430 ILCS 65.0/2-A-1,FIREARM W/O VALID FOID/ELIG 2+,True,foid_firearm_possession,True,Firearm or ammunition possession without valid FOID,foid_firearm_possession_65_2_a1
+430 ILCS 65.0/2-A-1,FIREARM/FOID INVALID/NOT ELIG,True,foid_firearm_possession,True,Firearm or ammunition possession without valid FOID,foid_firearm_possession_65_2_a1
+430 ILCS 65.0/2-A-1,POSS FIR W/ FOID EXP <6 MO/ELIG,True,foid_firearm_possession,True,Firearm or ammunition possession without valid FOID,foid_firearm_possession_65_2_a1
+430 ILCS 65.0/2-A-1,POSSESS FIREARM FOID EXPIRED,True,foid_firearm_possession,True,Firearm or ammunition possession without valid FOID,foid_firearm_possession_65_2_a1
+430 ILCS 65.0/2-A-1,POSSESS FIREARM FOID EXPIRED/NOT ELIG,True,foid_firearm_possession,True,Firearm or ammunition possession without valid FOID,foid_firearm_possession_65_2_a1
+430 ILCS 65.0/2-A-1,POSSESS REVOKED FIREARM FOID,True,foid_firearm_possession,True,Firearm or ammunition possession without valid FOID,foid_firearm_possession_65_2_a1
+430 ILCS 65.0/2-A-2,POSS AMMUNITION - W/O VALID FOID,True,ammunition,False,Firearm or ammunition possession without valid FOID,ammunition_only
+430 ILCS 65.0/2-A-2,POSS AMMUNITION - W/O VALID FOID (SOLICITATION),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+430 ILCS 65.0/3-A,ILLEGAL TRANSFER FIREARM/3RD+,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+430 ILCS 65.0/3-A,ILLEGAL TRANSFER FIREARMS,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+430 ILCS 65.0/3-B,FAIL KEEP RECORD OF TRANSFER/FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+430 ILCS 65.0/4.1-C,ENTER FALSE INFO ENDORSEMENT AFFIDAVIT,False,excluded_other,False,Administrative/licensing action without standalone firearm/ammunition possession,excluded_broad
+430 ILCS 65.0/9.5-A,FL TO SURRENDER FOID CARD,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+430 ILCS 66.0/10-C-1,CARRY HANDGUN NOT CONCEALED VALID FCCL HOLDER,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/10-G,FIREARM CONCEAL CARRY LICENSE REQUIRED,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/10-H,FAILURE TO DISCLOSE POSS/LOCATION TO LAW ENFORCEMENT,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/10-H,FCCL FL DISCL CONCEALED FIR,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/10-H,FCCL FL DISCL CONCEALED FIR/2+,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/10-H,NONRESID FL DISCL CONCL FIR,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/55-A,FL/NOTIFY DEPT OF ADDR CHANGE,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+430 ILCS 66.0/55-B,FL/NOTIFY DEPT OF LOST LICENSE,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+430 ILCS 66.0/65-A-1,CARRY CONCEALED FIR/AIRPORT/2+,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-1,CARRY CONCEALED FIR/AIRPORT/2+ (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+430 ILCS 66.0/65-A-1,CARRY CONCL FIR/LOCAL GOVT,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-1,CARRY CONCL FIR/PUBLIC SCH/2+,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-1,CARRY CONCL FIREARM/PUB SCHOOL,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-10,CARRY CONCL/PUBLIC EVENT,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-10,CARRY CONCL/PUBLIC EVENT/2+,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-12,CARRY CONCL FIR/PLAYGROUND,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-13,CARRY CONCL FIR/PARK FACILITY,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-13,CARRY CONCL FIR/PARK FACILITY/2+,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-14,CARRY CONCL FIR/FOREST PRESV,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-15,CARRY CONCL FIR/UNIVERSITY,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-17,CARRY CONCL FIR/STADIUM/ARENA,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-19,CARRY CONCEALED FIR/AIRPORT,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-23,CARRY CONCL FIR/FEDERAL LAW,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-23,CARRY CONCL FIR/FEDERAL LAW/2+,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-3,CARRY CONCL FIR/GOVT BUILDING,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-4,CARRY CONCL FIR/COURT BLDG,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-5,CARRY CONCL FIR/LOCAL GOVT/2+,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-7,CARRY CONCEALED FIR/HOSPITAL,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-8,CARRY CONCL FIR/PUB TRANSP,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-8,CARRY CONCL FIR/PUB TRANSP/2+,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-9,CARRY CONCL FIR/ALCOHOL EST,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-A-9,CARRY CONCL FIR/ALCOHOL EST/2+,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/65-G,FL TO SURRENDER CONCL LICENSE,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+430 ILCS 66.0/70-D,CARRY CONCEAL FIREARM/UNDER INFLU/1-2,True,concealed_carry,True,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,handgun_carry_66_5
+430 ILCS 66.0/70-E,VIOLATE CONCEAL/CARRY ACT,True,concealed_carry,False,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,ambiguous_carry_act_violation_66_70e
+430 ILCS 66.0/70-E,VIOLATE CONCEAL/CARRY ACT/2+,True,concealed_carry,False,Broad carrying/license/disclosure restriction; administrative address/lost/surrender labels excluded,ambiguous_carry_act_violation_66_70e
+520 ILCS 5.0/2.33-N,WILDLIFE - UNLAWFUL TRANSPORT OF WEAPON,False,excluded_other,False,Wildlife-specific transport offense outside the selected criminal and municipal possession/carrying categories,excluded_broad
+625 ILCS 5.0/4-103-A-3,CONCEAL/MISREPRESENT VEHICLE ID,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+625 ILCS 5.0/4-103-A-3,IVC AID/ABET CONCEAL/MISREP VEH ID,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/10-2-A-4,AGG KIDNAPING-CONCEAL IDENTITY,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/10-2-A-6,KIDNAPING/ARMED WITH FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/10-2-A-6,KIDNAPING/ARMED WITH FIREARM (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/10-2-A-7,KIDNAPING/DISCHARGE FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/10-2-A-8,KIDNAPING/DISCHARGE FIREARM/HARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/10-5-B-1,CHILD ABDUCTION CONCEAL/DETAIN,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/10-5-B-3,CHILD ABDUCTION/FATHER CONCEALS,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/11-1.30-A-1,AGG CRIM SEX ASSAULT/WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/11-1.30-A-1,AGG CRIM SEX ASSAULT/WEAPON (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/11-1.30-A-1,AGG CRIM SEX ASSAULT/WEAPON (CONSPIRACY),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/11-1.30-A-8,AGG CRIM SEX ASSAULT/FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/11-1.30-A-8,AGG CRIM SEX ASSAULT/FIREARM (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/11-1.60-A-1,AGG CRIM SEXUAL ABUSE/WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/12-11-A-3,HOME INVASION/ARMED W/FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/12-2-A-6,AGG ASSAULT/OFFICER/FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/12-2-B-4,AGG ASSAULT VOLUNTEER W/ WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/12-2-B-4,AGG ASSAULT/PEACE OFFICER/WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/12-2-B-7,AGG ASSAULT/STATE IL EMP/WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/12-2-C-1,AGG ASSAULT/USE DEADLY WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/12-2-C-1,AGG ASSAULT/USE DEADLY WEAPON (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/12-2-C-1,AGG ASSAULT/USE DEADLY WEAPON (CONSPIRACY),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/12-2-C-1,AGG ASSAULT/USE DEADLY WEAPON (SOLICITATION),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/12-2-C-2,AGG ASSAULT/DISCHARGE FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/12-3.05-E-1,AGG BATTERY/DISCHARGE FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/12-3.05-E-1,AGG BATTERY/DISCHARGE FIREARM (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/12-3.05-F-1,AGG BATTERY/USE DEADLY WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/12-3.05-F-1,AGG BATTERY/USE DEADLY WEAPON (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/12-3.05-F-3,AGG BTRY/LASER DVC ON FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/17-2-B-4,FLS PERSONATN/PC OFF/WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/17-2-B-9,FLS PERSONATN/FRFTR/DDLY WEAP,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/18-2-A-1,ROBBERY - ARMED - OTHER DANGEROUS WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/18-2-A-1,ROBBERY - ARMED - OTHER DANGEROUS WEAPON (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/18-2-A-2,ROBBERY - ARMED W/ FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/18-2-A-2,ROBBERY - ARMED W/ FIREARM (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/18-2-A-3,ROBBERY - ARMED - DISCHARGE FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/18-2-A-3,ROBBERY - ARMED - DISCHARGE FIREARM (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/18-2-A-4,ROBBERY - ARMED - DISCHARGE FIREARM/BODILY HARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/18-2-A-4,ROBBERY - ARMED - DISCHARGE FIREARM/BODILY HARM (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/18-4-A-3,VEHICULAR HIJACKING - AGG - WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/18-4-A-3,VEHICULAR HIJACKING - AGG - WEAPON (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/18-4-A-4,VEHICULAR HIJACKING - AGG - FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/18-4-A-4,VEHICULAR HIJACKING - AGG - FIREARM (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/18-4-A-5,VEHICULAR HIJACKING - AGG - DISCHARGE/FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/18-4-A-5,VEHICULAR HIJACKING - AGG - DISCHARGE/FIREARM (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/18-4-A-6,VEHICULAR HIJACKING - AGG - DISCHGE/FIREARM/HARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/18-4-A-6,VEHICULAR HIJACKING - AGG - DISCHGE/FIREARM/HARM (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/19-6-A-1,HOME INVASION/DANGEROUS WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/19-6-A-1,HOME INVASION/DANGEROUS WEAPON (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/19-6-A-3,HOME INVASION/FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/19-6-A-3,HOME INVASION/FIREARM (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/19-6-A-4,HOME INVASION/DISCHARGE FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/21-6-A,WEAPONS - UNAUTHD PSSESSION/ STORAGE,True,other_possession_carry,False,"Weapon possession, transportation, prohibited place or bail-condition possession",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1,UNLAWFUL POSS OF A WEAPON,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-1,SALE/POSS BLACKJACK/SCHOOL,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-1,UNLAWFUL POSS BLACK-JACK/KNIFE,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-1,UNLAWFUL USE BLACK-JACK/KNIFE,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-1,UUW - WEAPON - SALE-USE BLACKJACK/SCHOOL/PARK,False,excluded_use_or_sale,False,Setting spring gun or sale/manufacture/use without explicit possession label,excluded_broad
+720 ILCS 5.0/24-1-A-10,CARRY/POSS FIREARM PUBLIC/SCH,True,state_possession_carry,True,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",explicit_firearm_label
+720 ILCS 5.0/24-1-A-10,UUW - WEAPON - PUB HS/PARK/SCHOOL OR 2ND OFFENSE,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-10,UUW - WEAPON - PUBLIC STREET/ALLEY/LANDS,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-11,UUW - WEAPON - SELL/MFG/BUY EXPL BULLETS,False,excluded_use_or_sale,False,Setting spring gun or sale/manufacture/use without explicit possession label,excluded_broad
+720 ILCS 5.0/24-1-A-13,CARR/POSS BILLY CLUB/GOVT BLDG,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-14,MFG/POSS/SELL PART/KIT FIREARM,True,accessory_or_mixed_possession,False,Broad mixed manufacture/possession/sale of firearm parts or conversion kit; not necessarily a complete firearm,accessory_or_mixed_possession_without_firearm
+720 ILCS 5.0/24-1-A-15,CARRY/POSS ASSUALT WEAPON/.50 CAL RIFLE,True,state_possession_carry,True,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",explicit_firearm_label
+720 ILCS 5.0/24-1-A-2,KNIFE/GAS W/INTENT SCH/PUBLIC,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-2,UUW - WEAPON - CARRY W/ INTENT KNIFE,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-2,UUW - WEAPON - CARRY W/ INTENT KNIFE (SOLICITATION),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/24-1-A-3,UUW - WEAPON - TEAR GAS/LIQUID GAS,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-4,UUW - CARRY/POSSESS FIREARM/1ST,True,state_possession_carry,True,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",explicit_firearm_label
+720 ILCS 5.0/24-1-A-4,UUW - WEAPON - CARRY/POSSESS FIREARM/1ST,True,state_possession_carry,True,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",explicit_firearm_label
+720 ILCS 5.0/24-1-A-4,UUW - WEAPON - CARRY/POSSESS FIREARM/1ST (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/24-1-A-4,UUW - WEAPON - CARRY/POSSESS FIREARM/2ND+,True,state_possession_carry,True,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",explicit_firearm_label
+720 ILCS 5.0/24-1-A-4,UUW - WEAPON - CARRY/POSSESS FIREARM/SCHOOL/PARK,True,state_possession_carry,True,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",explicit_firearm_label
+720 ILCS 5.0/24-1-A-5,UUW - WEAPON - SET SPRING GUN,False,excluded_use_or_sale,False,Setting spring gun or sale/manufacture/use without explicit possession label,excluded_broad
+720 ILCS 5.0/24-1-A-6,UUW - WEAPON / SILENCER,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-6,UUW - WEAPON / SILENCER - SCH/PUB HS/PRK,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-7-I,UUW - MACHINE GUN/AUTO WEAPON/SCH/PK,True,state_possession_carry,True,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",explicit_firearm_label
+720 ILCS 5.0/24-1-A-7-I,UUW - WEAPON - MACHINE GUN /AUTOMATIC WEAPON,True,state_possession_carry,True,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",explicit_firearm_label
+720 ILCS 5.0/24-1-A-7-I,UUW - WEAPON - MACHINE GUN/AUTO WEAPON/VEH,True,state_possession_carry,True,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",explicit_firearm_label
+720 ILCS 5.0/24-1-A-7-II,UUW - WEAPON - RIFLE<16IN - SHOTGUN<18IN,True,state_possession_carry,True,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",explicit_firearm_label
+720 ILCS 5.0/24-1-A-7-II,UUW - WEAPON - RIFLE<16IN SHOTGUN<18IN/SCHOOL/PARK,True,state_possession_carry,True,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",explicit_firearm_label
+720 ILCS 5.0/24-1-A-7-III,UUW - WEAPON - BOMB/BOMBSHELL/GRENADE/SCH/PK,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-7-III,UUW - WEAPON - BOMB/GRENADE/MOLOTOV COCKTAIL,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-8,UUW - WEAPON - BAR/PUBLIC GATH/ (LICENSE/ADMN),True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-9,UUW - WEAPON - CARRY /POSSESS CONCEALED WEAPON/2ND,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-9,UUW - WEAPON - POSS/CARRY/CONCEAL WEAPON - SCH/PB HS/PRK,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1-A-9,UUW - WEAPON - POSS/CARRY/CONCEAL WEAPON - SCH/PB HS/PRK (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/24-1-A-9,UUW - WEAPON - POSSESS/CARRY /CONCEAL WEAPON,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1.1-A,FELON POSS MACHINE GUN,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",explicit_firearm_label
+720 ILCS 5.0/24-1.1-A,FELON POSS WEAPON/PAROLE,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1.1-A,FELON POSSESS WEAPON,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1.1-A,POSS WEAPON/PRECONV FORC FEL,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1.1-A,UUW - WEAPON - FELON POSS WEAPON BODY ARMOR,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1.1-A,UUW - WEAPON - FELON POSS/USE FIREARM/PAROLE,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",explicit_firearm_label
+720 ILCS 5.0/24-1.1-A,UUW - WEAPON - FELON POSS/USE MACHINE GUN,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",explicit_firearm_label
+720 ILCS 5.0/24-1.1-A,UUW - WEAPON - FELON POSSES WEAPON/2ND+,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1.1-A,"UUW - WEAPON - FELON, POSSESS/USE FIREARM",True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",explicit_firearm_label
+720 ILCS 5.0/24-1.1-A,"UUW - WEAPON - FELON, POSSESS/USE FIREARM (ATTEMPT)",False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/24-1.1-A,UUW - WEAPON - FELON/PAROLE-POSSESS/USE FIREARM PRIOR,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",explicit_firearm_label
+720 ILCS 5.0/24-1.1-B,POSSES WEAPON/BODY ARMOR IN PRISON,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1.1-B,UUW - WEAPON - FELON POSS MACHINE GUN PRISON,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",explicit_firearm_label
+720 ILCS 5.0/24-1.1-B,UUW - WEAPON - FELON/POSSESS WEAPON IN PRISON,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/24-1.2-5-A-1,AGG DISCH SILENCER BUILDING,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-1.2-5-A-2,AGG DISCH FIREARM - AGG DISCH SILENCER PERSON/VEH,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-1.2-5-A-4,AGG DISCHARGE FIREARM - AGG DISCH SILENCER/OFFICER VEH,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-1.2-A-1,AGGR DISCHARGE FIREARM - BLDG/SCHOOL,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-1.2-A-1,AGGR DISCHARGE FIREARM - OCCUPIED BLDG,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-1.2-A-2,AGG DISCHARGE FIREARM - VEH/SCH,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-1.2-A-2,AGGR DISCHARGE FIREARM - OCCUPIED VEHICLE,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-1.2-A-3,AGGR DISCHARGE FIREARM - PO/FIREMAN,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-1.2-A-4,AGG DISCH FIREARM/VEH/PC OFF/FIREMAN,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-1.2-A-5,AGGR DISCHARGE FIREARM - 1 ST AID PERSON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-1.2-A-6,AGG DISCH FIREARM/VEH/1ST AID PERSON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-1.5-A,RECKLESS DISCH FIREARM - ENDANGER,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-1.5-B,RECKLESS DISCHARGE FIREARM - PASSENGER,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-1.6(A)(1),AGG UUW/LOADED/NO FCCA/FOID,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6(A)(1),AGG UUW/UNLOADED/NO FCCA/FOID,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6(A)(2),AGG UUW/LOADED/NO FCCA/FOID/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UNLWFL USE WEAPON/VEH/2ND,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEH/AMMO,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEH/AMMO/NO FCCA,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEH/BODY ARMOR/NO FOID,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEH/CM THREAT VIOL/2+,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEH/LOADED FIREARM/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEH/LOADED/FCCA/FOID,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEH/LOADED/NO FCCA/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEH/LOADED/NO FOID,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEH/PREV CONVICTION,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEHICLE,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEHICLE/2+,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEHICLE/<21,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_handgun_age_24_1_6_a3I
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEHICLE/<21/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_handgun_age_24_1_6_a3I
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEHICLE/CM THREAT VIOL,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEHICLE/CM VIOLATION,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEHICLE/LOADED FIREARM,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEHICLE/LOADED/NO FCCA,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEHICLE/NO FOID,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEHICLE/NO FOID/2+,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UPW/VEHICLE/ORDER PROTECT,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UUW W/ BODY ARMOR/PRIVATE,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UUW-LOADED-NO FCCA-FOID,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/LOADED-NO FCCA-FOID,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/UNLOADED/NO FCCA/FOID,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEH/CM THREAT VIOL/2+,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEH/CM VIOLATION/2+,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEH/DELINQ MINOR/2+,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEH/DELINQUENT MINOR,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEH/FIR LOADED/NO FOID,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEH/ORDER PROTECT/2+,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEH/PREV CONVICTION,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEH/UNLOAD/NO FCCA/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEH/UNLOADED/AMMO,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEH/UNLOADED/AMMO/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEHICLE/<21,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_handgun_age_24_1_6_a3I
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEHICLE/<21/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_handgun_age_24_1_6_a3I
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEHICLE/CM THREAT VIOL,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEHICLE/CM VIOLATION,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEHICLE/LOADED FIREARM,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEHICLE/LOADED FIREARM 2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEHICLE/LOADED/NO FCCA,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEHICLE/LOADED/NO FCCA 2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEHICLE/NO FOID,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEHICLE/NO FOID/2+,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,AGG UUW/VEHICLE/ORDER PROTECTI,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1,UUW - WEAPON - AGG./VEH. OR CONCEALED,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-1-3E,POSSESSION OF WEAPON - NARCOTICS ACT,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERS/BOD ARMOR/NO FOID,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERS/LOADED FIREARM/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERS/LOADED/FCCA/FOID,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERS/LOADED/NO FCCA/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERS/PREV CONVICTION,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERSON,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERSON/2+,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERSON/<21,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_handgun_age_24_1_6_a3I
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERSON/<21/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_handgun_age_24_1_6_a3I
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERSON/AMMO,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERSON/AMMO/NO FCCA,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERSON/CM THREAT VIOL,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERSON/DELINQ MINOR/2+,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERSON/LOADED FIREARM,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERSON/LOADED/NO FCCA,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERSON/LOADED/NO FOID,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERSON/NO FOID,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERSON/NO FOID/2+,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UPW/PERSON/ORDER PROTECT,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UUW W/ BODY ARMOR/NO FOID,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/ON PERSON,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/ON PERSON/2ND,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERS/CM THREAT VIOL/2+,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERS/FIR LOADED/FOID,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERS/LOAD/NO FCCA/FOID,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERS/LOADED/NO FCCA/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERS/UNLOADED/AMMO/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERS/UNLOADED/NO FCCA,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERSON/<21,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_handgun_age_24_1_6_a3I
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERSON/<21/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_handgun_age_24_1_6_a3I
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERSON/CM THREAT VIOL,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERSON/CM VIOLATION,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERSON/DELINQ MINOR,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERSON/LOADED FIR/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERSON/LOADED FIREARM,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERSON/LOADED/NO FCCA,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERSON/NO FOID,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERSON/NO FOID/2+,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERSON/ORDER PROTECT,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/PERSON/UNLOADED/AMMO,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,AGG UUW/UNLOADED/NO FCCA/2+,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-2,DESC AGG UPW/PERSON/CM VIOLATI,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,UUW - AGG UUW/PERSON/VEHICLE/PREVIOUS CONVICTION,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-2,UUW - WEAPON - AGG./PUBLIC ST./ALLEY/LAND,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.6-A-3-A,"AGG UUW/ LOADED FIREARM - NOT PISTOL, REVOLVER, HANGUN",True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-3-A,AGG UUW/ LOADED GUN,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-3-A-5,"AGG UUW/ LOADED PISTOL, REVOLVER, HANDGUN - NO CCL",True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-3-B,"AGG UUW / UNLOADED, AMMO ACCESS / NOT PISTOL, REVOL, HANDGUN",True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-3-B-5,"AGG UUW/UNLOADED, AMMO ACCESS/PISTOL, REVOL, HANDGUN-NO CCL",True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",auuw_firearm_loading_or_ccl_24_1_6_a3AB
+720 ILCS 5.0/24-1.6-A-3-E,UUW WHILE ENGAGED IN VIOLATING THE MISD. CANNABIS CONTROL AC,True,state_possession_carry,False,"Felon, aggravated, repeat-offender or gang possession/carrying charge",ambiguous_auuw_no_firearm_detail
+720 ILCS 5.0/24-1.7-A,ARMED HABITUAL CRIMINAL,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",repeat_offender_firearm_24_1_7
+720 ILCS 5.0/24-1.7-A,POSS FIREARM REPEAT FEL OFFEN,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",repeat_offender_firearm_24_1_7
+720 ILCS 5.0/24-1.8-A-1,UNLAW POSS OF FIREARM BY STREET GANG MEMBER ON PERSON,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",explicit_firearm_label
+720 ILCS 5.0/24-1.8-A-2,UNLAW POSS OF FIREARM BY STREET GANG MEMBER IN VEHICLE,True,state_possession_carry,True,"Felon, aggravated, repeat-offender or gang possession/carrying charge",explicit_firearm_label
+720 ILCS 5.0/24-2.1-A,UNLAWFUL USE ARMOR PIERCE BULLET,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3-A-A,DEL CONCEALED FIR/MINOR <18,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3-A-B,DEL FIREARM/DELINQ <21/SCHOOL,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3-A-D,UNLAWFUL DEL OF FIREARM/FELON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3-A-D,UNLAWFUL SALE OF FIREARM/FELON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3-A-G,DEL FIREARM BEFORE 72 HOURS,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3-A-G,UUW - UNLAWFUL SALE FIREARM/BEFORE 72 HOURS,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3-A-J,SELL FIREARM W/O LICENSE,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3-A-K,DEL FIREARM/NO VALID FOID,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3-A-K,DEL FIREARM/NO VALID FOID/3+,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3-A-K,SELL FIREARM/NO VALID FOID,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3-A-K,SELL FIREARM/NO VALID FOID/3+,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3-A-L,UNLWFL SALE OF STOLEN FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3.1-A-1,UUW - UNLAWFUL POSSESS FIREARM <18,True,state_possession_carry,True,Explicit firearm/frame possession including stolen or unserialized firearm,explicit_firearm_label
+720 ILCS 5.0/24-3.1-A-1,UUW - UNLAWFUL POSSESS HANDGUN,True,state_possession_carry,True,Explicit firearm/frame possession including stolen or unserialized firearm,explicit_firearm_label
+720 ILCS 5.0/24-3.1-A-2,UUW - UNLAWFUL POSSESS FIREARM/DELQ <21,True,state_possession_carry,True,Explicit firearm/frame possession including stolen or unserialized firearm,explicit_firearm_label
+720 ILCS 5.0/24-3.1-A-2,UUW - UNLAWFUL POSSESS HANDGUN,True,state_possession_carry,True,Explicit firearm/frame possession including stolen or unserialized firearm,explicit_firearm_label
+720 ILCS 5.0/24-3.1-A-3,UNLWFL POSS FIREARM/NARC ADDICT,True,state_possession_carry,True,Explicit firearm/frame possession including stolen or unserialized firearm,explicit_firearm_label
+720 ILCS 5.0/24-3.1-A-6,UUW - UNLAWFUL POSSESS FIREARM/ EXPLOSIVE BULLET,True,ammunition,False,Explicit firearm/frame possession including stolen or unserialized firearm,ammunition_only
+720 ILCS 5.0/24-3.2-C,POSSESS ARMOR PIERCE BULLET,True,ammunition,False,Possession of armor-piercing ammunition,ammunition_only
+720 ILCS 5.0/24-3.3,SELL FIREARM/SCH/PUB HOUSING (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/24-3.5-B,PURCH 1 FIREARM/INTENT,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3.5-C,PURCH 1 FIREARM/FALSE INFO,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3.5-C,PURCH 2-5 FIREARMS/FALSE INFO,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3.7-A,USE STOLEN FIR/COMMIT OFFENSE,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3.8-A,POSSESSION OF A STOLEN FIREARM,True,state_possession_carry,True,Explicit firearm/frame possession including stolen or unserialized firearm,explicit_firearm_label
+720 ILCS 5.0/24-3.9-A-1,AGG POSS/2-5 STOLEN FIREARMS,True,state_possession_carry,True,Explicit firearm/frame possession including stolen or unserialized firearm,explicit_firearm_label
+720 ILCS 5.0/24-3A-A,GUNRUNNING,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3A-A,GUNRUNNING 11-20 FIREARMS,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-3B-A-1,FIREARM TRAFFICKING - NO FOID-FIREARM/AMMO INTO IL FOR SALE,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-4.1,FAILURE TO REPORT LOST OR STOLEN FIREARM / 1ST,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-4.1-A,FAIL TO REPT LOST/STOL FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-4.1-A,FAIL/REPT LOST/STOL FIREARM/2+,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-5-A,DEFACE FIREARM ID MARKINGS,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/24-5-B,POSS FIREARM W/DEFACED SERIAL NUMBER,True,state_possession_carry,True,Explicit firearm/frame possession including stolen or unserialized firearm,explicit_firearm_label
+720 ILCS 5.0/24-5.1-C,POSS/TRANSP/RECD FRAME,True,state_possession_carry,False,Explicit firearm/frame possession including stolen or unserialized firearm,frame_component_only
+720 ILCS 5.0/24-5.1-C,POSS/TRANSP/RECD FRAME/2ND+,True,state_possession_carry,False,Explicit firearm/frame possession including stolen or unserialized firearm,frame_component_only
+720 ILCS 5.0/24-5.1-D,POSS/TRANSP/RECD FIR NO SER/2+,True,state_possession_carry,True,Explicit firearm/frame possession including stolen or unserialized firearm,explicit_firearm_label
+720 ILCS 5.0/24-5.1-D,POSS/TRANSP/RECD FIR NO SERIAL,True,state_possession_carry,True,Explicit firearm/frame possession including stolen or unserialized firearm,explicit_firearm_label
+720 ILCS 5.0/24-5.1-D,POSS/TRANSP/RECD FIR NO SERIAL (SOLICITATION),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/24-9-A,ALLOW MINOR ACCESS TO FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/29D-35.1-A,BOARD AIRCRAFT WITH WEAPON,True,other_possession_carry,False,"Weapon possession, transportation, prohibited place or bail-condition possession",ambiguous_or_nonfirearm_weapon
+720 ILCS 5.0/29D-35.1-A,BOARD AIRCRAFT WITH WEAPON (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+720 ILCS 5.0/31-5-A,CONCEAL/AID FUGITIVE,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/31-6-C-6,ESCAPE - PEACE OFFICER - PROBATION - MISD. OFFENSE W/WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/32-10-A-5,VIOLATION BAIL BOND - POSSESS FIREARM,True,other_possession_carry,True,"Weapon possession, transportation, prohibited place or bail-condition possession",explicit_firearm_label
+720 ILCS 5.0/32-10-A-5,VIOLATION BAIL BOND/POSSESSION FIREARM 2ND,True,other_possession_carry,True,"Weapon possession, transportation, prohibited place or bail-condition possession",explicit_firearm_label
+720 ILCS 5.0/33A-2-A,ARMED VIOLENCE/CATEGORY II WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/33A-2-A,ARMED VIOLENCE/CATEGORY III WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/33A-2-C,ARMED VIOLENCE/DISCH WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/9-3.4-A,CONCEAL HOMICIDAL DEATH,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/9-3.5-B,CONCEAL DEATH OF PERSON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5.0/9-3.5-C,CONCEAL DEATH/MOVE BODY,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+720 ILCS 5/24-1-A-1,UUW - WEAPON - BLACKJACK/KNIFE,True,state_possession_carry,False,"Broad unlawful weapon possession/carrying family, including mixed possession/use/sale labels",ambiguous_or_nonfirearm_weapon
+720 ILCS 545/1,BOARDING AIRCRAFT W/ WEAPON,True,other_possession_carry,False,"Weapon possession, transportation, prohibited place or bail-condition possession",ambiguous_or_nonfirearm_weapon
+730 ILCS 5.0/5-8A-4.1-C,ESCAPE - ESCAPE/VIOLATE MONITORING W/WEAPON,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-20-050(A),FIREARMS-PROTECTION OF MINORS,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-20-060(A),"POSSESS OF A LASER SIGHT ACC,FIREARM SILENCER,MUFFLER",True,accessory_or_mixed_possession,False,Broad possession of weapon/accessory; mixed sale/possession label retained,accessory_or_mixed_possession_without_firearm
+8-20-060(A),"POSSESS OF A LASER SIGHT ACC,FIREARM SILENCER,MUFFLER (ATTEMPT)",False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+8-20-060(A),"POSSESS OF A LASER SIGHT ACC,FIREARM SILENCER,MUFFLER (SOLICITATION)",False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+8-20-075-A,POSSESSION OF ASSAULT WEAPONS,True,municipal_firearm_possession,True,Broad possession of weapon/accessory; mixed sale/possession label retained,assault_firearm_8_20_075
+8-20-085(A),HIGH CAP MAG AND METAL PIERCING BULLETS - SAKE/POSS PROH,True,accessory_or_mixed_possession,False,Broad possession of weapon/accessory; mixed sale/possession label retained,accessory_or_mixed_possession_without_firearm
+8-20-085(A),HIGH CAP MAG AND METAL PIERCING BULLETS - SALE/POSS PROH,True,accessory_or_mixed_possession,False,Broad possession of weapon/accessory; mixed sale/possession label retained,accessory_or_mixed_possession_without_firearm
+8-20-085(A),HIGH CAP MAG AND METAL PIERCING BULLETS - SALE/POSS PROH (SOLICITATION),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+8-20-100(B),ILLEGAL SALE OF AMMUNITION,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-20-100(B),ILLEGAL SALE OF AMMUNITION (ATTEMPT),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+8-20-280,"REPORTING DESTRUCTION, TRANSFER, LOSS, OR THEFT OF FIREARMS",False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-20-280(A)(1),FAIL NOTIFY POLICE: LOSS/THEFT/DESTRUCTION FIREARM,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-24-010,DISCHARGING CANNONS,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-24-010,WEAPONS VIOLATION UNLAWFUL USE HANDGUN,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-24-020,SALE OR POSSESSION OF DEADLY WEAPON,True,accessory_or_mixed_possession,False,Broad possession of weapon/accessory; mixed sale/possession label retained,accessory_or_mixed_possession_without_firearm
+8-24-020,UUW - CARRY DANGEROUS WEAPONS,True,accessory_or_mixed_possession,False,Broad possession of weapon/accessory; mixed sale/possession label retained,accessory_or_mixed_possession_without_firearm
+8-24-021,"SALE, DISPLAY AND USE OF UTILITY KNIVES",False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-24-030,SALE - MARTIAL ARTS WEAPONS,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-24-040,DISCHARGING TOY FIREARMS,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-26-020-A,GUN OFFENDER DUTY TO REGISTER AND TO VERIFY,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-26-020-A,GUN OFFENDER DUTY TO REGISTER AND TO VERITY,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-26-030-A,INITIAL GUN OFFENDER REGISTRATION,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-26-030-B,ANNUAL GUN OFFENDER REGISTRATION,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-26-030-B,ANNUAL GUN OFFENDER REGISTRATION (SOLICITATION),False,excluded_inchoate,False,Attempt/solicitation/conspiracy-only label does not establish completed possession,excluded_broad
+8-26-040,GUN OFFENDER REGISTRATION PERIOD,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad
+8-26-050,GUN OFFENDER DUTY TO REPORT,False,excluded_other,False,No standalone possession/carrying charge established by label,excluded_broad

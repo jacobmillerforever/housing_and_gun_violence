@@ -1,0 +1,619 @@
+defaults:
+  start_year: 2006
+  end_year: latest_completed
+  page_size: 25000
+  workers: 3
+  chicago_place_geoid: '1714000'
+  city_township_codes:
+  - '70'
+  - '71'
+  - '72'
+  - '73'
+  - '74'
+  - '75'
+  - '76'
+  - '77'
+sources:
+- name: city_permits
+  kind: socrata
+  profile: core
+  domain: data.cityofchicago.org
+  id: ydr8-5enu
+  organization: Chicago
+  observation_unit: permit
+  expected_keys:
+  - id
+  time_field: issue_date
+  geography: city
+  known_coverage: 2006-present. Issued permits; source is not a complete applications
+    or unsuccessful-project ledger.
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: city_land
+  kind: socrata
+  profile: core
+  domain: data.cityofchicago.org
+  id: aksk-kvfp
+  organization: Chicago
+  observation_unit: inventory parcel record
+  expected_keys:
+  - pin
+  time_field: null
+  geography: city
+  known_coverage: Full live inventory snapshot, including all ownership/disposition
+    statuses; no time filter
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: universe
+  kind: socrata
+  profile: core
+  domain: datacatalog.cookcountyil.gov
+  id: nj4t-kc8j
+  organization: Cook County Assessor
+  observation_unit: parcel tax year
+  expected_keys:
+  - pin
+  - year
+  time_field: year
+  geography: universe
+  known_coverage: 1999-present; spatial attributes have their own vintages, often
+    based on 2021 centroids. City triad retains retired PINs without coordinates.
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: addresses
+  kind: socrata
+  profile: core
+  domain: datacatalog.cookcountyil.gov
+  id: 3723-97qp
+  organization: Cook County Assessor
+  observation_unit: parcel tax year
+  expected_keys:
+  - pin
+  - year
+  time_field: year
+  geography: county
+  known_coverage: 1999-present. County raw, Chicago derivative joined to historical
+    eligibility or Chicago situs. Never mailing addresses.
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: characteristics
+  kind: socrata
+  profile: core
+  domain: datacatalog.cookcountyil.gov
+  id: x54s-btds
+  organization: Cook County Assessor
+  observation_unit: improvement card tax year
+  expected_keys:
+  - pin
+  - year
+  - card
+  time_field: year
+  geography: township
+  known_coverage: 1999-present; source covers single/multifamily under 7 units, all
+    supplied classes/cards retained. HIE reporting changes in 2021.
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: values
+  kind: socrata
+  profile: core
+  domain: datacatalog.cookcountyil.gov
+  id: uzyt-m557
+  organization: Cook County Assessor
+  observation_unit: parcel tax year
+  expected_keys:
+  - pin
+  - year
+  time_field: year
+  geography: township
+  known_coverage: 1999-present. Mailed/certified/Board fields retained separately;
+    completed years not necessarily final.
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: sales
+  kind: socrata
+  profile: core
+  domain: datacatalog.cookcountyil.gov
+  id: wvhk-k5uv
+  organization: Cook County Assessor
+  observation_unit: parcel sale document record
+  expected_keys:
+  - row_id
+  time_field: sale_date
+  geography: township
+  known_coverage: Observed source dates extend before 1999. Recorded or MyDec dates;
+    nominal/multi-parcel and all filter flags retained.
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: assessor_permits
+  kind: socrata
+  profile: core
+  domain: datacatalog.cookcountyil.gov
+  id: 6yjf-dfxs
+  organization: Cook County Assessor
+  observation_unit: parcel permit issue-date record
+  expected_keys:
+  - pin
+  - permit_number
+  - date_issued
+  time_field: date_issued
+  geography: county
+  known_coverage: County raw; historical PIN eligibility or municipality establishes
+    Chicago derivative. Invalid and unknown issue dates are separately retained.
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: chicago_boundary
+  kind: socrata
+  profile: supplementary
+  domain: data.cityofchicago.org
+  id: qqq8-j68g
+  organization: Chicago
+  observation_unit: city boundary
+  expected_keys:
+  - objectid
+  time_field: null
+  geography: city
+  known_coverage: Official Chicago boundary current as of June 2017, EPSG:4326 in
+    Socrata GeoJSON; not a historical boundary series
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: violations
+  kind: socrata
+  profile: supplementary
+  domain: data.cityofchicago.org
+  id: 22u3-xenr
+  organization: Chicago
+  observation_unit: violation
+  expected_keys:
+  - id
+  time_field: violation_date
+  geography: city
+  known_coverage: Verified at retrieval; see schema and coverage manifest
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: footprints
+  kind: socrata
+  profile: supplementary
+  domain: data.cityofchicago.org
+  id: syp8-uezg
+  organization: Chicago
+  observation_unit: building footprint
+  expected_keys:
+  - bldg_id
+  time_field: null
+  geography: city
+  known_coverage: Verified at retrieval; see schema and coverage manifest
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: exempt
+  kind: socrata
+  profile: supplementary
+  domain: datacatalog.cookcountyil.gov
+  id: vgzx-68gb
+  organization: Cook County Assessor
+  observation_unit: exempt parcel year
+  expected_keys:
+  - row_id
+  time_field: year
+  geography: township
+  known_coverage: Verified at retrieval; see schema and coverage manifest
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: scavenger
+  kind: socrata
+  profile: supplementary
+  domain: datacatalog.cookcountyil.gov
+  id: ydgz-vkrp
+  organization: Cook County Treasurer
+  observation_unit: tax sale parcel
+  expected_keys:
+  - pin
+  - tax_sale_year
+  time_field: tax_sale_year
+  geography: county
+  known_coverage: Verified at retrieval; see schema and coverage manifest
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: tif_projects
+  kind: socrata
+  profile: supplementary
+  domain: data.cityofchicago.org
+  id: iekz-rtng
+  organization: Chicago
+  observation_unit: incentive project
+  expected_keys:
+  - project_name
+  - address_number
+  time_field: null
+  geography: city
+  known_coverage: Verified at retrieval; see schema and coverage manifest
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: tif_expenditures
+  kind: socrata
+  profile: supplementary
+  domain: data.cityofchicago.org
+  id: umwj-yc4m
+  organization: Chicago
+  observation_unit: TIF district report year
+  expected_keys:
+  - tif_number
+  - report_year
+  time_field: report_year
+  geography: city
+  known_coverage: Verified at retrieval; see schema and coverage manifest
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: null
+- name: geometry_2010
+  kind: socrata
+  profile: supplementary
+  domain: datacatalog.cookcountyil.gov
+  id: fgrb-v8fq
+  organization: Cook County GIS
+  observation_unit: parcel polygon vintage
+  expected_keys:
+  - pin10
+  time_field: null
+  geography: geometry
+  known_coverage: Follow native map underlying dataset if necessary; EPSG:4326 for
+    API geometry, original metadata preserved. PIN10 is not PIN14 or lineage.
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: 2010
+- name: geometry_2014
+  kind: arcgis
+  profile: supplementary
+  organization: Cook County GIS
+  url: https://gis.cookcountyil.gov/traditional/rest/services/parcelHistorical/MapServer/15
+  observation_unit: historical parcel polygon; all parcel types retained
+  vintage: 2014
+  expected_keys:
+  - OBJECTID
+  required_fields:
+  - PIN10
+  - PIN14
+  - PARCELTYPE
+  geography: Chicago bounding-box candidates; exact June 2017 Chicago intersection
+    flags and subset
+  known_coverage: 2014 parcelHistorical layer 15; native EPSG:3435. Prior Socrata
+    extraction was blocked and is retained separately.
+  download_method: Anonymous count and feature preflight; enumerated object IDs; bounded
+    POST batches; before/after counts, IDs and schema checks
+  query_method: POST
+  batch_size: 2000
+  parcel_history_fallback: true
+  previous_socrata:
+    domain: datacatalog.cookcountyil.gov
+    id: 2m9h-cq6j
+    status: blocked
+    reason: Underlying Socrata dataset requires authentication
+- name: geometry_2015
+  kind: arcgis
+  profile: supplementary
+  organization: Cook County GIS
+  url: https://gis.cookcountyil.gov/traditional/rest/services/parcelHistorical/MapServer/16
+  observation_unit: historical parcel polygon; all parcel types retained
+  vintage: 2015
+  expected_keys:
+  - OBJECTID
+  required_fields:
+  - PIN10
+  - PIN14
+  - PARCELTYPE
+  geography: Chicago bounding-box candidates; exact June 2017 Chicago intersection
+    flags and subset
+  known_coverage: 2015 parcelHistorical layer 16; native EPSG:3435. Prior Socrata
+    extraction was blocked and is retained separately.
+  download_method: Anonymous count and feature preflight; enumerated object IDs; bounded
+    POST batches; before/after counts, IDs and schema checks
+  query_method: POST
+  batch_size: 2000
+  parcel_history_fallback: true
+  previous_socrata:
+    domain: datacatalog.cookcountyil.gov
+    id: nxb6-rw3s
+    status: blocked
+    reason: Underlying Socrata dataset requires authentication
+- name: geometry_2019
+  kind: socrata
+  profile: supplementary
+  domain: datacatalog.cookcountyil.gov
+  id: c5mi-ck9v
+  organization: Cook County GIS
+  observation_unit: parcel polygon vintage
+  expected_keys:
+  - pin10
+  time_field: null
+  geography: geometry
+  known_coverage: Follow native map underlying dataset if necessary; EPSG:4326 for
+    API geometry, original metadata preserved. PIN10 is not PIN14 or lineage.
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: 2019
+- name: geometry_2020
+  kind: socrata
+  profile: supplementary
+  domain: datacatalog.cookcountyil.gov
+  id: 2yvh-uwrw
+  organization: Cook County GIS
+  observation_unit: parcel polygon vintage
+  expected_keys:
+  - pin10
+  time_field: null
+  geography: geometry
+  known_coverage: Follow native map underlying dataset if necessary; EPSG:4326 for
+    API geometry, original metadata preserved. PIN10 is not PIN14 or lineage.
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: 2020
+- name: geometry_2021
+  kind: socrata
+  profile: supplementary
+  domain: datacatalog.cookcountyil.gov
+  id: 77tz-riq7
+  organization: Cook County GIS
+  observation_unit: parcel polygon vintage
+  expected_keys:
+  - pin10
+  time_field: null
+  geography: geometry
+  known_coverage: Follow native map underlying dataset if necessary; EPSG:4326 for
+    API geometry, original metadata preserved. PIN10 is not PIN14 or lineage.
+  download_method: All-field CSV pages ordered by Socrata system :id; checkpoint each
+    page
+  vintage: 2021
+- name: cmap_2010
+  kind: arcgis
+  profile: supplementary
+  url: https://services5.arcgis.com/LcMXE3TFhi1BSaCY/arcgis/rest/services/Land_Use_Inventory_for_Northeast_Illinois_2010_v3/FeatureServer/0
+  organization: CMAP
+  observation_unit: land-use polygon (can dissolve parcels; no PIN)
+  known_coverage: 2010 vintage
+  vintage: 2010
+  geography: Chicago bounding box, separate exact intersection flag against 2017 boundary
+  expected_keys:
+  - OBJECTID
+  download_method: ObjectID enumeration and chunk queries; verify returned IDs and
+    exceededTransferLimit
+  hub: https://cmap.illinois.gov/data/land-use/land-use-inventory/
+- name: cmap_2020
+  kind: arcgis
+  profile: supplementary
+  url: https://services5.arcgis.com/LcMXE3TFhi1BSaCY/arcgis/rest/services/LUI20_geodatabase_v1_CMAP/FeatureServer/0
+  organization: CMAP
+  observation_unit: land-use polygon (can dissolve parcels; no PIN)
+  known_coverage: 2020 vintage
+  vintage: 2020
+  geography: Chicago bounding box, separate exact intersection flag against 2017 boundary
+  expected_keys:
+  - OBJECTID
+  download_method: ObjectID enumeration and chunk queries; verify returned IDs and
+    exceededTransferLimit
+  hub: https://cmap.illinois.gov/data/land-use/land-use-inventory/
+- name: doh_workbook
+  kind: xlsx
+  url: https://www.chicago.gov/content/dam/city/depts/doh/reports/Master_File_2021Q4.xlsx
+  organization: Chicago DOH
+  profile: supplementary
+  observation_unit: original document/index
+  known_coverage: Document-specific, not a complete disbursement ledger
+  geography: Original document scope; county reports may contain suburbs
+  expected_keys: []
+  download_method: Direct original bytes; CCLBA transaction links only, no unrestricted
+    crawl
+- name: cclba_index
+  kind: index
+  url: https://cookcountylandbank.org/data-analytics/
+  organization: CCLBA
+  profile: supplementary
+  observation_unit: original document/index
+  known_coverage: Document-specific, not a complete disbursement ledger
+  geography: Original document scope; county reports may contain suburbs
+  expected_keys: []
+  download_method: Direct original bytes; CCLBA transaction links only, no unrestricted
+    crawl
+- name: cclba_transactions_example
+  kind: pdf
+  url: https://cookcountylandbank.org/wp-content/uploads/2022/02/Cook-County-Land-Bank-Transactions-Jan.2022.pdf
+  organization: CCLBA
+  profile: supplementary
+  observation_unit: original document/index
+  known_coverage: Document-specific, not a complete disbursement ledger
+  geography: Original document scope; county reports may contain suburbs
+  expected_keys: []
+  download_method: Direct original bytes; CCLBA transaction links only, no unrestricted
+    crawl
+- name: evans_release
+  kind: pdf
+  url: https://cookcountylandbank.org/wp-content/uploads/2023/06/PRESS-RELEASE-3-7-23-Buy-Back-the-Block.pdf
+  organization: CCLBA
+  profile: supplementary
+  observation_unit: original document/index
+  known_coverage: Document-specific, not a complete disbursement ledger
+  geography: Original document scope; county reports may contain suburbs
+  expected_keys: []
+  download_method: Direct original bytes; CCLBA transaction links only, no unrestricted
+    crawl
+- name: missing_middle_guide
+  kind: pdf
+  url: https://www.chicago.gov/content/dam/city/sites/missing-middle/Missing_Middle_Program_Guide_Oct_10_UPDATE.pdf
+  organization: Chicago
+  profile: supplementary
+  observation_unit: original document/index
+  known_coverage: Document-specific, not a complete disbursement ledger
+  geography: Original document scope; county reports may contain suburbs
+  expected_keys: []
+  download_method: Direct original bytes; CCLBA transaction links only, no unrestricted
+    crawl
+- name: tif_report_index
+  kind: index
+  url: https://www.chicago.gov/city/en/depts/dcd/supp_info/tif-district-annual-reports-2004-present.html
+  organization: Chicago
+  profile: supplementary
+  observation_unit: original document/index
+  known_coverage: Document-specific, not a complete disbursement ledger
+  geography: Original document scope; county reports may contain suburbs
+  expected_keys: []
+  download_method: Direct original bytes; CCLBA transaction links only, no unrestricted
+    crawl
+- name: assessor_township_map
+  kind: pdf
+  url: https://prodassets.cookcountyassessor.com/s3fs-public/page_comm/trimap.pdf
+  organization: Cook County Assessor
+  profile: supplementary
+  observation_unit: original document/index
+  known_coverage: Document-specific, not a complete disbursement ledger
+  geography: Original document scope; county reports may contain suburbs
+  expected_keys: []
+  download_method: Direct original bytes; CCLBA transaction links only, no unrestricted
+    crawl
+- name: acs
+  kind: acs
+  profile: supplementary
+  organization: US Census Bureau
+  url: https://api.census.gov/data/{year}/acs/acs5
+  years:
+  - 2013
+  - 2023
+  variables:
+  - B01003_001
+  - B25001_001
+  - B25002_003
+  - B25003_002
+  - B25003_003
+  - B19013_001
+  observation_unit: tract five-year ACS release
+  known_coverage: '2013: 2009-2013; 2023: 2019-2023'
+  geography: Cook County API raw; tract geometry intersection with Chicago for derivative;
+    not all Cook tracts
+  expected_keys:
+  - _release_year
+  - state
+  - county
+  - tract
+  download_method: Census API E and M fields; TIGERweb matching decennial tract vintage;
+    key from environment only
+- name: clerk_deeds
+  kind: manual
+  profile: manual
+  organization: Cook County Clerk
+  url: https://www.cookcountyclerkil.gov/recordings
+  observation_unit: unresolved
+  known_coverage: Manual deed lookup; no automated or paid access
+  geography: Chicago
+  expected_keys: []
+  download_method: Manual/request-only; no downloader
+- name: dob_final_inspections
+  kind: manual
+  profile: manual
+  organization: Chicago DOB
+  url: https://www.chicago.gov/city/en/depts/bldgs.html
+  observation_unit: unresolved
+  known_coverage: Historical final inspection/certificate of occupancy lookup or request
+  geography: Chicago
+  expected_keys: []
+  download_method: Manual/request-only; no downloader
+- name: assistance_ledgers
+  kind: manual
+  profile: manual
+  organization: Chicago DOH/DPD
+  url: https://www.chicago.gov/city/en/depts/doh.html
+  observation_unit: unresolved
+  known_coverage: Comprehensive commitment/application/rejection/disbursement ledgers
+    unavailable; request-only; no agency requests sent
+  geography: Chicago
+  expected_keys: []
+  download_method: Manual/request-only; no downloader
+- name: census_tracts_2010
+  kind: arcgis
+  profile: supplementary
+  url: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2010/MapServer/14
+  organization: US Census Bureau
+  observation_unit: decennial census tract polygon
+  known_coverage: 2010 tract boundaries
+  vintage: 2010
+  geography: Cook and DuPage tract polygons in Chicago bounding box, exact 2017 Chicago
+    intersection flag
+  where: STATE='17' AND COUNTY IN ('031','043')
+  expected_keys:
+  - GEOID
+  download_method: Enumerate object IDs, chunked read-only queries; preserve native
+    CRS
+- name: census_tracts_2020
+  kind: arcgis
+  profile: supplementary
+  url: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/6
+  organization: US Census Bureau
+  observation_unit: decennial census tract polygon
+  known_coverage: 2020 tract boundaries
+  vintage: 2020
+  geography: Cook and DuPage tract polygons in Chicago bounding box, exact 2017 Chicago
+    intersection flag
+  where: STATE='17' AND COUNTY IN ('031','043')
+  expected_keys:
+  - GEOID
+  download_method: Enumerate object IDs, chunked read-only queries; preserve native
+    CRS
+- name: crimes
+  kind: local_csv
+  profile: local
+  organization: User-supplied exports from another repository
+  observation_unit: reported crime record; cases can contain multiple records
+  known_coverage: Supplied snapshots only; measured coverage in metadata/crime/latest.json
+  geography: Source-reported Chicago records; locations not parcel-level evidence
+  expected_keys:
+  - ID
+  download_method: infill crime import / prepare; local files only
+- name: calls_for_service
+  kind: local_csv
+  profile: local
+  organization: User-supplied exports from another repository
+  observation_unit: released call/unit record; repeated event IDs retained
+  known_coverage: Supplied snapshots only; measured coverage in metadata/crime/latest.json
+  geography: Source-reported Chicago records; locations not parcel-level evidence
+  expected_keys: []
+  download_method: infill crime import / prepare; local files only
+- name: shotspotter_alerts
+  kind: local_csv
+  profile: local
+  organization: User-supplied exports from another repository
+  observation_unit: acoustic alert, not a confirmed shooting
+  known_coverage: Supplied snapshots only; measured coverage in metadata/crime/latest.json
+  geography: Source-reported Chicago records; locations not parcel-level evidence
+  expected_keys:
+  - UNIQUE_ID
+  download_method: infill crime import / prepare; local files only
+- name: shooting_homicide_victims
+  kind: local_csv
+  profile: local
+  organization: User-supplied exports from another repository
+  observation_unit: victim record; multiple victims can share a case
+  known_coverage: Supplied snapshots only; measured coverage in metadata/crime/latest.json
+  geography: Source-reported Chicago records; locations not parcel-level evidence
+  expected_keys:
+  - UNIQUE_ID
+  download_method: infill crime import / prepare; local files only
+- name: crime_arrests
+  kind: local_csv
+  profile: local
+  organization: User-supplied exports from another repository
+  observation_unit: public arrest record; all charges retained; no location inferred
+  known_coverage: Supplied snapshots only; measured coverage in metadata/crime/latest.json
+  geography: Source-reported Chicago records; locations not parcel-level evidence
+  expected_keys:
+  - CB_NO
+  download_method: infill crime import / prepare; local files only

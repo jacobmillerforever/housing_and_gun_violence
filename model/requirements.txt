@@ -1,0 +1,19 @@
+# CPU training environment recorded by the V12 worker.
+torch==2.9.0
+torchvision==0.24.0
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==21.0.0
+duckdb==1.4.1
+catboost==1.2.8
+scipy==1.16.2
+scikit-learn==1.7.2
+google-cloud-storage>=3,<4
+threadpoolctl>=3,<4
+Pillow>=11,<13
+shapely>=2,<3
+pyproj>=3.6,<4
+requests>=2.32,<3
+google-auth>=2.38,<3
+PyYAML>=6,<7
+keyring>=25,<26; sys_platform == "win32"

@@ -1,0 +1,38 @@
+# Local research storage
+/archive/
+/data/
+/dist/
+/runs/
+/model-data/
+/tmp/
+/output/
+/metadata/
+/upstream/
+/paper/build/
+/paper/paper.pdf
+/paper/paper_files/print/
+# Per-experiment raw inputs and generated runs
+/experiments/**/data/
+/experiments/**/runs/
+/experiments/**/output/
+# Local environments, credentials, and caches
+.venv/
+.venv-*/
+.uv-cache/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.pytest_tmp*/
+.ipynb_checkpoints/
+*.duckdb*
+*.log
+.env
+.env.*
+!.env.example
+client_secret*.json
+oauth-client*.json
+credentials.json
+token.json
+*.tmp
+*.inprogress
+/.chart-data-*/

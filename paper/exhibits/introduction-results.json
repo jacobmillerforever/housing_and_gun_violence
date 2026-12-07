@@ -1,0 +1,68 @@
+{
+  "community": {
+    "outcome": "annual shooting victims per 100,000 residents",
+    "resident_years": 43612223.865403876,
+    "census2020_residents_inside_areas_outside_panel": 247,
+    "slope": 11.36300983876861,
+    "intercept": 52.28072209308449,
+    "slope_ci": [
+      8.453534495392596,
+      14.272485182144624
+    ],
+    "r2": 0.6604680901479856,
+    "plots": 488506,
+    "unassigned_plots": 0,
+    "plot_years": 7816096,
+    "vacant_plot_years": 467365,
+    "victims": 49036,
+    "unassigned_victims": 83
+  },
+  "ranking": {
+    "eligible": 36631,
+    "excluded": 54,
+    "persistent": 77,
+    "position": 2,
+    "average": 77.2,
+    "ranks": [
+      65.0,
+      22.5,
+      92.5,
+      140.0,
+      66.0
+    ],
+    "counts": [
+      5,
+      8,
+      4,
+      3,
+      4
+    ],
+    "thresholds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "first": "00800 E 79TH ST",
+    "strictly_above": 11
+  },
+  "wilcox": {
+    "plots": 195,
+    "vacant": 92,
+    "city": 31,
+    "county": 3,
+    "certificate": 36,
+    "other": 22,
+    "named": 35,
+    "unresolved": 1,
+    "last_sale_years": [
+      2014
+    ],
+    "last_deed_types": [
+      "Warranty"
+    ],
+    "gif_cases": 104,
+    "gif_victims": 133
+  }
+}

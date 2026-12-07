@@ -1,0 +1,55 @@
+{
+  "version": "V12",
+  "previous_split_sha256": "5f9f189d55556885c951589faffbf0a866d36261100e4e0bb49793b22ddb4328",
+  "files": {
+    "split_manifest": "c092c5767fcb1bec83ea29687b71cf40f18bc63472d92da30392f12489e23149",
+    "labels": "af54ecc67a249067c490c184f2f96ffc514ced13227917e04b57ea1d3ad30847",
+    "withheld_legacy": "c15926f606d97b6868a03f8404c1a375564e10c31b3fedf2a5d834c18b237b38"
+  },
+  "plots": {
+    "train": 985,
+    "test": 444,
+    "validation": 102
+  },
+  "labels": {
+    "train": 15708,
+    "test": 7104,
+    "validation": 1619
+  },
+  "review_plots": 222,
+  "review_years": 3552,
+  "reviewed_splits": {
+    "test": 98,
+    "train": 95,
+    "validation": 29
+  },
+  "review_frozen_encoder_train_exposure": {
+    "test": 3,
+    "train": 73,
+    "validation": 10
+  },
+  "current_queue_plots": 50,
+  "class390_plots": 50,
+  "class390_years": 800,
+  "class390_total_communities": 50,
+  "class390_splits": {
+    "train": 29,
+    "test": 17,
+    "validation": 4
+  },
+  "class390_train_communities": 29,
+  "class390_frozen_encoder_train_exposure": {
+    "test": 0,
+    "train": 16,
+    "validation": 0
+  },
+  "class390_review_sha256": "85c2254530c5e8b3d23794e99f2885810f50bdfa1576a6ed0191d2b9e2813f22",
+  "historical_test_preserved": 427,
+  "yard_block_group": "170318346002",
+  "yard_role": "train",
+  "yale_plot_id": "plot_d65cf454440e8f861818",
+  "yale_role": "test",
+  "withheld_legacy_plots": 47,
+  "cross_split_image_hashes": 0,
+  "design": "Preserve every previous role. Keep all years of a parcel, 5,280-foot grid groups and shared aerial images together. Previously unassigned class-390 blocks augment validation."
+}

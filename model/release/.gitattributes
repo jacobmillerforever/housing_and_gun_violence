@@ -1,0 +1,4 @@
+# The archived model and split receipts identify their inputs by byte-level SHA-256.
+*.json -text
+*.cbm binary
+*.npz binary

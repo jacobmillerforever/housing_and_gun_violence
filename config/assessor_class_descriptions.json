@@ -1,0 +1,774 @@
+{
+  "version": "assessor-class-descriptions-v1",
+  "source": {
+    "source": "Cook County Assessor Data Department class dictionary",
+    "url": "https://raw.githubusercontent.com/ccao-data/data-architecture/ae10574e4dca78ace73ac255085b789a31bb0160/dbt/seeds/ccao/ccao.class_dict.csv",
+    "commit": "ae10574e4dca78ace73ac255085b789a31bb0160",
+    "retrieved_at": "2026-10-16T13:10:42.455597+00:00",
+    "sha256": "c4fba746020311fd6dbdf398ba2d7b754e7e62e703f317c689c7a4d4d191a812"
+  },
+  "scope": "Descriptions explain the code recorded in each annual source row. This dictionary is not a complete annual history of classification definitions. Original class codes are unchanged.",
+  "entries": {
+    "EX": {
+      "description": "Exempt property"
+    },
+    "RR": {
+      "description": "Railroad property"
+    },
+    "100": {
+      "description": "Vacant land"
+    },
+    "190": {
+      "description": "Minor improvement on vacant land"
+    },
+    "200": {
+      "description": "Residential land"
+    },
+    "201": {
+      "description": "Residential garage"
+    },
+    "202": {
+      "description": "One story residence, any age, up to 999 sq. ft."
+    },
+    "203": {
+      "description": "One story residence, any age, 1,000 to 1,800 sq. ft."
+    },
+    "204": {
+      "description": "One story residence, any age, 1,801 sq. ft. and over"
+    },
+    "205": {
+      "description": "Two or more story residence, over 62 years, up to 2,200 sq. ft"
+    },
+    "206": {
+      "description": "Two or more story residence, over 62 years, 2,201 to 4,999 sq. ft."
+    },
+    "207": {
+      "description": "Two or more story residence, up to 62 years, up to 2,000 sq. ft."
+    },
+    "208": {
+      "description": "Two or more story residence, up to 62 years, 3,801 to 4,999 sq. ft."
+    },
+    "209": {
+      "description": "Two or more story residence, any age, 5,000 sq. ft. and over"
+    },
+    "210": {
+      "description": "Old style townhouse, over 62 years"
+    },
+    "211": {
+      "description": "Apartment building with 2 to 6 units, any age"
+    },
+    "212": {
+      "description": "Two to six mixed-use apartments, any age, up to 20,000 sq. ft."
+    },
+    "213": {
+      "description": "Cooperative"
+    },
+    "218": {
+      "description": "A residential building licensed as a Bed & Breakfast by the municipality, County of Cook, or registered as a Bed & Breakfast with the State of Illinois under 50 ILCS 820/1 et seq., with six or fewer rentable units and where one unit is owner occupied and is entitled to a homeowner’s exemption under the Property Tax Code"
+    },
+    "219": {
+      "description": "A residential building licensed as a Bed & Breakfast by the municipality, County of Cook, or registered as a Bed & Breakfast with the State of Illinois under 50 ILCS 820/1 et seq., with six or fewer rentable units and where none of the units are owner occupied and no homeowner’s exemption is allowed under the Property Tax Code"
+    },
+    "224": {
+      "description": "Farm building"
+    },
+    "225": {
+      "description": "Single-room occupancy rental building"
+    },
+    "234": {
+      "description": "Split level residence, with a lower level below grade, all ages, all sizes"
+    },
+    "236": {
+      "description": "Any residence located on a parcel used primarily for commercial or industrial purposes"
+    },
+    "239": {
+      "description": "Non-equalized land under agricultural use, valued at farm pricing"
+    },
+    "240": {
+      "description": "First-time agricultural use of land valued at market price"
+    },
+    "241": {
+      "description": "Vacant land under common ownership with adjacent residence"
+    },
+    "278": {
+      "description": "Two or more story residence, up to 62 years, 2,001 to 3,800 sq. ft."
+    },
+    "288": {
+      "description": "Home improvement"
+    },
+    "290": {
+      "description": "Minor improvement"
+    },
+    "295": {
+      "description": "Individually owned row houses or townhouses, up to 62 years"
+    },
+    "297": {
+      "description": "Special residential improvements (May apply to condo building in first year of construction before division into individual units.)"
+    },
+    "299": {
+      "description": "Condominium"
+    },
+    "OA2": {
+      "description": "Omitted assessment for class 2 parcel"
+    },
+    "300": {
+      "description": "Land used in conjunction with rental apartments"
+    },
+    "301": {
+      "description": "Garage used in conjunction with rental apartments"
+    },
+    "313": {
+      "description": "Two-or-three-story, building, seven or more units"
+    },
+    "314": {
+      "description": "Two-or-three-story, non-fireproof building with corridor apartment or California type apartments, no corridors exterior entrance"
+    },
+    "315": {
+      "description": "Two-or-three-story, non-fireproof corridor apartments or California type apartments, interior entrance"
+    },
+    "318": {
+      "description": "Mixed-use commercial/residential building",
+      "dictionary_description": "All mixed-use commercial/residential buildings under 20,000 square feet of area with 7 units or more and mixed use commercial/residential buildings with an area of 20,000 to 99,999 square feet where no more than 60% of the building is used for commercial purposes. (For mixed-use buildings that do not meet the parameters of this subcategory or qualify as Class 2 property, the portion of the building used for residential purposes will be assessed as the appropriate subcategory of residential property and the commercially used portion will be assessed as commercial property.)",
+      "note": "The size and use thresholds for this code changed over time; this is a broad description."
+    },
+    "390": {
+      "description": "Other minor improvement related to rental use"
+    },
+    "391": {
+      "description": "Apartment building over three stories, seven or more units"
+    },
+    "396": {
+      "description": "Rented modern row houses, seven or more units in a single development or one or more contiguous parcels in common ownership"
+    },
+    "397": {
+      "description": "Special rental structure"
+    },
+    "399": {
+      "description": "Rental condominium"
+    },
+    "400": {
+      "description": "Not-for-profit land"
+    },
+    "401": {
+      "description": "Not-for-profit garage"
+    },
+    "417": {
+      "description": "Not-for-profit one story commercial building"
+    },
+    "418": {
+      "description": "Not-for-profit two-or-three story mixed use commercial/residential building"
+    },
+    "422": {
+      "description": "Not-for-profit one-story non-fireproof public garage"
+    },
+    "423": {
+      "description": "Not-for-profit gasoline station"
+    },
+    "426": {
+      "description": "Not-for-profit commercial greenhouse"
+    },
+    "427": {
+      "description": "Not-for-profit theatre"
+    },
+    "428": {
+      "description": "Not-for-profit bank building"
+    },
+    "429": {
+      "description": "Not-for-profit motel"
+    },
+    "430": {
+      "description": "Not-for-profit supermarket"
+    },
+    "431": {
+      "description": "Not-for-profit shopping center"
+    },
+    "432": {
+      "description": "Not-for-profit bowling alley"
+    },
+    "433": {
+      "description": "Not-for-profit quonset hut or butler type building"
+    },
+    "435": {
+      "description": "Not-for-profit golf course improvement"
+    },
+    "480": {
+      "description": "Not-for-profit industrial minor improvement"
+    },
+    "481": {
+      "description": "Not-for-profit garage used in conjunction with industrial improvement"
+    },
+    "483": {
+      "description": "Not-for-profit industrial quonset hut or butler type building"
+    },
+    "487": {
+      "description": "Not-for-profit special industrial improvement"
+    },
+    "489": {
+      "description": "Not-for-profit industrial condominium"
+    },
+    "490": {
+      "description": "Not-for-profit commercial minor improvement"
+    },
+    "491": {
+      "description": "Not-for-profit improvement over three stories"
+    },
+    "492": {
+      "description": "Not-for-profit two-or-three story building containing part or all retail and/or commercial space"
+    },
+    "493": {
+      "description": "Not-for-profit industrial building"
+    },
+    "496": {
+      "description": "Not-for-profit rented modern row houses, seven or more units in a single development"
+    },
+    "497": {
+      "description": "Not-for-profit special structure"
+    },
+    "499": {
+      "description": "Not-for-profit condominium"
+    },
+    "500": {
+      "description": "Commercial land"
+    },
+    "501": {
+      "description": "Golf course land"
+    },
+    "516": {
+      "description": "Non-fireproof hotel or rooming house (apartment hotel)"
+    },
+    "517": {
+      "description": "One-story commercial building"
+    },
+    "522": {
+      "description": "One-story, non-fireproof public garage"
+    },
+    "523": {
+      "description": "Gasoline station"
+    },
+    "526": {
+      "description": "Commercial greenhouse"
+    },
+    "527": {
+      "description": "Theatre"
+    },
+    "528": {
+      "description": "Bank building"
+    },
+    "529": {
+      "description": "Motel"
+    },
+    "530": {
+      "description": "Supermarket"
+    },
+    "531": {
+      "description": "Shopping center"
+    },
+    "532": {
+      "description": "Bowling alley"
+    },
+    "533": {
+      "description": "Quonset hut or butler type building"
+    },
+    "535": {
+      "description": "Golf course improvement"
+    },
+    "590": {
+      "description": "Commercial minor improvement"
+    },
+    "591": {
+      "description": "Commercial building over three stories"
+    },
+    "592": {
+      "description": "Two-or-three-story building containing part or all retail and/or commercial space"
+    },
+    "597": {
+      "description": "Special commercial structure"
+    },
+    "599": {
+      "description": "Commercial condominium unit"
+    },
+    "550": {
+      "description": "Industrial land"
+    },
+    "580": {
+      "description": "Industrial minor improvement"
+    },
+    "581": {
+      "description": "Garage used in conjunction with industrial improvement"
+    },
+    "583": {
+      "description": "Industrial quonset hut or butler type building"
+    },
+    "587": {
+      "description": "Special industrial improvement"
+    },
+    "589": {
+      "description": "Industrial condominium unit"
+    },
+    "593": {
+      "description": "Industrial building"
+    },
+    "OA5": {
+      "description": "Omitted assessment for class 5 parcel"
+    },
+    "650": {
+      "description": "Industrial land"
+    },
+    "680": {
+      "description": "Industrial minor improvement"
+    },
+    "681": {
+      "description": "Garage used in conjunction with industrial incentive improvement"
+    },
+    "683": {
+      "description": "Industrial quonset hut or butler type building"
+    },
+    "687": {
+      "description": "Special industrial improvement"
+    },
+    "689": {
+      "description": "Industrial condominium unit"
+    },
+    "693": {
+      "description": "Industrial building"
+    },
+    "651": {
+      "description": "Industrial land"
+    },
+    "663": {
+      "description": "Industrial building"
+    },
+    "663A": {
+      "description": "Industrial building"
+    },
+    "663B": {
+      "description": "Industrial building"
+    },
+    "670": {
+      "description": "Industrial minor improvement"
+    },
+    "670A": {
+      "description": "Industrial minor improvement"
+    },
+    "670B": {
+      "description": "Industrial minor improvement"
+    },
+    "671": {
+      "description": "Garage used in conjunction with industrial incentive improvement"
+    },
+    "673": {
+      "description": "Industrial quonset hut or butler type building"
+    },
+    "673A": {
+      "description": "Industrial quonset hut or butler type building"
+    },
+    "677": {
+      "description": "Special industrial improvement"
+    },
+    "677A": {
+      "description": "Special industrial improvement"
+    },
+    "677B": {
+      "description": "Special industrial improvement"
+    },
+    "679": {
+      "description": "Industrial condominium unit"
+    },
+    "679A": {
+      "description": "Industrial condominium unit"
+    },
+    "679B": {
+      "description": "Industrial condominium unit"
+    },
+    "637": {
+      "description": "Industrial Brownfield land"
+    },
+    "638": {
+      "description": "Industrial Brownfield"
+    },
+    "638A": {
+      "description": "Industrial Brownfield"
+    },
+    "638B": {
+      "description": "Industrial Brownfield"
+    },
+    "654": {
+      "description": "Other industrial Brownfield minor improvements"
+    },
+    "654A": {
+      "description": "Other industrial Brownfield minor improvements"
+    },
+    "655": {
+      "description": "Garage used in conjunction with industrial Brownfield incentive improvement"
+    },
+    "666": {
+      "description": "Industrial Brownfield quonset hut or butler type building"
+    },
+    "668": {
+      "description": "Special industrial Brownfield improvement"
+    },
+    "668A": {
+      "description": "Special industrial Brownfield improvement"
+    },
+    "669": {
+      "description": "Industrial Brownfield condominium unit"
+    },
+    "700": {
+      "description": "Commercial incentive land"
+    },
+    "701": {
+      "description": "Garage used in conjunction with Commercial Incentive improvement"
+    },
+    "716": {
+      "description": "Non-Fireproof hotel or rooming house (Apartment hotel)"
+    },
+    "717": {
+      "description": "One-story commercial use building"
+    },
+    "717A": {
+      "description": "One-story commercial use building"
+    },
+    "717B": {
+      "description": "One-story commercial use building"
+    },
+    "722": {
+      "description": "Garage, service station"
+    },
+    "723": {
+      "description": "Gasoline station, with /without bays, store"
+    },
+    "723A": {
+      "description": "Gasoline station, with /without bays, store"
+    },
+    "726": {
+      "description": "Commercial greenhouse"
+    },
+    "727": {
+      "description": "Theatre"
+    },
+    "728": {
+      "description": "Bank building"
+    },
+    "729": {
+      "description": "Motel"
+    },
+    "729A": {
+      "description": "Motel"
+    },
+    "729B": {
+      "description": "Motel"
+    },
+    "730": {
+      "description": "Supermarket"
+    },
+    "730A": {
+      "description": "Supermarket"
+    },
+    "730B": {
+      "description": "Supermarket"
+    },
+    "731": {
+      "description": "Shopping center"
+    },
+    "732": {
+      "description": "Bowling alley"
+    },
+    "733": {
+      "description": "Quonset hut or butler type building"
+    },
+    "735": {
+      "description": "Golf course improvement"
+    },
+    "790": {
+      "description": "Other minor commercial improvement"
+    },
+    "790A": {
+      "description": "Other minor commercial improvement"
+    },
+    "790B": {
+      "description": "Other minor commercial improvement"
+    },
+    "791": {
+      "description": "Office building (One story, low, rise, mid rise, high rise)"
+    },
+    "791A": {
+      "description": "Office building (One story, low, rise, mid rise, high rise)"
+    },
+    "791B": {
+      "description": "Office building (One story, low, rise, mid rise, high rise)"
+    },
+    "792": {
+      "description": "Two-or-three-story building containing part or all retail and/or commercial space"
+    },
+    "792A": {
+      "description": "Two-or-three-story building containing part or all retail and/or commercial space"
+    },
+    "792B": {
+      "description": "Two-or-three-story building containing part or all retail and/or commercial space"
+    },
+    "797": {
+      "description": "Special commercial structure"
+    },
+    "797A": {
+      "description": "Special commercial structure"
+    },
+    "797B": {
+      "description": "Special commercial structure"
+    },
+    "799": {
+      "description": "Commercial/Industrial-Condominium unit/garage"
+    },
+    "799B": {
+      "description": "Commercial/Industrial-Condominium unit/garage"
+    },
+    "742": {
+      "description": "Commercial incentive land"
+    },
+    "743": {
+      "description": "Garage used in conjunction with commercial incentive improvement"
+    },
+    "745": {
+      "description": "Golf course improvement"
+    },
+    "746": {
+      "description": "Non-Fireproof hotel or rooming house (Apartment hotel)"
+    },
+    "746A": {
+      "description": "Non-Fireproof hotel or rooming house (Apartment hotel)"
+    },
+    "747": {
+      "description": "One-story commercial building"
+    },
+    "748": {
+      "description": "Motel"
+    },
+    "752": {
+      "description": "Garage, service station"
+    },
+    "753": {
+      "description": "Gasoline station, with/without bays, store"
+    },
+    "756": {
+      "description": "Commercial greenhouse"
+    },
+    "757": {
+      "description": "Theatre"
+    },
+    "758": {
+      "description": "Bank building"
+    },
+    "760": {
+      "description": "Supermarket"
+    },
+    "761": {
+      "description": "Shopping center (Regional, community, neighborhood, promotional, specialty)"
+    },
+    "762": {
+      "description": "Bowling alley"
+    },
+    "764": {
+      "description": "Quonset hut or butler type building"
+    },
+    "765": {
+      "description": "Other minor commercial improvements"
+    },
+    "767": {
+      "description": "Special commercial structure"
+    },
+    "772": {
+      "description": "Two-or-three-story building, containing part or all retail and/or commercial space"
+    },
+    "774": {
+      "description": "Office building"
+    },
+    "798": {
+      "description": "Commercial/Industrial-condominium units/garage"
+    },
+    "800": {
+      "description": "Commercial incentive land"
+    },
+    "801": {
+      "description": "Garage used in conjunction with commercial incentive improvement"
+    },
+    "801B": {
+      "description": "Garage used in conjunction with commercial incentive improvement"
+    },
+    "816": {
+      "description": "Non-fireproof hotel or rooming house (apartment hotel)"
+    },
+    "817": {
+      "description": "One-story commercial building"
+    },
+    "817A": {
+      "description": "One-story commercial building"
+    },
+    "817B": {
+      "description": "One-story commercial building"
+    },
+    "822": {
+      "description": "Garage, service station"
+    },
+    "822A": {
+      "description": "Garage, service station"
+    },
+    "823": {
+      "description": "Gasoline station with/without bay, store"
+    },
+    "823A": {
+      "description": "Gasoline station with/without bay, store"
+    },
+    "823B": {
+      "description": "Gasoline station with/without bay, store"
+    },
+    "826": {
+      "description": "Commercial greenhouse"
+    },
+    "827": {
+      "description": "Theatre"
+    },
+    "828": {
+      "description": "Bank building"
+    },
+    "828A": {
+      "description": "Bank building"
+    },
+    "829": {
+      "description": "Motel"
+    },
+    "829B": {
+      "description": "Motel"
+    },
+    "830": {
+      "description": "Supermarket"
+    },
+    "830A": {
+      "description": "Supermarket"
+    },
+    "831": {
+      "description": "Shopping center (Regional, community, neighborhood, promotional, specialty)"
+    },
+    "831A": {
+      "description": "Shopping center (Regional, community, neighborhood, promotional, specialty)"
+    },
+    "832": {
+      "description": "Bowling alley"
+    },
+    "833": {
+      "description": "Quonset hut or butler type building"
+    },
+    "833A": {
+      "description": "Quonset hut or butler type building"
+    },
+    "835": {
+      "description": "Golf course improvement"
+    },
+    "850": {
+      "description": "Industrial incentive land"
+    },
+    "880": {
+      "description": "Industrial minor improvement"
+    },
+    "880A": {
+      "description": "Industrial minor improvement"
+    },
+    "881": {
+      "description": "Garage used in conjunction with industrial incentive improvement"
+    },
+    "881A": {
+      "description": "Garage used in conjunction with industrial incentive improvement"
+    },
+    "883": {
+      "description": "Quonset hut or butler type building"
+    },
+    "887": {
+      "description": "Special industrial improvement"
+    },
+    "887B": {
+      "description": "Special industrial improvement"
+    },
+    "889": {
+      "description": "Industrial condominium unit"
+    },
+    "890": {
+      "description": "Minor industrial improvement"
+    },
+    "890A": {
+      "description": "Minor industrial improvement"
+    },
+    "890B": {
+      "description": "Minor industrial improvement"
+    },
+    "891": {
+      "description": "Office building"
+    },
+    "892": {
+      "description": "Two-or-three-story building containing part or all retail and/or commercial space"
+    },
+    "892A": {
+      "description": "Two-or-three-story building containing part or all retail and/or commercial space"
+    },
+    "892B": {
+      "description": "Two-or-three-story building containing part or all retail and/or commercial space"
+    },
+    "893": {
+      "description": "Industrial building"
+    },
+    "893A": {
+      "description": "Industrial building"
+    },
+    "893B": {
+      "description": "Industrial building"
+    },
+    "897": {
+      "description": "Special commercial structure"
+    },
+    "897A": {
+      "description": "Special commercial structure"
+    },
+    "897B": {
+      "description": "Special commercial structure"
+    },
+    "899": {
+      "description": "Commercial/Industrial condominium unit/garage"
+    },
+    "899A": {
+      "description": "Commercial/Industrial condominium unit/garage"
+    },
+    "899B": {
+      "description": "Commercial/Industrial condominium unit/garage"
+    },
+    "900": {
+      "description": "Land used in conjunction with incentive rental apartments"
+    },
+    "901": {
+      "description": "Garage used in conjunction with incentive rental apartment"
+    },
+    "913": {
+      "description": "Two-or-three-story apartment building, seven or more units"
+    },
+    "914": {
+      "description": "Two-or-three-story, non-fireproof court and corridor apartments or California type apartments, no corridors, exterior entrance"
+    },
+    "915": {
+      "description": "Two-or-three-story, non-fireproof corridor apartments, or California type apartments, interior entrance"
+    },
+    "918": {
+      "description": "Mixed use commercial/residential building with apartments and commercial area where the commercial area is granted an incentive use"
+    },
+    "959": {
+      "description": "Rental condominium unit"
+    },
+    "990": {
+      "description": "Other minor improvements"
+    },
+    "991": {
+      "description": "Apartment buildings over three stories"
+    },
+    "996": {
+      "description": "Rented modern row houses, seven or more units in a single development or one or more contiguous parcels in common ownership"
+    },
+    "997": {
+      "description": "Special rental structure"
+    }
+  }
+}

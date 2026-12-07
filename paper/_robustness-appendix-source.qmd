@@ -1,0 +1,59 @@
+The [main event study](#chicago-event-study) follows 2,088 Chicago census block groups with no recorded conversion from unused vacant land to housing in 2011. I observe first construction in 621 of these groups between 2012 and 2025. Over 5,207 treated block-group years, I estimate 0.128 fewer shooting incidents per group per year (95% CI −0.242 to −0.014). I examine whether the estimated decline persists when I compare neighborhoods within quartiles of total assessed value per residential acre. I also examine whether shootings shifted into adjacent block groups after construction began.
+
+## Annual event-study estimates {#annual-event-estimates}
+
+{{< include exhibits/_citywide-event-study.md >}}
+
+: Annual differences in shooting incidents around first housing construction in Chicago {#tbl-annual-shootings}
+
+*Note.* Entries are differences in annual shooting incidents per switching block group relative to event year −1. Year 0 is the first housing conversion. Negative event years are placebo estimates. Standard errors are clustered by block group. Confidence intervals are pointwise. The final two columns give the numbers of switching groups and distinct controls at each horizon. The [main event-study figure](#fig-citywide-event-study) plots these estimates. *Source.* Author’s estimates using plot histories and Chicago Police Department victim records [@cpdvictims].
+
+## Total assessed value per residential acre {#assessed-value-per-acre}
+
+To measure neighborhood value in 2010, I sum the Board of Review’s certified assessments for eligible homes and the assessed land value of eligible vacant residential lots in each block group. I divide by the combined acreage of those same sites. Each condo unit contributes its assessment, and the parcel it occupies contributes its acreage once. I matched 549,000 of 553,196 eligible home records (99.2%) to a unique ground-level parcel footprint. The calculation includes the matched houses, townhouses, two-flats, and residential condo units, plus 29,960 taxable vacant lots [@cookvalues; @cookboundaries].
+
+For example, in census tract 3602, block group 1, the 34 homes had combined assessments of \$730,240 and the 28 vacant lots had combined assessments of \$948,200. Together they occupied about 8.48 acres, giving \$198,013 per residential acre and placing this group in the second quartile.
+
+### Block-group quartiles {#assessed-value-quartiles}
+
+I rank the 2,062 groups with at least one eligible home, weighting each group equally. The quartile cutoffs are \$170,195, \$296,726, and \$576,347 in assessed value per residential acre. Each quartile contains 515 or 516 groups, and assignments are fixed throughout follow-up. The 26 groups without an eligible home remain unranked. One of them first switched in 2022.
+
+![Baseline assessed value per residential acre by Chicago block group](exhibits/assessed-value-quartiles.png){#fig-assessed-value-quartile-map fig-alt="Chicago block groups shaded by assessed value per residential acre, from pale yellow in the lowest quartile to dark blue in the highest. The O’Hare terminal block group is hatched."}
+
+*Note.* Colors show the quartiles for the 2,062 ranked groups. Hatching marks the 26 study groups with no eligible homes in 2010. Gray marks areas outside the study sample. I excluded the 79 groups that already had a conversion from vacant land to housing in 2011 because the study requires a baseline year with no conversion. The diamond marks State and Madison.
+
+### Shooting estimates within quartiles
+
+Within each quartile, I compare the change in shootings after first construction with the change over the same years in groups that had yet to convert [@dechaisemartin2022]. I pool the estimates at each event year by the number of contributing switchers. For the average through 2025, each treated group-year receives equal weight. A causal interpretation requires parallel untreated shooting trends within quartiles.
+
+![Annual shooting differences by quartile of baseline assessed value per residential acre](exhibits/assessed-per-acre-quartiles.png){#fig-assessment-quartile-studies fig-alt="Shooting differences by event year for each quartile of assessed value per residential acre, followed by the pooled series. The lowest quartile has the widest intervals."}
+
+*Note.* The four quartile panels share a vertical scale. The bottom panel shows the pooled estimates and the comparison using unrestricted controls on the same sample. The diamonds mark the year before construction. Bars show pointwise 95% confidence intervals.
+
+| Quartile | Treated groups | Treated group-years | Annual shooting difference (95% CI) |
+|:---|---:|---:|:---|
+| Lowest | 90 | 559 | −0.321 [−0.794, +0.152] |
+| Second | 176 | 1,158 | −0.115 [−0.450, +0.219] |
+| Third | 211 | 2,002 | −0.082 [−0.225, +0.061] |
+| Highest | 143 | 1,484 | +0.025 [−0.106, +0.155] |
+| Pooled | 620 | 5,203 | −0.085 [−0.196, +0.027] |
+
+: Annual shooting differences after first construction by quartile of baseline assessed value per residential acre {#tbl-quartile-estimates}
+
+*Note.* Entries are average annual differences in shooting incidents per treated block group from first construction through 2025. Intervals use a delete-one-block-group jackknife with quartile assignments held fixed.
+
+With controls from any quartile, the estimate for these same groups is −0.121 (95% CI −0.235 to −0.007). Joint tests of the seven pre-construction differences give *p* = 0.266, 0.754, 0.203, and 0.539 for quartiles one through four, and 0.435 for the pooled series.
+
+## Spatial spillovers into adjacent block groups {#spatial-difference-in-differences}
+
+A decline in shootings within the block group where construction began could coincide with an increase across its boundary. I use the imputation approach of @butts2024 [sec. 4] to estimate the change in shootings after a neighboring group first converts. I define two block groups as neighbors when they share a boundary segment. I estimate block-group and calendar-year fixed effects using only observations from before either the group or any of its neighbors first converted. These observations provide a predicted shooting count for each subsequent year. Of the 2,088 groups in the main analysis, 338 already bordered a conversion in 2011 and have no unexposed baseline. The spatial analysis covers the remaining 1,750 groups.
+
+![Shooting differences after housing construction in the same or an adjacent block group](exhibits/adjacent-block-groups.png){#fig-spatial-spillovers fig-alt="Event studies for own construction and for construction next door. All fourteen post-exposure intervals for neighboring groups include zero."}
+
+*Note.* The left panel shows the group’s own first conversion and the right its first neighboring conversion. A group contributes to the right panel only while it has no conversion of its own. Pre-construction estimates use never-exposed observations and years at least six years before first exposure as the reference. Bars show pointwise 95% confidence intervals.
+
+I find little evidence that shootings moved into adjacent block groups. Across 7,373 block-group years in 937 groups exposed to construction next door, shootings averaged 0.029 more shooting incidents per group per year than predicted (95% CI −0.117 to +0.175). The annual estimates show no sustained increase after the first conversion next door.
+
+After a group’s own construction began, the estimated difference was −0.123 shootings per year (95% CI −0.346 to +0.100) across 433 groups and 3,438 treated group-years. These groups could also have construction next door. I calculate both intervals by dropping each of Chicago’s 77 community areas in turn and refitting the model.
+
+<!-- Sources: scripts/run_butts_spillovers.py and output/butts-spillovers-v12/totals.csv. -->

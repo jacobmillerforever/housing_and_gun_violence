@@ -1,0 +1,9 @@
+code,name,definition
+R,Residential structure,"A completed dwelling stands on the plot, including housing in a mixed-use building or a house that appears unoccupied."
+V,Unused vacant land,"There is no standing building or identifiable active use. Grass or other vegetation may cover the land."
+C,Construction or demolition,"A principal building is going up or coming down. Visible signs include a foundation excavation, an unfinished structure, or active dismantling."
+N,Nonresidential building,"A principal building has an identifiable nonhousing use, such as a shop, school, church, or utility building."
+B,Building of unknown use,"A principal building is visible and its residential or nonresidential use is unresolved."
+A,Accessory structure only,"A garage, shed, or similar outbuilding occupies the plot without a principal building. An outbuilding with a documented dwelling counts as residential."
+Y,Side yard,"The plot serves a neighboring home. A shared enclosure, patio, or play area can establish this connection. Mowed grass alone is insufficient."
+O,Other active open land,"An identifiable outdoor use, such as parking, gardening, recreation, or outdoor commerce, occupies the plot without a principal building."

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix A. Data construction</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script>
+const old = location.hash.slice(1);
+const moved = {
+  "source-sample": ["observation-units", "construction-dates-and-study-panel"],
+  "clear-histories": ["why-machine-learning", "parcel-review", "fig-review-record"],
+  "fig-hamlin-conversion": ["history-02", "fig-hamlin-residential"],
+  "tbl-site-states": ["residential-r", "unused-vacant-land-v", "nonresidential-building-n",
+    "construction-or-demolition-c", "accessory-structure-only-a", "side-yard-y", "other-active-open-land-o",
+    "site-histories", "fig-whipple-history", "fig-morse-history", "history-01",
+    "example-nonresidential", "example-construction", "example-accessory",
+    "example-side-yard", "example-active-open", "fig-wilcox-vacant", "fig-huron-church",
+    "fig-lawrence-construction", "fig-marshfield-accessory", "fig-brandon-yard", "fig-central-open"],
+  "geography-and-sample": ["fig-geographic-assignment"],
+  "tbl-pretreatment": ["neighborhoods-before-conversion", "tbl-baseline-by-side"],
+  "heldout-performance": ["table-v12-test", "tbl-classifier-performance"],
+  "count-comparisons": ["full-sample-counts", "table-full-stocks", "tbl-full-stocks", "count-definitions"],
+  "tbl-annual-land-use": ["tbl-appendix-land-use"],
+  "tbl-annual-transitions": ["tbl-appendix-transitions"],
+  "fig-first-conversions": ["first-conversions", "fig-appendix-switchers"]
+};
+const target = Object.keys(moved).find(key => moved[key].includes(old)) || old || "appendix-data-construction";
+location.replace("paper.html#" + target);
+</script>
+
+
+</head>
+
+<body>
+
+
+
+
+
+<p><a href="paper.html#appendix-data-construction">Read Appendix A, Data construction, in the paper.</a></p>
+
+
+
+
+
+</body></html>

@@ -1,0 +1,13 @@
+---
+pagetitle: "Appendix B. Robustness and event-study estimates"
+format:
+  html:
+    minimal: true
+    include-in-header:
+      text: |
+        <script>
+        location.replace("paper.html" + (location.hash || "#appendix-robustness"));
+        </script>
+---
+
+[Read Appendix B, Robustness and event-study estimates, in the paper.](paper.html#appendix-robustness)

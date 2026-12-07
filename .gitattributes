@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.ipynb text eol=lf
+*.parquet binary
+*.gz binary
+*.pdf binary
+*.xlsx binary
+
+# Keep experiment notes on their Git branches; publish the general workflow.
+experiments/* export-ignore
+experiments/README.md -export-ignore

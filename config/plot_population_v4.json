@@ -1,0 +1,11 @@
+{
+  "version": "residential-plot-population-v4",
+  "temporal_scope": "Any cemetery snapshot or active reviewer flag excludes the entire plot across 2010\u20132025; RR and road policy inherited.",
+  "cemetery_codes": {
+    "CMAP": "1360",
+    "zoning": "POS-4"
+  },
+  "majority_threshold": 0.5,
+  "partial_policy": "Any remaining positive area >1e-6 sqft is quarantined, including slivers; no automatic negative cemetery certification.",
+  "output_directory": "data\\interim\\research\\residential_plot_population_v4"
+}

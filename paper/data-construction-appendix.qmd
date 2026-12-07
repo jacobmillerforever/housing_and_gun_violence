@@ -1,0 +1,33 @@
+---
+pagetitle: "Appendix A. Data construction"
+format:
+  html:
+    minimal: true
+    include-in-header:
+      text: |
+        <script>
+        const old = location.hash.slice(1);
+        const moved = {
+          "source-sample": ["observation-units", "construction-dates-and-study-panel"],
+          "clear-histories": ["why-machine-learning", "parcel-review", "fig-review-record"],
+          "fig-hamlin-conversion": ["history-02", "fig-hamlin-residential"],
+          "tbl-site-states": ["residential-r", "unused-vacant-land-v", "nonresidential-building-n",
+            "construction-or-demolition-c", "accessory-structure-only-a", "side-yard-y", "other-active-open-land-o",
+            "site-histories", "fig-whipple-history", "fig-morse-history", "history-01",
+            "example-nonresidential", "example-construction", "example-accessory",
+            "example-side-yard", "example-active-open", "fig-wilcox-vacant", "fig-huron-church",
+            "fig-lawrence-construction", "fig-marshfield-accessory", "fig-brandon-yard", "fig-central-open"],
+          "geography-and-sample": ["fig-geographic-assignment"],
+          "tbl-pretreatment": ["neighborhoods-before-conversion", "tbl-baseline-by-side"],
+          "heldout-performance": ["table-v12-test", "tbl-classifier-performance"],
+          "count-comparisons": ["full-sample-counts", "table-full-stocks", "tbl-full-stocks", "count-definitions"],
+          "tbl-annual-land-use": ["tbl-appendix-land-use"],
+          "tbl-annual-transitions": ["tbl-appendix-transitions"],
+          "fig-first-conversions": ["first-conversions", "fig-appendix-switchers"]
+        };
+        const target = Object.keys(moved).find(key => moved[key].includes(old)) || old || "appendix-data-construction";
+        location.replace("paper.html#" + target);
+        </script>
+---
+
+[Read Appendix A, Data construction, in the paper.](paper.html#appendix-data-construction)

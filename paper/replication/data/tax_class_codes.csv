@@ -1,0 +1,71 @@
+tax_class,description,use_in_comparison
+100,Vacant land,vacant
+190,Minor improvement on vacant land,vacant
+200,Residential land,other
+201,Residential garage,other
+202,"One story residence, any age, up to 999 sq. ft.",housing
+203,"One story residence, any age, 1,000 to 1,800 sq. ft.",housing
+204,"One story residence, any age, 1,801 sq. ft. and over",housing
+205,"Two or more story residence, over 62 years, up to 2,200 sq. ft",housing
+206,"Two or more story residence, over 62 years, 2,201 to 4,999 sq. ft.",housing
+207,"Two or more story residence, up to 62 years, up to 2,000 sq. ft.",housing
+208,"Two or more story residence, up to 62 years, 3,801 to 4,999 sq. ft.",housing
+209,"Two or more story residence, any age, 5,000 sq. ft. and over",housing
+210,"Old style townhouse, over 62 years",housing
+211,"Apartment building with 2 to 6 units, any age",housing
+212,"Two to six mixed-use apartments, any age, up to 20,000 sq. ft.",housing
+213,Cooperative,housing
+218,"A residential building licensed as a Bed & Breakfast by the municipality, County of Cook, or registered as a Bed & Breakfast with the State of Illinois under 50 ILCS 820/1 et seq., with six or fewer rentable units and where one unit is owner occupied and is entitled to a homeowner’s exemption under the Property Tax Code",housing
+219,"A residential building licensed as a Bed & Breakfast by the municipality, County of Cook, or registered as a Bed & Breakfast with the State of Illinois under 50 ILCS 820/1 et seq., with six or fewer rentable units and where none of the units are owner occupied and no homeowner’s exemption is allowed under the Property Tax Code",housing
+224,Farm building,other
+225,Single-room occupancy rental building,housing
+234,"Split level residence, with a lower level below grade, all ages, all sizes",housing
+241,Vacant land under common ownership with adjacent residence,other
+278,"Two or more story residence, up to 62 years, 2,001 to 3,800 sq. ft.",housing
+288,Home improvement,other
+290,Minor improvement,other
+295,"Individually owned row houses or townhouses, up to 62 years",housing
+297,Special residential improvements (May apply to condo building in first year of construction before division into individual units.),other
+299,Condominium,housing
+301,Garage used in conjunction with rental apartments,other
+313,"Two-or-three-story, building, seven or more units",housing
+314,"Two-or-three-story, non-fireproof building with corridor apartment or California type apartments, no corridors exterior entrance",housing
+315,"Two-or-three-story, non-fireproof corridor apartments or California type apartments, interior entrance",housing
+318,Mixed-use commercial/residential building,housing
+390,Other minor improvement related to rental use,other
+391,"Apartment building over three stories, seven or more units",housing
+396,"Rented modern row houses, seven or more units in a single development or one or more contiguous parcels in common ownership",housing
+397,Special rental structure,housing
+417,Not-for-profit one story commercial building,other
+492,Not-for-profit two-or-three story building containing part or all retail and/or commercial space,other
+497,Not-for-profit special structure,other
+499,Not-for-profit condominium,other
+501,Golf course land,other
+516,Non-fireproof hotel or rooming house (apartment hotel),other
+517,One-story commercial building,other
+522,"One-story, non-fireproof public garage",other
+523,Gasoline station,other
+528,Bank building,other
+529,Motel,other
+530,Supermarket,other
+531,Shopping center,other
+580,Industrial minor improvement,other
+589,Industrial condominium unit,other
+590,Commercial minor improvement,other
+591,Commercial building over three stories,other
+592,Two-or-three-story building containing part or all retail and/or commercial space,other
+593,Industrial building,other
+597,Special commercial structure,other
+599,Commercial condominium unit,other
+663,Industrial building,other
+728,Bank building,other
+913,"Two-or-three-story apartment building, seven or more units",housing
+914,"Two-or-three-story, non-fireproof court and corridor apartments or California type apartments, no corridors, exterior entrance",housing
+915,"Two-or-three-story, non-fireproof corridor apartments, or California type apartments, interior entrance",housing
+918,Mixed use commercial/residential building with apartments and commercial area where the commercial area is granted an incentive use,housing
+990,Other minor improvements,other
+991,Apartment buildings over three stories,housing
+996,"Rented modern row houses, seven or more units in a single development or one or more contiguous parcels in common ownership",housing
+997,Special rental structure,housing
+EX,Exempt property,exempt
+RR,Railroad property,other
