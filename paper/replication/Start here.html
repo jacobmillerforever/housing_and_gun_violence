@@ -1341,7 +1341,7 @@ By 2025: 214 below the peak and 3,030 above 2010.
     </tr>
   </tbody>
 </table>
-</div></div></section><section class="prose" id="jump-259"><h2>Annual shootings after first construction<a class="paperlink" href="Paper.pdf#page=14">View in paper ↗</a></h2>
+</div></div></section><section class="prose" id="jump-259"><h2>Annual shootings after first construction<a class="paperlink" href="Paper.pdf#page=13">View in paper ↗</a></h2>
 <p>Start with the paper's worked comparison. For the 2016 cohort at year +2, subtract each group's 2015 shooting count from its 2018 count. The estimated difference is the mean change among groups first building in 2016 minus the mean change among groups still untreated through 2018.</p>
 </section><section class="cell"><details class="sourcetoggle"><summary>Python calculation</summary><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">t</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">citywide</span><span class="w"> </span><span class="kn">import</span> <span class="n">average_total_effect</span><span class="p">,</span> <span class="n">cohort_sample</span><span class="p">,</span> <span class="n">event_table</span><span class="p">,</span> <span class="n">fit_citywide</span>
