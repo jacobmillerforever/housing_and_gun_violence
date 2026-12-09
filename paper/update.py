@@ -1,11 +1,11 @@
 """Prepare a new model vintage or recompute the paper's citywide headline."""
 
 import argparse
+from collections import Counter
 import csv
 import json
 import re
 from pathlib import Path
-from statistics import NormalDist
 from tempfile import NamedTemporaryFile
 
 from reproduce import PACKET, digest
@@ -53,9 +53,9 @@ def convert_histories(model_dir, output):
 
 
 def estimate(data, through, histories=None):
-    """Recompute cohort comparisons and the delete-one-block-group interval."""
-    import numpy as np
+    """Report the authors' built-in average for the binary first-construction treatment."""
     import pandas as pd
+    from replication.citywide import fit_citywide, average_total_effect
 
     if through < BASE_YEAR + 2:
         raise ValueError("At least one follow-up year after the 2011 baseline is required.")
@@ -75,7 +75,7 @@ def estimate(data, through, histories=None):
     plot_group = geometry.set_index("plot_id").block_group
     # VC*R requires eventual housing, so a new image can confirm an earlier onset.
     # Recompute first construction from the entire history for this vintage.
-    first = {}
+    conversions = Counter()
     plots_seen = set()
     columns = [str(year) for year in years]
     for chunk in pd.read_csv(files["plot_histories"], dtype=str, chunksize=25000):
@@ -87,12 +87,10 @@ def estimate(data, through, histories=None):
             plots_seen.add(plot_id)
             if any(state not in STATES for state in states):
                 raise ValueError(f"Invalid or missing site state for {plot_id}")
-            transition = re.search("VC*R", "".join(states))
-            if transition:
+            for transition in re.finditer("VC*R", "".join(states)):
                 group = plot_group.at[plot_id]
                 if pd.notna(group):
-                    onset = BASE_YEAR + transition.start() + 1
-                    first[group] = min(first.get(group, onset), onset)
+                    conversions[group, BASE_YEAR + transition.start() + 1] += 1
     if plots_seen != set(plot_group.index):
         raise ValueError("Model histories and plot geography have different plot IDs.")
     victim_fields = ["victim_id", "case_number", "source_row", "event_time", "valid_coordinate", "block_group"]
@@ -113,37 +111,21 @@ def estimate(data, through, histories=None):
     first_event = ordered.groupby("case_number").event_time.min().dt.year.rename("year")
     locations = ordered.loc[ordered.valid_coordinate].drop_duplicates("case_number").set_index("case_number")
     cases = locations[["block_group"]].join(first_event)
-    shoots = cases.groupby(["block_group", "year"]).size().unstack(fill_value=0)
-    shoots = shoots.reindex(index=groups, columns=years, fill_value=0)
-    first_year = groups.map(first).fillna(through + 1).to_numpy(dtype=int)
-    eligible = first_year != BASE_YEAR + 1
-    dates = first_year[eligible]
-    outcomes = shoots.to_numpy()[eligible]
-    # Entry zero retains everyone. Each other entry drops one eligible block group.
-    counts = np.zeros(len(dates) + 1)
-    gaps = np.zeros_like(counts)
-    for cohort in np.unique(dates[dates <= through]):
-        switch = dates == cohort
-        for year in range(cohort, through + 1):
-            control = dates > year
-            if control.sum() < 2:
-                raise ValueError(f"Too few controls for a delete-one interval in {year}.")
-            change = outcomes[:, year - BASE_YEAR] - outcomes[:, cohort - 1 - BASE_YEAR]
-            kept = np.r_[switch.sum(), switch.sum() - switch.astype(int)]
-            n_control = np.r_[control.sum(), control.sum() - control.astype(int)]
-            switch_sum = np.r_[change[switch].sum(), change[switch].sum() - switch * change]
-            control_sum = np.r_[change[control].sum(), change[control].sum() - control * change]
-            gaps += switch_sum - kept * control_sum / n_control
-            counts += kept
-    if not (counts > 0).all():
-        raise ValueError("Insufficient switching groups for a delete-one interval.")
-    point, *deleted = gaps / counts
-    se = np.sqrt((len(deleted) - 1) * np.var(deleted))
-    width = NormalDist().inv_cdf(0.975) * se
+    index = pd.MultiIndex.from_product([groups, years[1:]], names=["group", "year"])
+    panel = pd.DataFrame(index=index)
+    panel["shootings"] = cases.groupby(["block_group", "year"]).size().reindex(index, fill_value=0)
+    panel["conversions"] = [conversions[key] for key in index]
+    panel = panel.reset_index()
+    first = panel.loc[panel.conversions.gt(0)].groupby("group").year.min()
+    panel = panel.loc[~panel.group.isin(first.index[first.eq(BASE_YEAR + 1)])]
+    dates = first.loc[first.gt(BASE_YEAR + 1)]
+    if dates.empty or len(dates) == panel.group.nunique():
+        raise ValueError("Full-window inference needs switching groups and controls through the last year.")
+    result = average_total_effect(fit_citywide(panel, effects=int(through - dates.min() + 1)))
+    if result["treated_group_years"] != int((through - dates + 1).sum()):
+        raise ValueError("The package fit does not cover every observed treated group-year.")
     return dict(first_year=BASE_YEAR, last_year=through, plots=len(plots_seen),
-                eligible_groups=len(dates), switching_groups=int((dates <= through).sum()),
-                treated_group_years=int(counts[0]), estimate=point, se=se,
-                lower95=point - width, upper95=point + width,
+                eligible_groups=panel.group.nunique(), switching_groups=len(dates), **result,
                 input_sha256={path.name: digest(path) for path in files.values()})
 
 

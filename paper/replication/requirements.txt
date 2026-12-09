@@ -8,3 +8,4 @@ scipy==1.18.1
 shapely==2.1.2
 pyproj==3.8.0
 threadpoolctl==3.7.0
+py-did-multiplegt-dyn==0.1.8

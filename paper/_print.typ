@@ -57,11 +57,11 @@ $typst-show.typ()$
 #show <tbl-site-states>: it => { pagebreak(weak: true); it }
 
 #show <fig-community>: set image(width: 90%)
+#show <fig-vacancy-ownership>: set image(width: 88%)
 #show <fig-first-conversions>: set image(width: 65%)
 #show <fig-assessed-value-quartile-map>: set image(width: 71%)
 #show <fig-assessment-quartile-studies>: set image(width: 90%)
 
-#show <data-construction>: it => { pagebreak(weak: true); it }
 #show <appendix-data-construction>: it => { pagebreak(weak: true); it }
 #show <appendix-robustness>: it => { pagebreak(weak: true); it }
 #show <references>: it => { pagebreak(weak: true); it }

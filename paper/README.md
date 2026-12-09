@@ -2,7 +2,7 @@
 
 **Jacob Miller · Master's thesis, Department of Economics, University of Illinois Chicago · 2026**
 
-How did shootings change after housing construction began on previously vacant land? Across 621 Chicago census block groups with a first conversion, the estimated difference was **−0.128 shooting incidents per block group per year** during follow-up (95% CI −0.242 to −0.014). The study follows a fixed cohort of 488,506 residential plots from 2010 through 2025.
+How did shootings change after housing construction began on previously vacant land? Across 621 Chicago census block groups with a first conversion, the estimated difference was **−0.128 shooting incidents per block group per year** during follow-up (95% CI −0.242 to −0.015). The study follows a fixed cohort of 488,506 residential plots from 2010 through 2025.
 
 **[Read the paper (PDF)](replication/Paper.pdf)** · [HTML manuscript](paper.html) · [Browse the calculations by figure and table](replication/Start%20here.html) · [Data guide](replication/Data%20guide.html)
 
@@ -18,7 +18,11 @@ python paper/reproduce.py check
 python paper/reproduce.py run
 ```
 
-`check` uses the Python standard library to compare all 53 original packet files with the [release manifest](release.json). `run` executes all 61 code cells, checks the reported estimate and interval, and saves a fresh notebook to `paper/build/Replication.ipynb`. The headline uses **5,207 treated block-group years**. To step through the analysis interactively, open `paper/replication/Replication.ipynb` in JupyterLab with the same Python environment.
+`check` uses the Python standard library to compare all 54 packet files with the [release manifest](release.json). `run` executes all 61 code cells and saves a fresh notebook to `paper/build/Replication.ipynb`. It checks the estimates, standard errors, and intervals for the citywide analysis, the within-quartile pooled analysis, and the lower-minus-upper difference among recent switchers. The headline uses **5,207 treated block-group years**. To step through the analysis interactively, open `paper/replication/Replication.ipynb` in JupyterLab with the same Python environment.
+
+To build the standalone submission ZIP from these 54 files, run `python scripts/package_release.py paper`. The command verifies each file against the manifest and writes `output/Chicago housing replication.zip`. Extract the ZIP and open **Start here.html** inside the **Chicago housing replication** folder.
+
+The replication tables retain the three source-specific owner classifications, deed dates, parcel links and agency seller codes. The CHA flag comes from the exemption-roll name. To rebuild the three tables from the original name-bearing study extracts, run `python paper/prepare_ownership.py ORIGINAL_EXTRACT_DIR OUTPUT_DIR`. Use a separate output directory. The [preparation code](prepare_ownership.py) includes the original name-matching rules.
 
 ## Use a model release
 
@@ -31,7 +35,7 @@ python paper/reproduce.py run --histories paper/build/v12/plot_histories.csv --o
 python paper/update.py estimate --data-dir paper/replication/data --histories paper/build/v12/plot_histories.csv --through 2025
 ```
 
-The conversion reads `SCORES_VERIFIED.json`, verifies the history file, then writes `plot_id,2010,...,2025` in plot-ID order. For V12 the result matches the notebook's `plot_histories.csv` byte-for-byte. Its SHA-256 is `e6f9b269746025929e595a667649a0fc73f6aed0187e4bcb1af69f4a4d55b82f`. Both subsequent commands use the converted CSV. The last calculates the citywide estimate and its delete-one-block-group interval from four tables and prints the estimates, sample counts, and input hashes as JSON.
+The conversion reads `SCORES_VERIFIED.json`, verifies the history file, then writes `plot_id,2010,...,2025` in plot-ID order. For V12 the result matches the notebook's `plot_histories.csv` byte-for-byte. Its SHA-256 is `e6f9b269746025929e595a667649a0fc73f6aed0187e4bcb1af69f4a4d55b82f`. Both subsequent commands use the converted CSV. The last calculates the citywide estimate and its analytical block-group-clustered interval from four tables and prints the estimates, sample counts, and input hashes as JSON.
 
 If a refit gives different predictions, `--histories` reruns the notebook with those histories and the other published inputs. Its output labels this as an alternative-input run and records input hashes in the executed notebook's metadata. For a complete model revision, regenerate the first-construction parcel roster, supplemental 2025 vacancy and ownership extracts, held-out predictions and model split, and other affected inputs in a separate copy of `replication/data/`. Pass that directory with `run --data-dir PATH`. The notebook covers the paper's original year window. The next section extends the citywide estimate to another end year.
 
@@ -56,6 +60,8 @@ python paper/update.py estimate --data-dir paper/build/2026 --through 2026
 The new estimate is one part of a paper revision. The 2025 five-inventory vacancy and ownership maps use a different cohort from the longitudinal analysis. To extend those maps, collect the corresponding assessor and ownership rolls, deeds, inventory vintages, rail review, and supplemental scores described in the data guide. Update population denominators and the period-specific notebook tables for a new descriptive release. A fixed 2010 assessment, held-out test set, or historical sale needs its original vintage. Save the new input files, source dates, model identifiers, and hashes with the revision, then review the abstract, counts, captions, end-year follow-up, and appendices against its executed results.
 
 ## Build the manuscript
+
+For a Word-like writing view on Windows, open **[Write paper.cmd](Write%20paper.cmd)**. Click a paragraph to edit, use the contents panel to jump between sections, or press Ctrl+K to find text. Figures and tables appear in place. The editor saves to the Quarto manuscript and appendix source files as you type. Ctrl+S saves immediately. On other platforms, run `python paper/writing/server.py` in the project environment and open `http://127.0.0.1:4322`.
 
 Both appendices, the bibliography, print template, and figure assets accompany the [Quarto source](paper.qmd). With Quarto installed, run the following from the repository root.
 

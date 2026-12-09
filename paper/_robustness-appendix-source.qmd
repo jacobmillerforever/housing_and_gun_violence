@@ -1,4 +1,4 @@
-The [main event study](#chicago-event-study) follows 2,088 Chicago census block groups with no recorded conversion from unused vacant land to housing in 2011. I observe first construction in 621 of these groups between 2012 and 2025. Over 5,207 treated block-group years, I estimate 0.128 fewer shooting incidents per group per year (95% CI −0.242 to −0.014). I examine whether the estimated decline persists when I compare neighborhoods within quartiles of total assessed value per residential acre. I also examine whether shootings shifted into adjacent block groups after construction began.
+The [main event study](#chicago-event-study) follows 2,088 Chicago census block groups with no recorded conversion from unused vacant land to housing in 2011. I observe first construction in 621 of these groups between 2012 and 2025. Over 5,207 treated block-group years, I estimate 0.128 fewer shooting incidents per group per year (95% CI −0.242 to −0.015). I examine whether the estimated decline persists when I compare neighborhoods within quartiles of total assessed value per residential acre. I also examine whether shootings shifted into adjacent block groups after construction began.
 
 ## Annual event-study estimates {#annual-event-estimates}
 
@@ -28,21 +28,19 @@ Within each quartile, I compare the change in shootings after first construction
 
 ![Annual shooting differences by quartile of baseline assessed value per residential acre](exhibits/assessed-per-acre-quartiles.png){#fig-assessment-quartile-studies fig-alt="Shooting differences by event year for each quartile of assessed value per residential acre, followed by the pooled series. The lowest quartile has the widest intervals."}
 
-*Note.* The four quartile panels share a vertical scale. The bottom panel shows the pooled estimates and the comparison using unrestricted controls on the same sample. The diamonds mark the year before construction. Bars show pointwise 95% confidence intervals.
-
 | Quartile | Treated groups | Treated group-years | Annual shooting difference (95% CI) |
 |:---|---:|---:|:---|
-| Lowest | 90 | 559 | −0.321 [−0.794, +0.152] |
-| Second | 176 | 1,158 | −0.115 [−0.450, +0.219] |
+| Lowest | 90 | 559 | −0.321 [−0.778, +0.136] |
+| Second | 176 | 1,158 | −0.115 [−0.430, +0.200] |
 | Third | 211 | 2,002 | −0.082 [−0.225, +0.061] |
-| Highest | 143 | 1,484 | +0.025 [−0.106, +0.155] |
-| Pooled | 620 | 5,203 | −0.085 [−0.196, +0.027] |
+| Highest | 143 | 1,484 | +0.025 [−0.108, +0.157] |
+| Pooled | 620 | 5,203 | −0.085 [−0.193, +0.024] |
 
 : Annual shooting differences after first construction by quartile of baseline assessed value per residential acre {#tbl-quartile-estimates}
 
-*Note.* Entries are average annual differences in shooting incidents per treated block group from first construction through 2025. Intervals use a delete-one-block-group jackknife with quartile assignments held fixed.
+*Note.* Entries are average annual differences in shooting incidents per treated block group from first construction through 2025. Confidence intervals use analytical standard errors clustered by block group.
 
-With controls from any quartile, the estimate for these same groups is −0.121 (95% CI −0.235 to −0.007). Joint tests of the seven pre-construction differences give *p* = 0.266, 0.754, 0.203, and 0.539 for quartiles one through four, and 0.435 for the pooled series.
+With controls from any quartile, the estimate for these same groups is −0.121 (95% CI −0.235 to −0.007). Joint tests of the seven pre-construction differences give *p* = 0.228, 0.757, 0.144, and 0.450 for quartiles one through four, and 0.436 for the pooled series.
 
 ## Spatial spillovers into adjacent block groups {#spatial-difference-in-differences}
 
@@ -52,7 +50,7 @@ A decline in shootings within the block group where construction began could coi
 
 *Note.* The left panel shows the group’s own first conversion and the right its first neighboring conversion. A group contributes to the right panel only while it has no conversion of its own. Pre-construction estimates use never-exposed observations and years at least six years before first exposure as the reference. Bars show pointwise 95% confidence intervals.
 
-I find little evidence that shootings moved into adjacent block groups. Across 7,373 block-group years in 937 groups exposed to construction next door, shootings averaged 0.029 more shooting incidents per group per year than predicted (95% CI −0.117 to +0.175). The annual estimates show no sustained increase after the first conversion next door.
+I find little evidence that shootings moved into adjacent block groups. Across 7,373 block-group years in 937 groups exposed to construction next door, I estimate 0.029 more shooting incidents per group per year than predicted (95% CI −0.117 to +0.175). The annual estimates show no sustained increase after the first conversion next door.
 
 After a group’s own construction began, the estimated difference was −0.123 shootings per year (95% CI −0.346 to +0.100) across 433 groups and 3,438 treated group-years. These groups could also have construction next door. I calculate both intervals by dropping each of Chicago’s 77 community areas in turn and refitting the model.
 

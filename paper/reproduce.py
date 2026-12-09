@@ -63,6 +63,10 @@ def replay(output, release, data_dir=None, histories=None):
 
     for cell in notebook.cells:
         if cell.cell_type == "code":
+            cell.source = cell.source.replace(
+                "from citywide import",
+                f"import sys\nsys.path.insert(0, {input_path(PACKET)!r})\nfrom citywide import",
+            )
             cell.source = cell.source.replace('data = Path("data")', f"data = Path({input_path(data_dir)!r})")
             cell.source = cell.source.replace('data / "plot_histories.csv"', f"Path({input_path(histories)!r})")
     notebook.metadata["replication"] = dict(input_sha256=selected, differences_from_release=changed)
@@ -83,7 +87,8 @@ def replay(output, release, data_dir=None, histories=None):
     if changed:
         print("Published comparison:", " ".join(release["notebook_checks"]))
         for message in messages:
-            if "shootings per treated group-year." in message or message.startswith("95% CI ["):
+            if ("shootings per treated group-year." in message
+                    or message.startswith(("95% CI [", "Within-quartile pooled estimate ", "Recent lower minus upper "))):
                 print(message.strip())
     else:
         for expected in release["notebook_checks"]:
@@ -104,7 +109,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check", help="verify the original release files with SHA-256")
-    run = commands.add_parser("run", help="execute all notebook cells and check the headline result")
+    run = commands.add_parser("run", help="execute all notebook cells and check the citywide, quartile, and value-half results")
     run.add_argument("--output", type=Path, default=PAPER / "build" / "Replication.ipynb")
     run.add_argument("--data-dir", type=Path, help="complete 2010–2025 data directory with revised supplements")
     run.add_argument("--histories", type=Path, help="use this 2010–2025 plot_histories.csv in the notebook")

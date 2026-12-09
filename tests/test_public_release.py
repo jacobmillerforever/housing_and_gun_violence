@@ -1,3 +1,4 @@
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -8,9 +9,30 @@ from zipfile import ZipFile
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "model"), str(ROOT / "scripts")]
+sys.path[:0] = [str(ROOT / "model"), str(ROOT / "scripts"), str(ROOT / "paper")]
 import admin
 import package_release
+import prepare_ownership
+
+
+def test_replication_ownership_schema():
+    expected = {
+        "ownership_records_2025.csv": prepare_ownership.ACCOUNT_FIELDS,
+        "wilcox_plots.csv": prepare_ownership.WILCOX_FIELDS,
+        "public_seller_deeds.csv": ("pin", "doc_no", "sale_year", "seller_agency"),
+    }
+    for name, columns in expected.items():
+        with (ROOT / "paper/replication/data" / name).open(encoding="utf-8", newline="") as stream:
+            assert next(csv.reader(stream)) == list(columns)
+
+
+def test_owner_type_preserves_agency_and_conflict_rules():
+    classify = prepare_ownership.owner_type
+    assert classify("CHICAGO HSING AUTHORTI") == "other_public"
+    assert classify("CITY OF CHICAGO | UNKNOWN") == "city"
+    assert classify("COUNTY OF COOK D/B/A COOK COUNTY LAND BANK AUTHORITY") == "county"
+    assert classify("CITY OF CHICAGO | PRIVATE EXAMPLE") == "unknown"
+    assert classify("TAXPAYER OF") == "unknown"
 
 
 def test_packaging_preserves_previous_archive_if_an_input_changed(tmp_path):

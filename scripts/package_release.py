@@ -1,4 +1,4 @@
-"""Build the public research repository or its optional V12 model-input archive."""
+"""Build the standalone paper packet, public repository, or model companion archives."""
 
 import argparse
 import hashlib
@@ -34,6 +34,14 @@ def public_files():
     if len(listed) != len(set(listed)):
         raise ValueError(f"Repeated entries in {FILE_LIST}")
     return [(name, ROOT / name, frozen.get(name)) for name in sorted(listed)]
+
+
+def build_paper(output):
+    packet = ROOT / "paper/replication"
+    manifest = json.loads((ROOT / "paper/release.json").read_bytes())["files"]
+    files = [(f"Chicago housing replication/{safe_name(name)}", packet / name, checksum)
+             for name, checksum in sorted(manifest.items())]
+    build(files, output, packet)
 
 
 def build_public(output, ref=None):
@@ -166,6 +174,8 @@ def build(files, output, source_root, generated=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="kind", required=True)
+    paper = sub.add_parser("paper", help="standalone manuscript and verified offline replication notebook")
+    paper.add_argument("--output", type=Path, default=ROOT / "output/Chicago housing replication.zip")
     public = sub.add_parser("public", help="paper, replication data, model and viewer source")
     public.add_argument("--ref", help="Git commit or tag; defaults to HEAD")
     public.add_argument("--output", type=Path, default=ROOT / "dist/chicago-construction-2010-2025.zip")
@@ -177,7 +187,9 @@ def main():
     indexes.add_argument("--year", type=int, required=True)
     indexes.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if args.kind == "public":
+    if args.kind == "paper":
+        build_paper(args.output)
+    elif args.kind == "public":
         build_public(args.output, args.ref)
     elif args.kind == "model-inputs":
         workspace = args.workspace.resolve()

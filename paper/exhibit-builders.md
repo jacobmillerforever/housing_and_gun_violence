@@ -21,7 +21,9 @@ To rebuild the full-window event-study figure and table from saved estimates, ru
 .\.venv\Scripts\python output/citywide-first-construction-cohorts/estimate.py
 ```
 
-The citywide fit and home-site checks are in `output/first-construction-full-window`. The adjusted models use `scripts/build_paper_linear_covariates.py`, which fits year-specific slopes in separate calendar-year calculations. The following command refreshes the saved exhibits, including the Hamlin Avenue history and the eight site-state illustrations. Each illustration uses the aerial from the manual review and the same year’s assessor records for that plot.
+For the current citywide headline and its analytical interval, run `python paper/update.py estimate --data-dir paper/replication/data --through 2025` from the active repository. The historical full-window builder computed the pooled interval with a block-group jackknife.
+
+The historical citywide fit and home-site checks are in `output/first-construction-full-window`. The adjusted models use `scripts/build_paper_linear_covariates.py`, which fits year-specific slopes in separate calendar-year calculations. The following command refreshes the saved exhibits, including the Hamlin Avenue history and the eight site-state illustrations. Each illustration uses the aerial from the manual review and the same year’s assessor records for that plot.
 
 ```powershell
 .\.venv\Scripts\python scripts/refresh_paper_results.py
@@ -29,7 +31,7 @@ The citywide fit and home-site checks are in `output/first-construction-full-win
 
 To rebuild just the parcel photographs and their assessor summaries, run `.\.venv\Scripts\python scripts/build_paper_construction_exhibits.py --images-only`.
 
-The manuscript uses total assessed value per residential acre in 2010. The following commands rebuild the measure, the cohort and quartile event studies, and the quartile map. Each matched home's assessment counts once. Each ground-level parcel contributes its acreage once, and eligible vacant lots contribute both assessed land value and acreage.
+The manuscript uses total assessed value per residential acre in 2010. The following commands rebuild the measure, the historical event studies, and the quartile map. Each matched home's assessment counts once. Each ground-level parcel contributes its acreage once, and eligible vacant lots contribute both assessed land value and acreage.
 
 ```powershell
 .\.venv\Scripts\python output/construction-market-heterogeneity/land_value_per_sqft_2010.py
@@ -37,6 +39,8 @@ The manuscript uses total assessed value per residential acre in 2010. The follo
 .\.venv\Scripts\python output/construction-market-heterogeneity/price_quartile_event_studies.py --prices assessment-per-acre
 .\.venv\Scripts\python scripts/build_paper_block_group_geography.py
 ```
+
+For the manuscript’s cohort figure, lower- and upper-value comparison, and quartile results, run `python paper/reproduce.py run` from the active repository. The notebook fits the authors’ event study to each cohort, gives the two value halves the same observed cohort weights, and pools the quartiles with `trends_nonparam=["quartile"]`. The value comparisons use analytical standard errors clustered by block group. The historical value-comparison builders use a jackknife.
 
 The earlier sale-price comparison and the sale records used for assessment validation can be reproduced with the following commands.
 

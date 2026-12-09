@@ -190,17 +190,13 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td>True if the PIN appears in DePaul’s December 2025 forfeited-certificate file, otherwise False.</td>
 </tr>
 <tr>
-<td><code>owner_address_name</code></td>
-<td>Cook County Assessor’s 2025 mailing-roll owner or taxpayer name. Generic entries include <code>TAXPAYER OF</code>. A blank means no listed mailing name.</td>
-</tr>
-<tr>
 <td><code>boundary_wkt</code></td>
 <td>Research plot polygon clipped to the block group. Well-known text in EPSG:3435 (US survey feet).</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="data-wilcox-block-group-csv-and-wilcox-aerial-2025-png"><code><a href="data/wilcox_block_group.csv">wilcox_block_group.csv</a></code> and <code><a href="data/wilcox_aerial_2025.png">wilcox_aerial_2025.png</a></code></h3>
-<p>The one-row geometry file contains <code>block_group_geoid</code> (the 12-digit 2020 Census identifier), <code>aland_m2</code> (Census land area in square meters), and <code>boundary_wkt</code> (projected Census polygon in EPSG:3435). <code>address_x_ft</code> and <code>address_y_ft</code> locate 4000 W Wilcox Street in the same projection, using the 2025 county assessor address matched to its parcel point. The PNG is the county’s archived 2025 aerial for a rectangle around the block group, with no plot or incident overlays. Its lower-left corner is (1,148,310, 1,898,600) and its upper-right corner is (1,149,846, 1,899,790), in projected US survey feet. The 1,536 × 1,190 image covers one square foot per pixel. <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2020.html">Census TIGER/Line</a> · <a href="https://gis.cookcountyil.gov/imagery/rest/services/CookOrtho2025/ImageServer">Cook County aerial imagery</a></p>
+<p>The one-row geometry file contains <code>block_group_geoid</code> (the 12-digit 2020 Census identifier), <code>aland_m2</code> (Census land area in square meters), and <code>boundary_wkt</code> (projected Census polygon in EPSG:3435). <code>address_x_ft</code> and <code>address_y_ft</code> locate 4000 W Wilcox Street in the same projection, using the 2025 county assessor address matched to its parcel point. Figure 2 uses <code>wilcox_4000_block_wkt</code>, the full street centerline between South Karlov Avenue and South Pulaski Road in EPSG:3435. <a href="https://data.cityofchicago.org/resource/pr57-gg9e.json?objectid=2553">City of Chicago street segment 2553</a>. The PNG is the county’s archived 2025 aerial for a rectangle around the block group, with no plot or incident overlays. Its lower-left corner is (1,148,310, 1,898,600) and its upper-right corner is (1,149,846, 1,899,790), in projected US survey feet. The 1,536 × 1,190 image covers one square foot per pixel. <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2020.html">Census TIGER/Line</a> · <a href="https://gis.cookcountyil.gov/imagery/rest/services/CookOrtho2025/ImageServer">Cook County aerial imagery</a></p>
 <h3 id="data-wilcox-demolition-permits-csv"><code><a href="data/wilcox_demolition_permits.csv">wilcox_demolition_permits.csv</a></code></h3>
 <p>One row for each of the 21 Wilcox plots with housing in 2010 that became vacant and remained vacant through 2025. The archived City wrecking/demolition file matched 15 plots at the exact same-year county situs address and another five after removing the apartment suffix. Every matched building address identified a single ground PIN citywide in the permit year, and every permit was issued in the year of the first vacant image or the preceding year. Two corresponding permits also appeared in the county’s parcel-linked municipal permit reports. <a href="https://data.cityofchicago.org/d/ydr8-5enu">Chicago building permits</a> · <a href="https://datacatalog.cookcountyil.gov/d/3723-97qp">Cook County parcel addresses</a></p>
 <div class="wide"><table>
@@ -269,7 +265,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <h3 id="data-vacant-plot-locations-csv"><code><a href="data/vacant_plot_locations.csv">vacant_plot_locations.csv</a></code></h3>
 <p>One row per unused vacant plot in the five-inventory 2025 sample. <code>plot_id</code> joins to the roster and ownership records. <code>community_area</code> gives the containing area (1–77, see <code>community_areas.csv</code>). <code>x_ft</code> and <code>y_ft</code> are the coordinates in US survey feet (EPSG:3435) of a point inside the analysis plot’s 2025 footprint. <code>plot_area_sqft</code> is the footprint area in square feet, used to rank vacant plots by size. The footprints are the author’s assembled Cook County parcel boundaries. Where an exact-year footprint was unavailable, the original analysis used its available reference geometry.</p>
 <h3 id="data-ownership-records-2025-csv"><code><a href="data/ownership_records_2025.csv">ownership_records_2025.csv</a></code></h3>
-<p>One row per linked account and historical plot-member combination on a vacant plot. Several accounts can belong to a plot. Retired parcel identifiers were bridged to successors when 2025 parcel polygons covered their historical footprint. The county name fields below retain the upper-case normalized text used by the project. A vertical bar separates distinct names found for the same PIN and source. Blank text denotes an unavailable field. The notebook shows how conflicting evidence is reconciled. <a href="https://data.cityofchicago.org/d/aksk-kvfp">City land inventory</a> · <a href="https://datacatalog.cookcountyil.gov/d/vgzx-68gb">Assessor exempt parcels</a> · <a href="https://datacatalog.cookcountyil.gov/d/3723-97qp">Assessor mailing records</a> · <a href="https://datacatalog.cookcountyil.gov/d/wvhk-k5uv">Assessor sales</a> · <a href="https://www.arcgis.com/home/item.html?id=32e072b995314adeb0d14ac71af65ec8">DePaul forfeited certificates</a></p>
+<p>One row per linked account and historical plot-member combination on a vacant plot. Several accounts can belong to a plot. Retired parcel identifiers were bridged to successors when 2025 parcel polygons covered their historical footprint. The three owner-type fields preserve the original classifications of the underlying county name records. The notebook shows how conflicting evidence is reconciled. <a href="https://data.cityofchicago.org/d/aksk-kvfp">City land inventory</a> · <a href="https://datacatalog.cookcountyil.gov/d/vgzx-68gb">Assessor exempt parcels</a> · <a href="https://datacatalog.cookcountyil.gov/d/3723-97qp">Assessor mailing records</a> · <a href="https://datacatalog.cookcountyil.gov/d/wvhk-k5uv">Assessor sales</a> · <a href="https://www.arcgis.com/home/item.html?id=32e072b995314adeb0d14ac71af65ec8">DePaul forfeited certificates</a></p>
 <div class="wide"><table>
 <thead>
 <tr>
@@ -291,20 +287,16 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td>Fourteen-digit 2025 county tax-account identifier, blank if no current account could be matched. Read PINs as text.</td>
 </tr>
 <tr>
-<td><code>owner_name</code></td>
-<td>Name on the 2025 property-tax exemption roll. A taxable account commonly has no exempt name.</td>
+<td><code>is_cha_exempt_owner</code></td>
+<td>True when the original exemption-roll name begins with CHICAGO HSING AUTH or CHICAGO HOUSING AUTH. Used for the 100 largest vacant plots.</td>
 </tr>
 <tr>
-<td><code>owner_address_name</code></td>
-<td>Name on the 2025 parcel mailing roll. It can name a private owner, agency, or generic taxpayer.</td>
-</tr>
-<tr>
-<td><code>last_buyer</code>, <code>last_deed</code></td>
-<td>Buyer name(s) and sale date on the latest dated sale through December 31, 2025. The exhibit uses a sale to fill a missing roll classification only if that sale occurred in 2025.</td>
+<td><code>last_deed</code></td>
+<td>Sale date on the latest dated sale through December 31, 2025. The exhibit uses a sale to fill a missing roll classification only if that sale occurred in 2025.</td>
 </tr>
 <tr>
 <td><code>owner_name_type</code>, <code>owner_address_name_type</code>, <code>last_buyer_type</code></td>
-<td>Author-coded owner type for the adjacent source name: <code>city</code> = City of Chicago or recognized city department; <code>county</code> = Cook County or Land Bank; <code>other_public</code> = another identified public body, including CHA; <code>unknown</code> = missing, generic, or ambiguous name; <code>private</code> = other named person or organization. Source text alongside each code permits hand review. For the top-100 calculation, <code>CHICAGO HSING AUTHORTI</code> is the abbreviated exempt-roll name for CHA.</td>
+<td>Author-coded owner type from the exemption roll, mailing roll and latest buyer, respectively: <code>city</code> = City of Chicago or recognized city department; <code>county</code> = Cook County or Land Bank; <code>other_public</code> = another identified public body, including CHA; <code>unknown</code> = missing, generic, or ambiguous name; <code>private</code> = other named person or organization.</td>
 </tr>
 <tr>
 <td><code>city_inventory_2025</code></td>
@@ -944,7 +936,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </tbody>
 </table></div>
 <h3 id="data-public-seller-deeds-csv"><a href="data/public_seller_deeds.csv">public_seller_deeds.csv</a></h3>
-<p>One row per distinct ground-parcel deed record with an identified City or Land Bank seller, matched by PIN to a first-year parcel (66 rows). The author's excerpt covers the onset year and five preceding calendar years. The selection matched “CITY OF CHICAGO” or “THE CITY OF CHICAGO” after standardizing case and spaces, or a seller name containing “COOK COUNTY LAND BANK.” Recorded seller spellings are preserved. The notebook combines these records with City dispositions and counts distinct block groups. One sale can appear in both sources. <a href="https://datacatalog.cookcountyil.gov/d/wvhk-k5uv">Cook County Assessor parcel sales</a></p>
+<p>One row per distinct ground-parcel deed record with an identified City or Land Bank seller, matched by PIN to a first-year parcel (66 rows). The author's excerpt covers the onset year and five preceding calendar years. The selection matched “CITY OF CHICAGO” or “THE CITY OF CHICAGO” after standardizing case and spaces, or a seller name containing “COOK COUNTY LAND BANK.” The public table records the resulting seller agency. The notebook combines these records with City dispositions and counts distinct block groups. One sale can appear in both sources. <a href="https://datacatalog.cookcountyil.gov/d/wvhk-k5uv">Cook County Assessor parcel sales</a></p>
 <div class="wide"><table>
 <thead>
 <tr>
@@ -966,8 +958,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td>Calendar year of the recorded sale in the assessor's file.</td>
 </tr>
 <tr>
-<td>seller_name</td>
-<td>Seller as recorded on the county record. Seller names containing Cook County Land Bank identify Land Bank sales. The remaining records in this selected file identify the City of Chicago.</td>
+<td>seller_agency</td>
+<td>Land Bank for deeds whose recorded seller contains Cook County Land Bank, ignoring case. City for the City of Chicago seller entries in this selected extract.</td>
 </tr>
 </tbody>
 </table></div>

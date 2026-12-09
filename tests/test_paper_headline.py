@@ -33,8 +33,9 @@ class PublishedEditionTests(unittest.TestCase):
         self.assertEqual(estimate["switching_groups"], 621)
         self.assertEqual(estimate["treated_group_years"], 5207)
         self.assertEqual(round(estimate["estimate"], 3), -0.128)
+        self.assertAlmostEqual(estimate["se"], 0.0580972744, places=8)
         self.assertEqual(round(estimate["lower95"], 3), -0.242)
-        self.assertEqual(round(estimate["upper95"], 3), -0.014)
+        self.assertEqual(round(estimate["upper95"], 3), -0.015)
 
 
 if __name__ == "__main__":

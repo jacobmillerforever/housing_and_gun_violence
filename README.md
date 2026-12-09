@@ -4,7 +4,7 @@
 
 [Read the paper (PDF)](paper/replication/Paper.pdf) · [Read in a browser](paper/paper.html) · [Open the replication notebook](paper/replication/Replication.ipynb)
 
-When housing construction begins on previously vacant land, how do shootings change? The paper uses annual aerial imagery and administrative records to follow 488,506 Chicago plots from 2010 through 2025. Across the 621 block groups where construction began during follow-up, it estimates 0.128 fewer shooting incidents per block group per year (95% confidence interval for the difference −0.242 to −0.014).
+When housing construction begins on previously vacant land, how do shootings change? The paper uses annual aerial imagery and administrative records to follow 488,506 Chicago plots from 2010 through 2025. Across the 621 block groups where construction began during follow-up, it estimates 0.128 fewer shooting incidents per block group per year (95% confidence interval for the difference −0.242 to −0.015).
 
 ## 1. Reproduce the machine-learning model
 

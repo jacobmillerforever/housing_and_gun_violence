@@ -44,7 +44,7 @@ Run the checks below on this branch. Once the result is ready, merge it through 
 
 ## Check and release an edition
 
-Run the following from the repository root. The first two commands verify the released artifacts using Python 3.12's standard library. The third uses NumPy and pandas in the paper environment to recompute the published estimate and confidence interval, and checks which model produced the paper's histories. GitHub Actions runs these checks on pull requests to `main` and pushes to `main`.
+Run the following from the repository root. The first two commands verify the released artifacts using Python 3.12's standard library. The third uses the authors' py-did-multiplegt-dyn package in the paper environment to recompute the published estimate and confidence interval, and checks which model produced the paper's histories. GitHub Actions runs these checks on pull requests to `main` and pushes to `main`.
 
 ```sh
 python model/reproduce.py check

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper editor · Vacant lots</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/vendor/quill.core.css">
+  <link rel="stylesheet" href="/editor.css">
+  <script defer src="/vendor/quill.js"></script>
+  <script defer src="/editor.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <button id="toggle-outline" class="icon" title="Toggle contents" aria-label="Toggle contents" aria-controls="sidebar" aria-expanded="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+    </button>
+    <strong>Paper editor</strong>
+    <span class="file-label" id="file-name">paper.qmd</span>
+    <div class="tools" role="group" aria-label="Text tools">
+      <button id="undo" class="icon" aria-label="Undo" title="Undo (Ctrl+Z)">↶</button>
+      <button id="redo" class="icon" aria-label="Redo" title="Redo (Ctrl+Y)">↷</button>
+      <span class="tool-rule"></span>
+      <button id="bold" class="icon format" aria-label="Bold" title="Bold (Ctrl+B)"><b>B</b></button>
+      <button id="italic" class="icon format" aria-label="Italic" title="Italic (Ctrl+I)"><i>I</i></button>
+    </div>
+    <div class="save-tools"><span id="status" role="status">Opening…</span>
+      <button class="save" id="save" title="Save manuscript (Ctrl+S)" disabled>Save</button>
+    </div>
+  </header>
+  <aside id="sidebar">
+    <h2>Contents</h2>
+    <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
+      <input id="search" type="search" aria-label="Find in manuscript" placeholder="Find in manuscript"><kbd>Ctrl K</kbd>
+    </label>
+    <nav id="outline" aria-label="Manuscript sections"></nav>
+  </aside>
+  <main id="workspace" tabindex="-1">
+    <article id="paper" aria-label="Editable manuscript"><header id="title-page"><h1 id="title"></h1><p id="author"></p></header></article>
+  </main>
+  <div id="problem" role="alert" hidden><span></span> <button id="download">Download unsaved text</button></div>
+  <dialog id="reference"><button id="close-reference" aria-label="Close reference">Close</button><h2></h2><p></p></dialog>
+</body>
+</html>

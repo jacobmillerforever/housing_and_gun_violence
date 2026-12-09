@@ -6,13 +6,16 @@
   "histories_parquet_sha256": "81cad9c460a021f7467152d52cabbc8c1a3633e41692bcb5b1825c9ea6d06a27",
   "notebook_checks": [
     "621 switchers, 5,207 treated group-years, -0.128 shootings per treated group-year.",
-    "95% CI [-0.242, -0.014]."
+    "Analytical SE 0.05810.",
+    "95% CI [-0.242, -0.015].",
+    "Within-quartile pooled estimate -0.08462, analytical SE 0.05538, 95% CI [-0.193, +0.024].",
+    "Recent lower minus upper -0.24754, analytical SE 0.25659, 95% CI [-0.750, +0.255]."
   ],
   "files": {
-    "Data guide.html": "335938f74a301448f0f531a65da499d4af11559c767bcaff2b7b949e05eb29a6",
-    "Paper.pdf": "217181b7eaa24926887ac232886f9698675d2b7d324c5dd099eb34a3a0ee7876",
-    "Replication.ipynb": "455fda235e80f7d2e4f04f32ae3acc817538ba20989334319a0423a475640a81",
-    "Start here.html": "9ce85b220aa0d6ba8715a5e06a2bc0c5268c0ee9e29167ec3164fd66b1dc1b61",
+    "Data guide.html": "2285edceae899a7acf753f32be3da75ea3802f7b107b179660660f25fb27225b",
+    "Paper.pdf": "6083abe67425ff16629aac63e57e66daae91282d958d6998acb8c98573469566",
+    "Replication.ipynb": "52287f63283492ea2c32800d68f04595a1a03a9f2acf919b5cf7e81873876266",
+    "Start here.html": "d048a4a6db1e96ca542b1435ad059eb15dc7263923cf3f9a1b95290ef4c93e5d",
     "data/aerials/10634-s-throop-ave-2021.png": "2dd963eb24d61d7db2e68ed6a055d797195f70584984be52c2f458811d1d06b2",
     "data/aerials/1336-n-hamlin-ave-2019.png": "9cc3210269685c97ce7507b7c7511db71bc2614b5b49ae9c23db93c01a922d37",
     "data/aerials/1336-n-hamlin-ave-2020.png": "b503950ad0b442714812bc7c8c51e697e3f25b9fce7d513ed5dd3468b709067f",
@@ -41,12 +44,12 @@
     "data/model_split.csv": "dadd96026c4f1434aa245af8be3227f9a693e76fccd6fb18f1f267220391aae7",
     "data/neighbor_edges.csv": "938a7ea390f23fe62a285044b2ec101207e4db11a5da4faf357e058ffdfa6848",
     "data/new_york_housing_plan.csv": "7112e0f699ebc5a442472aecff3a744dad167af66f4d953456060d4ef8de71f1",
-    "data/ownership_records_2025.csv": "27f2f467087d49ba477b7e857e5e590726c7cc1ca580b4209d8dca13eaa9386e",
+    "data/ownership_records_2025.csv": "3e26f3c2a0abfe93efcd2f9fa69434cec969d17bbadba85ebcdabbc9c955fc81",
     "data/plot_geography.csv": "e8b9f81510baf61ec9c9f4c4fabb270ef421b25e3f8117e95f84fcdf310c0345",
     "data/plot_histories.csv": "e6f9b269746025929e595a667649a0fc73f6aed0187e4bcb1af69f4a4d55b82f",
     "data/plot_screen_2010.csv": "3f1fedb498f00ce914835d42e50b51bcc001f9fd187eb241a8edf1256fec1abb",
     "data/police_districts.csv": "637a703b35b11f72f536549ad46172a8f9fb4527264935632207765127bebbaa",
-    "data/public_seller_deeds.csv": "6770b037012d3d64dc7a66e42fed1aa40d935cd9608600ea5ea83987c4c0cd4a",
+    "data/public_seller_deeds.csv": "d33189dbfcdeeda4d6785e4e520415afa7f97b143cd1d32593437c10db8c9949",
     "data/shooting_victims.csv": "703e17a6fc1f21cd10bdbb4f26fa9a5d33274d7be603a0c92285dd64008d5d05",
     "data/site_state_codes.csv": "93fed84f450e2ceeaf63cf7c6ae7dadec56e4559633df727f7e14a780b5cf892",
     "data/street_blocks.csv": "0fee02cb025c1cb051315ae8d6bee6f3426a8ae7e4640d70e599310ddcb772ee",
@@ -58,9 +61,10 @@
     "data/vacant_assessments_2010.csv": "98f2463fc2e26a9e0d0770922e123697fea3f8ec6dee4e361c5251ce2ab10062",
     "data/vacant_plot_locations.csv": "ffb53dbda5368ad2c13b9c943a61d8c4ff69d91fbb5a8d38ae8ce1b7d275f0c9",
     "data/wilcox_aerial_2025.png": "c2df2ddf389454d513008628383eeb63ea46013c834c25ad6dafb6e5fbcf23b2",
-    "data/wilcox_block_group.csv": "b4eced9aaf1265692bff361b446d3cabcd3e8e712d3b9f00170c6f71870889bc",
+    "data/wilcox_block_group.csv": "c1f1bcec9378f36855fac769bf3986ecf5670d46fa5c2f549797f997cd44a758",
     "data/wilcox_demolition_permits.csv": "ba2e6828b8d31db3e02bfdd4ee7e854aa5d0bd67b512e6896fc3747db8ca91b0",
-    "data/wilcox_plots.csv": "a2687095945fefec071edbcd53cd4e923d27b77f991b49d3228208e493e6126b",
-    "requirements.txt": "123717376ec2fedae7ffffe4a3587da88310a0765502b54b877c63c7757ae48a"
+    "data/wilcox_plots.csv": "03f8a4dfe728faff62f932b1f93ad5f5af2dfe51850a7abd953a4597b1342d52",
+    "requirements.txt": "a9d6b2a0415b6c6e57f138b7dc50a4ef33f29e4bbaad0b8100b4b89f7b11ca5f",
+    "citywide.py": "796c43988fa9381de10f3330ac20a20f864515f91bc1a686afb8a1cf327fd124"
   }
 }
