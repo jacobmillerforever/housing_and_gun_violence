@@ -50,7 +50,7 @@ A decline in shootings within the block group where construction began could coi
 
 *Note.* The left panel shows the group’s own first conversion and the right its first neighboring conversion. A group contributes to the right panel only while it has no conversion of its own. Pre-construction estimates use never-exposed observations and years at least six years before first exposure as the reference. Bars show pointwise 95% confidence intervals.
 
-I find little evidence that shootings moved into adjacent block groups. Across 7,373 block-group years in 937 groups exposed to construction next door, I estimate 0.029 more shooting incidents per group per year than predicted (95% CI −0.117 to +0.175). The annual estimates show no sustained increase after the first conversion next door.
+I find little evidence that shootings moved into adjacent block groups. Across 7,373 block-group years in 937 groups exposed to construction next door, shootings averaged 0.029 more shooting incidents per group per year than predicted (95% CI −0.117 to +0.175). The annual estimates show no sustained increase after the first conversion next door.
 
 After a group’s own construction began, the estimated difference was −0.123 shootings per year (95% CI −0.346 to +0.100) across 433 groups and 3,438 treated group-years. These groups could also have construction next door. I calculate both intervals by dropping each of Chicago’s 77 community areas in turn and refitting the model.
 
