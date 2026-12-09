@@ -26,6 +26,7 @@ dependencies = [
   "pymupdf>=1.28.2",
   "pypdf>=6.19.0",
   "py-did-multiplegt-dyn==0.1.8",
+  "polars==1.44.2",
 ]
 
 [project.scripts]
