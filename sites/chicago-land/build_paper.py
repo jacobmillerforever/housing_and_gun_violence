@@ -66,9 +66,10 @@ def build():
     # The downloadable directory links to the public domain. Its web copy
     # should open parcel histories on the same host, including a local preview.
     directory = (SOURCE / roster).read_text(encoding="utf-8")
-    (DEST / roster).write_bytes(directory.replace(
-        'href="https://chicagolotbylot.com/atlas.html?', 'href="../../atlas.html?'
-    ).encode("utf-8"))
+    directory = directory.replace('href="https://chicagolotbylot.com/atlas.html?', 'href="../../atlas.html?')
+    directory = directory.replace("</head>", '<link rel="stylesheet" href="../../site-nav.css"></head>', 1)
+    directory = directory.replace("<body>", "<body>" + navigation("directory", "../../"), 1)
+    (DEST / roster).write_bytes(directory.encode("utf-8"))
 
     # Reuse the figure's published filename so its image and lightbox share one request.
     images = {}

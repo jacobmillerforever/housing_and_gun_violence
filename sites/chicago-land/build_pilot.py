@@ -16,6 +16,7 @@ import shapely
 from shapely.geometry import Point, shape
 
 from build_geo import area_name, drawing_rings, packed_rings, projected, TO_WORLD, TO_LOCAL
+from permit_text import public_permit_description
 
 
 SITE = Path(__file__).resolve().parent
@@ -175,7 +176,7 @@ def permit_records(db, boundary, aliases, episodes):
             links = by_address[address_key(address)]
             method = "city permit and parcel address"
         plot_id = next(iter(links)) if len(links)==1 else None
-        item = dict(number=number,date=issued.isoformat(),address=address,description=description,
+        item = dict(number=number,date=issued.isoformat(),address=address,description=public_permit_description(description),
                     plotId=plot_id,matchMethod=method if plot_id else "permit location within the block group")
         if "WRECK" in kind.upper() or "DEMOL" in kind.upper():
             demo.append(item)

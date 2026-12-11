@@ -35,6 +35,9 @@
 
 .folio-mast .folio-nav {
   display: flex;
+  max-width: 100%;
+  margin: 0;
+  flex-wrap: nowrap;
   align-items: stretch;
   align-self: stretch;
   gap: clamp(1rem, 2.5vw, 2.2rem);
@@ -48,7 +51,7 @@
   min-height: 44px;
   padding-top: 3px;
   border-bottom: 3px solid transparent;
-  white-space: nowrap;
+  text-wrap: balance;
   font: 550 .9rem/1.2 var(--folio-sans);
 }
 
@@ -61,7 +64,7 @@
 .folio-nav span[aria-hidden] { font: .8em/1 Arial, sans-serif; }
 .folio-mast a:focus-visible { outline: 2px solid #7bd4d2; outline-offset: -2px; }
 
-html:has(.folio-mast[data-page="paper"]) {
+html:has(.folio-mast[data-page="paper"], .folio-mast[data-page="directory"]) {
   scroll-padding-top: calc(var(--folio-mast-height) + 1rem);
 }
 
@@ -83,12 +86,12 @@ body:has(.folio-mast[data-page="paper"]) {
   overflow-y: auto;
 }
 
-@media (max-width: 570px) {
+@media (max-width: 46rem) {
   :root { --folio-mast-height: 84px; }
   .folio-mast { align-content: center; padding-top: 9px; }
   .folio-mast .folio-brand { flex-basis: 100%; }
-  .folio-mast .folio-nav { gap: 1.45rem; }
-  .folio-nav a { font-size: .925rem; }
+  .folio-mast .folio-nav { gap: clamp(.55rem, 2.5vw, 1.45rem); }
+  .folio-nav a { font-size: .9rem; }
 }
 
 @media print {

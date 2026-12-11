@@ -72,7 +72,8 @@ function hover(hit,point,symbol){
     sub.textContent=states[hit.row[3]]||"Study plot";
   }else{
     main.textContent=hit.name;
-    sub.textContent=detail?"Open "+requestedYear+" aerial":number(hit[map.metric])+" "+measures[map.metric].unit;
+    const count=hit[map.metric];
+    sub.textContent=detail?"Open "+requestedYear+" aerial":number(count)+" "+measures[map.metric].unit(count);
   }
   tip.replaceChildren(main,sub);tip.hidden=false;
   tip.style.left=Math.max(3,Math.min(point[0]+12,map.w-tip.offsetWidth-5))+"px";

@@ -13,16 +13,16 @@ END = "<!-- site-nav:end -->"
 
 
 def navigation(page, prefix=""):
-    links = [("paper", "Paper", "paper/"), ("atlas", "Interactive map", "atlas.html")]
+    links = [("paper", "Paper", "paper/"), ("atlas", "Interactive map", "atlas.html"),
+             ("review", "Switcher parcel review", "atlas.html?review=switchers")]
     if SLIDES_URL:
         links.append(("slides", "Slides", SLIDES_URL))
 
     anchors = []
     for key, label, url in links:
         current = ' aria-current="page"' if page == key else ""
-        anchors.append(f'<a href="{escape(prefix + url, quote=True)}"{current}>{label}</a>')
-    anchors.append(f'<a href="{REPOSITORY}" title="Private research repository. GitHub access required." '
-                   'aria-label="GitHub, private research repository">GitHub <span aria-hidden="true">↗</span></a>')
+        anchors.append(f'<a href="{escape(prefix + url, quote=True)}" data-section="{key}"{current}>{label}</a>')
+    anchors.append(f'<a href="{REPOSITORY}" aria-label="GitHub research repository">GitHub <span aria-hidden="true">↗</span></a>')
     home_current = ' aria-current="page"' if page == "home" else ""
     return "\n".join([
         START,
@@ -51,3 +51,4 @@ if __name__ == "__main__":
     update_header(DIST / "index.html", "home")
     update_header(DIST / "atlas.html", "atlas")
     update_header(DIST / "paper" / "index.html", "paper", "../")
+    update_header(DIST / "paper" / "replication" / "Switcher plots.html", "directory", "../../")

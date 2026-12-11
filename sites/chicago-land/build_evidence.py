@@ -9,6 +9,7 @@ import re
 
 import duckdb
 import pandas as pd
+from permit_text import public_permit_description
 
 
 HERE = Path(__file__).resolve().parent
@@ -112,7 +113,7 @@ def permit_records(db, overview):
     records = defaultdict(list)
     for row in pd.concat([city,assessor]).sort_values(["date","number","source"]).itertuples():
         records[(row.plot_id,int(row.date[:4]))].append(dict(source=row.source,date=row.date,
-            number=text(row.number),type=text(row.type),description=text(row.description),matchMethod="member parcel number"))
+            number=text(row.number),type=text(row.type),description=public_permit_description(text(row.description)),matchMethod="member parcel number"))
     # The map's permit exhibit adds permits whose public location or number was
     # matched independently of the original plot-PIN model input crosswalk.
     for kind, source in (("Demolition",overview["permits"]),("New construction",overview["constructionPermits"])):
@@ -128,7 +129,7 @@ def permit_records(db, overview):
                 match["matchMethod"] += " and " + item["matchMethod"]
             else:
                 plot_records.append({"source":"Chicago Department of Buildings","date":date,
-                    "number":item["number"],"type":kind,"description":item.get("description"),
+                    "number":item["number"],"type":kind,"description":public_permit_description(item.get("description")),
                     "matchMethod":item["matchMethod"]})
     for rows in records.values():
         rows.sort(key=lambda r:(r["date"],r["source"],str(r["number"])))

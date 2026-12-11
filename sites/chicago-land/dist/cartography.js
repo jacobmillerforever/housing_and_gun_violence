@@ -20,9 +20,9 @@ const placeNames = [
   ["SOUTH SHORE",-87.578,41.759,"district"],["PORTAGE PARK",-87.763,41.953,"district"]];
 
 export const measures = {
-  vacant:{label:"Vacant lots",unit:"vacant lots",year:"2025",palette:["#f2f3e6","#d9e5c6","#b3cf9e","#85ae80","#567f63","#315c49"],limits:{groups:[0,1,5,15,35,75],wards:[0,1,100,350,800,1500],communities:[0,1,60,200,500,1000]}},
-  converted:{label:"Housing on former lots",unit:"plots with housing",year:"2025",palette:["#f2f0e6","#e5dbc4","#d8be95","#c39968","#a16d40","#764a29"],limits:{groups:[0,1,2,4,8,15],wards:[0,1,15,40,80,150],communities:[0,1,10,25,50,100]}},
-  shootings:{label:"Shooting incidents",unit:"shooting incidents",year:"2025",palette:["#f3eef1","#e9dae6","#d0b6d0","#b18cad","#90648e","#684566"],limits:{groups:[0,1,2,4,6,10],wards:[0,1,10,25,50,85],communities:[0,1,5,15,35,70]}}
+  vacant:{label:"Vacant lots",unit:n=>n===1?"vacant lot":"vacant lots",year:"2025",palette:["#f2f3e6","#d9e5c6","#b3cf9e","#85ae80","#567f63","#315c49"],limits:{groups:[0,1,5,15,35,75],wards:[0,1,100,350,800,1500],communities:[0,1,60,200,500,1000]}},
+  converted:{label:"Housing on former lots",unit:n=>n===1?"vacant plot converted to housing":"vacant plots converted to housing",year:"2025",palette:["#f2f0e6","#e5dbc4","#d8be95","#c39968","#a16d40","#764a29"],limits:{groups:[0,1,2,4,8,15],wards:[0,1,15,40,80,150],communities:[0,1,10,25,50,100]}},
+  shootings:{label:"Shooting incidents",unit:n=>n===1?"shooting incident":"shooting incidents",year:"2025",palette:["#f3eef1","#e9dae6","#d0b6d0","#b18cad","#90648e","#684566"],limits:{groups:[0,1,2,4,6,10],wards:[0,1,10,25,50,85],communities:[0,1,5,15,35,70]}}
 };
 export const overlays = {
   city:["City-owned vacant","#41a28a"],county:["County / land bank vacant","#71a6db"],
