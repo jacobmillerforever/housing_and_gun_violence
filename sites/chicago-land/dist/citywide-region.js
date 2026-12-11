@@ -21,10 +21,10 @@ async function fetchParcel(path) {
   if (activeParcels >= 3) await new Promise(resolve => parcelQueue.push(resolve));
   else activeParcels++;
   try {
-    const [file, {decodeParcelMap, residentialParcels}, inventory] = await Promise.all([
-      zipped(`citywide/${path}.json.gz`), import("./parcel-map.js"), loadResidentialCounts(),
+    const [file, {decodeParcelMap, residentialParcels}] = await Promise.all([
+      zipped(`citywide/${path}.json.gz`), import("./parcel-map.js"),
     ]);
-    return residentialParcels(decodeParcelMap(file), inventory.supplementalDates);
+    return residentialParcels(decodeParcelMap(file));
   }
   finally {
     if (parcelQueue.length) parcelQueue.shift()();
@@ -79,7 +79,7 @@ async function rawCityOverview(layer) {
 
 function residentialSummary(area, counts) {
   return {...area, vacant: counts.vacant[15], converted: counts.firstConversions.reduce((a,b) => a+b, 0),
-    baseline: counts.vacant[0], developed: counts.developedFromBaseline};
+    baseline: counts.studyBaselineVacant, developed: counts.developedFromBaseline};
 }
 
 export async function loadCityOverview(layer) {

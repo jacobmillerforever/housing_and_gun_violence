@@ -490,30 +490,28 @@ function table(parent,head,rows){
 }
 async function ranking(){
   const body=dialog("Compare wards");
-  para(body,"Of the mapped residential plots vacant in 2010, how many converted to housing by 2025? The table uses today’s ward boundaries throughout. A small starting count can produce a large percentage.");
+  para(body,"Of the plots in the paper’s sample that were vacant in 2010, how many converted to housing by 2025? The table uses today’s ward boundaries throughout. A small starting count can produce a large percentage.");
   try{const data=await getLayer("wards");const sorted=[...data].sort((a,b)=>(b.developed/(b.baseline||Infinity))-(a.developed/(a.baseline||Infinity))||Number(a.id)-Number(b.id));
     table(body,["Ward","Vacant in 2010","Developed","Share"],sorted.map(a=>{const btn=document.createElement("button");btn.textContent=a.name;btn.onclick=()=>{$("dialog").close();showArea("wards",a);};return [btn,number(a.baseline),number(a.developed),a.baseline?(100*a.developed/a.baseline).toFixed(1)+"%":"—"]; }));
   }catch{para(body,"Ward data could not be loaded.");}
 }
 function groupHistory(){
   const body=dialog(pilot.title+" history");
-  para(body,"The map follows "+number(meta.inventory)+" qualifying residential plots in this area. Each plot counts once, in the year its first confirmed conversion began. Shooting counts use the published block-level locations.");
+  para(body,"Vacancy counts use the broader residential inventory. Conversions follow the paper’s 2010 sample. Each plot counts once, in the year its first conversion began. Shooting counts use the published block-level locations.");
   if(pilot.layer==="wards")para(body,"This table uses the ward boundary in effect since May 2023 for all sixteen years.");
   table(body,["Year","Vacant plots","First conversions","Shootings","Wrecking permits"],meta.years.map(y=>[y.year,y.vacant,y.firstConversions,y.shootings,y.demolitionPermits]));
 }
 function explainCounts(){
-  const body=dialog("Which plots are counted?");
-  para(body,"The paper follows plots that qualified in 2010. The map also includes 10,314 plots that qualified in 2013, 2015, 2020, or 2023. In each inventory, the Chicago Metropolitan Agency for Planning (CMAP) had to classify at least half the plot as residential or vacant residential. The map’s railroad exclusion removes 627 plots from the paper’s sample.");
-  table(body,["Citywide","Map","Paper"],[
-    ["Residential plots","498,193","488,506"],["Vacant in 2025","30,499","30,058"],
-    ["Converted to housing, 2010–2025","4,876","2,729"]]);
-  para(body,"Vacancy is measured in the selected year. Conversions count distinct plots through that year. A conversion starts when housing first appears on unused vacant land, or when construction begins if a later image confirms housing. Of the 4,876 converted plots, 4,836 were still housing in 2025.");
+  const body=dialog("Why use the 2010 sample for conversions?");
+  para(body,"In 2025, 30,499 residential plots were vacant and unused. To measure vacancy in each year, the map uses plots that the Chicago Metropolitan Agency for Planning (CMAP) classified as at least half residential or vacant residential in any of five inventories from 2010 to 2023. The vacancy inventory excludes railroad plots.");
+  para(body,"To count conversions, the paper follows the same plots from 2010 onward. A later inventory can first identify a plot as residential after homes have been built. One vacant parcel can also be split into several plots as it is developed. Starting in 2010 keeps those later changes from determining which plots count.");
+  para(body,"Of the 488,506 plots that qualified in 2010, 2,729 went from vacant land to housing by 2025. The map counts each once, in the year construction began or housing first appeared.");
   const link=document.createElement("a");link.href="paper/#ownership-methods";link.textContent="Read the paper’s inventory definition";body.append(link);
 }
 function dataNotes(){
   const body=dialog("About the data");
   para(body,"This atlas accompanies Jacob Miller’s study of residential construction on vacant land and shooting incidents in Chicago. The paper follows a fixed cohort of 488,506 plots from 2010 through 2025.");
-  para(body,"The atlas draws its annual land-use histories from the paper’s V12 model scores and a supplemental scoring run for plots that first qualified in a later CMAP inventory. Both runs classify annual aerial images from 2010 through 2025. The map shows the 498,193 plots in the five-inventory residential roster after the railroad exclusion.");
+  para(body,"Vacancy counts use the 498,193 plots in the five-inventory CMAP residential roster after the railroad exclusion. Their annual land-use histories come from the paper’s V12 model and a supplemental run of the same model for later-qualifying plots. Conversion counts use the paper’s full 2010 sample.");
   para(body,"Shootings are geocoded incidents recorded by the Chicago Police Department. The treated-groups filter shows the paper’s 621 block groups with a first qualifying conversion from 2012 through 2025.");
   para(body,"Ward counts include plots and shooting cases inside the ward boundaries effective May 2023. The atlas applies that boundary to all sixteen years.");
   para(body,"Ownership and forfeited tax certificates describe the 2025 records for vacant land. A certificate can overlap with an ownership category. The county layer includes Cook County and the Cook County Land Bank Authority.");

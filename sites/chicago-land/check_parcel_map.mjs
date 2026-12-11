@@ -84,38 +84,55 @@ assert.equal(groupTotal, 498820);
 assert.equal(wardTotal, groupTotal);
 let count = 0;
 const inventory = read("../assets", "residential-counts.json.gz");
-let mappedPlots = 0;
-const omittedConversions = [];
+const switchers = new Set(JSON.parse(fs.readFileSync(path.join(dir, "../assets/switchers.json"))).plots.map(p => p.id));
+const convertedPlots = new Set();
+const totals = () => ({plots:0, vacant:Array(16).fill(0), firstConversions:Array(16).fill(0), studyBaselineVacant:0, developedFromBaseline:0});
+const byWard = {}, city = totals();
 for (const name of fs.readdirSync(path.join(dir, "areas/groups"))) {
   const meta = read("areas/groups", name);
   const pack = decodeParcelMap(read("parcel-map/groups", name));
   assert.equal(pack.rows.length, meta.total);
   assert.deepEqual(pack.incidents, cases.get(meta.id) || []);
-  const eligible = pack.rows.filter(row => row[11]);
-  omittedConversions.push(...pack.rows.filter(row => !row[11] && row[6]).map(row => row[0]));
-  const mapped = residentialParcels(pack, inventory.supplementalDates);
+  const eligible = pack.rows.filter(row => row[11] || switchers.has(row[0]));
+  const mapped = residentialParcels(pack);
   assert.deepEqual(mapped.rows.map(row => row[0]), eligible.map(row => row[0]));
   assert.equal(mapped.incidents, pack.incidents);
-  const counts = inventory.groups[meta.id];
-  assert.equal(mapped.rows.length, counts.plots);
-  mappedPlots += mapped.rows.length;
-  const first = Array(16).fill(0), vacant = Array(16).fill(0);
+  const group = totals();
   for (const [i, row] of mapped.rows.entries()) {
-    const match = /VC*R/.exec(row[14]);
-    if (match) {
+    if (switchers.has(row[0])) {
+      const match = /VC*R/.exec(row[14]);
+      assert(row[16] && match);
       assert.equal(row[6], 2011 + match.index);
       assert.equal(mapped.history[i].arrival, 2009 + match.index + match[0].length);
-      first[row[6] - 2010]++;
+      convertedPlots.add(row[0]);
     } else assert.equal(row[6], 0);
-    for (let y = 0; y < 16; y++) if (row[14][y] === "V") vacant[y]++;
   }
-  assert.deepEqual(first, counts.firstConversions);
-  assert.deepEqual(vacant, counts.vacant);
+  for (const row of pack.rows) {
+    const ward = byWard[row[7]] ??= totals();
+    for (const counts of [group, ward, city]) {
+      if (row[11]) {
+        counts.plots++;
+        for (let y = 0; y < 16; y++) if (row[14][y] === "V") counts.vacant[y]++;
+      }
+      if (row[16] && row[14][0] === "V") counts.studyBaselineVacant++;
+      if (switchers.has(row[0])) {
+        counts.firstConversions[row[6] - 2010]++;
+        if (row[14][0] === "V") counts.developedFromBaseline++;
+      }
+    }
+  }
+  assert.deepEqual(group, inventory.groups[meta.id]);
   const annual = Array(16).fill(0);
   for (const incident of pack.incidents) annual[incident.year - 2010]++;
   assert.deepEqual(annual, meta.years.map(y => y.shootings));
   count += pack.incidents.length;
 }
-assert.equal(mappedPlots, 498193);
-assert.deepEqual(omittedConversions.sort(), inventory.excludedReview);
+assert.deepEqual(byWard, inventory.wards);
+assert.deepEqual(city, inventory.city);
+assert.equal(city.plots, 498193);
+assert.equal(city.vacant[15], 30499);
+assert.equal(city.studyBaselineVacant, 27028);
+assert.equal(city.developedFromBaseline, 2301);
+assert.equal(convertedPlots.size, 2729);
+assert.deepEqual(convertedPlots, switchers);
 console.log(`Verified ${groupTotal.toLocaleString()} exact parcel rows, their ${(groupTotal * 16).toLocaleString()} annual labels, footprints and vintages, all 50 ordered ward rosters, and all incident details and counts for ${count.toLocaleString()} geographically assigned cases.`);

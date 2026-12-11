@@ -50,18 +50,14 @@ export function decodeParcelMap([version, encodedIds, points, pinSteps, rings, l
   return {rows, history, incidents};
 }
 
-export function residentialParcels(pack, supplementalDates) {
+export function residentialParcels(pack) {
   const rows = [], history = [];
   for (const [i, row] of pack.rows.entries()) {
-    if (!row[11]) continue; // Passed a CMAP inventory and the railroad screen.
-    const dates = supplementalDates[row[0]];
+    // The vacancy inventory and the paper's dated conversions overlap.
+    if (!row[11] && !row[6]) continue;
     const index = rows.length;
     rows.push(row);
     if (pack.history[i]) history[index] = pack.history[i];
-    if (dates) {
-      row[6] = dates[0];
-      history[index] = {...(history[index] || {shapes: [], refs: []}), arrival: dates[1]};
-    }
   }
   return {rows, history, incidents: pack.incidents};
 }
@@ -98,7 +94,7 @@ export function parcelRowsForYear(pack, year) {
 export function mapPlotsForYear(pack, year) {
   return parcelRowsForYear(pack, year).map((row, i) => {
     const plot = prepared(row);
-    plot.kinds = stateLayers(plot, year);
+    plot.kinds = row[11] ? stateLayers(plot, year) : [];
     // A converted site can later be vacant again. Keep its dated land-use layer too.
     const onset = pack.rows[i][6];
     if (onset && onset <= year && !plot.kinds.includes("converted")) plot.kinds.push("converted");
