@@ -54,6 +54,20 @@ python model/reproduce.py score --data-root model-data --model-dir runs/v12-refi
 
 To score with the included fitted model, skip the first command and omit `--model-dir`. Both commands require a new output directory. Fit writes the checkpoint, training protocol, and held-out predictions. Score writes 7,816,096 annual scores, 488,506 complete histories, and a receipt with the model and file hashes. Each run records its input manifest and whether its tensors match the archived release. A refit on another numerical runtime can produce different scores. Use CPU and the listed model-library versions when comparing with the paper.
 
+## Train with published reviewer corrections
+
+Publishing from the private parcel reviewer creates a dated snapshot under `data/private/reviewer-labels/releases/<release-id>/`. Its `model/labels.parquet` contains human-reviewed plot-years and their assigned split. A new annotation replaces an earlier human label at the same plot and year. For a previously unlabeled plot, only the years explicitly reviewed become supervised observations. Missing labels are masked during fitting and evaluation. [Private reviewer instructions](../sites/chicago-land/README.md)
+
+The release beside the CSV can be selected for a separate fit. Substitute the release ID shown by the reviewer.
+
+```sh
+python model/reproduce.py fit --data-root model-data --label-release data/private/reviewer-labels/releases/<release-id>/model --output runs/reviewer-refit
+```
+
+The split index preserves V12 parcel roles and joins plots that share a 5,280-foot grid cell, an evaluation entity or an exact close or wide image. New groups inherit the existing geographic assignment. The receipt counts human plot-years in each split. `held_reviews.parquet` records annotations retained outside supervised fitting and evaluation, including plots withheld by V12 and new plots previously used for image-model training in a held-out geography. The selected switchers are an audit sample of model-identified conversions. Their test scores describe that sample.
+
+For an independent rebuild on the research computer, `python model/reviewer_labels.py prepare` builds the private split index from the local sixteen-year geography and imagery manifests. `python model/reviewer_labels.py materialize SNAPSHOT.csv NEW_DIRECTORY` recreates the labeled dataset. The release records checksums for its input snapshot, index, frozen V12 split and output tables. Selecting the original release reproduces the paper's supervision.
+
 ## Use the model output in the paper
 
 Use the histories and matching receipt from `runs/v12-rescored` to build the paper's one-row-per-plot table.

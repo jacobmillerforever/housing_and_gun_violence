@@ -6,6 +6,16 @@ The geographic release includes the Chicago portions of 2,313 Census block group
 
 The landing page’s **Review vacant-to-housing plots** link opens the 858 plots that set treatment timing in 621 block groups. Each review shows the parcel in the year before its conversion and the year the conversion began. Readers can move between parcel histories or choose a cohort. The full list includes all 2,729 distinct conversions. The [replication directory](../../paper/replication/Switcher%20plots.html) lists their PINs, addresses, and neighborhoods. Run `python paper/build_switcher_index.py` from the repository root to regenerate both the directory and the review roster from the replication data.
 
+## Review and publish human labels on the research computer
+
+Double-click [Open private reviewer](Open%20private%20reviewer.cmd). It opens the same parcel reviewer with an **Edit** button under each dated image. Keep its server window open while working. The research computer’s existing Google Cloud login supplies the private imagery. A local launcher under your Windows account grants access to the label editor.
+
+1. Choose **Edit** under either year or both. Select the land use you see in that year. Selecting the same state as the model records a human confirmation. You can add a note about the evidence.
+2. Choose **Save & next parcel** to save the selected years together and advance. **Save draft** keeps the current parcel open. Reopening a parcel shows its saved human labels alongside the original model classifications.
+3. Open **Publish drafts**, review the pending parcel-years, and confirm. Each publication creates a private model-data release under `data/private/reviewer-labels/releases/`. The CSV records the human label, the displayed model label, the note and the revision. The `model/` subfolder contains the cumulative human-labeled dataset, its train, validation and test assignments, and the receipt. A later correction creates a new revision.
+
+The private database and release files stay on this computer. Back up `data/private/reviewer-labels/` with your research data while the local editor is closed. Held-out plots retain their assigned roles. The receipt counts separately any reviews excluded by the model’s existing geographic or imagery rules. Model fitting uses a release only when you select it for a new run. [Model guide](../../model/README.md)
+
 ## Start from a clean checkout
 
 Git contains the landing page, atlas interface, styles, navigation, small display images, build and validation scripts, Firebase configuration, and source for the read-only Cloud Run service. The authored browser files live directly in `dist/`. The rendered study and its figures come from the repository's `paper/` directory. To review the home page and HTML paper locally, run the following from the repository root with Python 3.12.

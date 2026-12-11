@@ -20,6 +20,7 @@ export async function openSwitcherReview(params, {present, evidence, leave, curr
   const requestedId = params.get("plot");
   const requested = requestedId && plots.find(plot => plot.id === requestedId);
   if (requestedId && !requested) return false;
+  const editor = params.get("edit") === "1" && ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
 
   let scope = params.get("scope") === "all" || (requested && !requested.first) ? "all" : "first";
   let cohort = Number(params.get("cohort")) || 0;
@@ -67,7 +68,7 @@ export async function openSwitcherReview(params, {present, evidence, leave, curr
       address:plot.address, pin:plot.pins?.[0], initialYear:year,
       conversionYear:plot.onset, firstGroupYear:plot.cohort, treatedUnit:plot.first,
       review:{
-        plot, index, total:eligible.length, scope, cohort, cohorts,
+        plot, index, total:eligible.length, scope, cohort, cohorts, editor,
         move:step => show(index+step),
         setScope:value => changeFilter(value, cohort),
         setCohort:value => changeFilter(scope, value)

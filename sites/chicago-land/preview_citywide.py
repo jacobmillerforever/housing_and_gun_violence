@@ -1,10 +1,12 @@
 """Serve the citywide atlas on loopback with authenticated reads from its private backend."""
 import argparse
+import errno
 from functools import lru_cache, partial
 import gzip
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path, PurePosixPath
 import re
+import socket
 import subprocess
 import threading
 import time
@@ -47,6 +49,33 @@ class AtlasPreview(SimpleHTTPRequestHandler):
     def list_directory(self, path):
         self.send_error(404)
 
+    def end_headers(self):
+        if getattr(self.server, 'editor', None):
+            self.send_header('X-Frame-Options', 'DENY')
+        super().end_headers()
+
+    def discard_unread_body(self):
+        # Windows can reset a connection before the error reaches the browser if a small POST body remains unread.
+        if self.command != 'POST' or self.body_consumed or self.headers.get('Transfer-Encoding'):
+            return
+        lengths = self.headers.get_all('Content-Length', [])
+        if len(lengths) != 1 or not re.fullmatch('[0-9]{1,7}', lengths[0]) or int(lengths[0]) > 1048576:
+            return
+        previous = self.connection.gettimeout()
+        try:
+            self.connection.settimeout(0.5)
+            self.rfile.read(int(lengths[0]))
+        except OSError:
+            pass
+        finally:
+            self.connection.settimeout(previous)
+            self.body_consumed = True
+
+    def send_error(self, code, message=None, explain=None):
+        if hasattr(self, 'body_consumed'):
+            self.discard_unread_body()
+        return super().send_error(code, message, explain)
+
     def serve_local(self):
         path = Path(self.translate_path(self.path))
         if urlsplit(self.path).path.endswith("/"):
@@ -71,9 +100,20 @@ class AtlasPreview(SimpleHTTPRequestHandler):
         return super().do_HEAD() if self.command == "HEAD" else super().do_GET()
 
     def dispatch(self):
-        if self.headers.get("Host") not in {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}:
+        self.body_consumed = False
+        if self.headers.get_all("Host", []) not in ([f"127.0.0.1:{self.server.server_port}"], [f"localhost:{self.server.server_port}"]):
+            self.close_connection = True
             return self.send_error(400)
         path = unquote(urlsplit(self.path).path)
+        if path.startswith('/__editor/'):
+            editor = getattr(self.server, 'editor', None)
+            if editor:
+                return editor.dispatch(self)
+            self.close_connection = True
+            return self.send_error(404)
+        if self.command == 'POST':
+            self.close_connection = True
+            return self.send_error(405)
         if not re.fullmatch(r"/[A-Za-z0-9_.% /()-]*", path) or any(x.startswith(".") for x in PurePosixPath(path).parts):
             return self.send_error(404)
         if not path.startswith(("/v1/plots/", "/citywide/")):
@@ -110,15 +150,49 @@ class AtlasPreview(SimpleHTTPRequestHandler):
 
     do_GET = dispatch
     do_HEAD = dispatch
+    do_POST = dispatch
+
+
+class OwnerPreviewServer(ThreadingHTTPServer):
+    allow_reuse_address = False
+
+    def server_bind(self):
+        if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8776)
-    parser.add_argument("--release", action="store_true", help="Use the finalized website files.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--release", action="store_true", help="Serve the finalized read-only website.")
+    mode.add_argument('--owner-editor', action='store_true', help='Enable private label drafts on this computer.')
+    parser.add_argument('--editor-dir', type=Path, help='Private owner storage directory, outside the website.')
+    parser.add_argument('--open-editor', action='store_true', help='Open or reopen the owner reviewer in your browser.')
     args = parser.parse_args()
+    if (args.open_editor or args.editor_dir) and not args.owner_editor:
+        parser.error('--open-editor and --editor-dir require --owner-editor')
     directory = Path(__file__).resolve().parent / (".firebase-citywide/dist" if args.release else "dist")
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), partial(AtlasPreview, directory=str(directory)))
-    server.local_assets = True
-    print(f"Private atlas preview at http://127.0.0.1:{args.port}", flush=True)
-    server.serve_forever()
+    if args.owner_editor:
+        from reviewer_http import OwnerEditor, open_launcher, reopen_if_running
+        from reviewer_store import PRIVATE
+        private = (args.editor_dir or PRIVATE).resolve()
+    server_class = OwnerPreviewServer if args.owner_editor else ThreadingHTTPServer
+    try:
+        server = server_class(('127.0.0.1', args.port), partial(AtlasPreview, directory=str(directory)))
+    except OSError as error:
+        if error.errno in (errno.EADDRINUSE, errno.EACCES) or getattr(error, 'winerror', None) in (10013, 10048):
+            if args.open_editor and reopen_if_running(private, args.port):
+                raise SystemExit(0)
+            parser.exit(1, f'Port {args.port} is unavailable. Reopen the running reviewer or choose another port.\n')
+        raise
+    with server:
+        server.local_assets = True
+        if args.owner_editor:
+            server.editor = OwnerEditor.start(directory, private, server.server_port)
+            print(f'Private label editor launcher: {private / "Open label editor.html"}', flush=True)
+            if args.open_editor:
+                open_launcher(private)
+        print(f"Private atlas preview at http://127.0.0.1:{server.server_port}", flush=True)
+        server.serve_forever()

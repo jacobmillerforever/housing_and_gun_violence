@@ -66,13 +66,24 @@ def check_split():
         verify(RELEASE / (name + ".parquet"), split["files"][name])
 
 
+def check_reviewer_split(directory):
+    lock = read(directory / "SPLITS_LOCKED.json")
+    verify(RELEASE / "SPLITS_LOCKED.json", lock["base_split_sha256"])
+    for name in ("split_manifest", "labels", "held_reviews"):
+        verify(directory / (name + ".parquet"), lock["files"][name])
+
+
 def checkpoint(directory):
     lock = read(directory / "MODEL_LOCKED.json")
     for key, name in {"classifier":"classifier.cbm", "boundary":"boundary.cbm", "projections":"projections.npz"}.items():
         if lock["files"][key] != name:
             raise ValueError(f"Unexpected checkpoint member: {key}")
         verify(directory / name, lock["sha256"][key])
-    verify(RELEASE / "SPLITS_LOCKED.json", lock["split_sha256"])
+    frozen_receipt = RELEASE / "SPLITS_LOCKED.json"
+    if lock["split_sha256"] != digest(frozen_receipt):
+        split_receipt = directory / "SPLITS_LOCKED.json"
+        verify(split_receipt, lock["split_sha256"])
+        verify(frozen_receipt, read(split_receipt)["base_split_sha256"])
     verify(directory / "TRAINING_PROTOCOL.json", lock["training_protocol_sha256"])
     results = read(directory / "RESULTS.json")
     verify(directory / "MODEL_LOCKED.json", results["model_sha256"])
@@ -142,9 +153,14 @@ def run(args, work):
             raise ValueError("CUDA is unavailable. Use --device cpu or a CUDA-enabled runtime.")
         torch.set_float32_matmul_precision("highest")
     check_split()
-    roster = pd.read_parquet(RELEASE / "split_manifest.parquet")
+    label_release = getattr(args, "label_release", None)
+    if label_release:
+        check_reviewer_split(label_release)
+        v12.DATA = label_release
+        shutil.copyfile(label_release / "SPLITS_LOCKED.json", work / "SPLITS_LOCKED.json")
+    roster = pd.read_parquet(v12.DATA / "split_manifest.parquet")
     if training:
-        reviewed = roster[roster.in_conversion_review | roster.in_class390_review]
+        reviewed = roster[v12.requires_tensor_features(roster)]
         shards = sorted(set(reviewed.plot_id.map(base.shard_id)))
     else:
         shards = list(range(128))
@@ -152,6 +168,8 @@ def run(args, work):
         for name in ("MODEL_LOCKED.json", "TRAINING_PROTOCOL.json", "RESULTS.json",
                      "test_predictions.parquet", *lock["files"].values()):
             shutil.copyfile(args.model_dir / name, work / name)
+        if lock["split_sha256"] != digest(RELEASE / "SPLITS_LOCKED.json"):
+            shutil.copyfile(args.model_dir / "SPLITS_LOCKED.json", work / "SPLITS_LOCKED.json")
 
     # Reject extra Parquet parts as well as missing/changed parts. The reader
     # opens each entire shard directory, so a stale extra file would affect it.
@@ -181,10 +199,10 @@ def run(args, work):
     try:
         if training:
             frame = v12.prepare_frame(roster, encoder, hidden, args.device)
-            fit_labels = pd.read_parquet(RELEASE / "labels.parquet", filters=[("tabular_split", "in", ["train","validation"])])
+            fit_labels = pd.read_parquet(v12.DATA / "labels.parquet", filters=[("tabular_split", "in", ["train","validation"])])
             v12.training(frame, fit_labels, args.device)
             models, params = load_fitted(v12, work, read(work / "MODEL_LOCKED.json"))
-            v12.evaluate(frame, pd.read_parquet(RELEASE / "labels.parquet"), models, params)
+            v12.evaluate(frame, pd.read_parquet(v12.DATA / "labels.parquet"), models, params)
             shutil.rmtree(v12.CACHE)  # temporary fold checkpoints in this invocation's scratch directory
         else:
             models, params = load_fitted(v12, work, lock)
@@ -215,6 +233,8 @@ def main():
         p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
         if stage == "score":
             p.add_argument("--model-dir", type=Path, default=RELEASE, help="Released checkpoint or a completed fit directory")
+        else:
+            p.add_argument("--label-release", type=Path, help="Private model/ dataset from a published reviewer release")
     args = parser.parse_args()
     if args.stage == "check":
         check_split()

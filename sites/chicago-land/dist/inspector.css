@@ -177,3 +177,30 @@
   .lot-review[open] { overflow-y: auto; display: block; }
   .lot-review .lot-scroll { overflow: visible; }
 }
+
+.lot-owner #lot-event-pair { grid-template-rows: repeat(5, auto); }
+.lot-owner #lot-event-pair > figure { grid-row: span 5; }
+.lot-owner .lot-frame-state::before { content: "Model · "; }
+.lot-review .lot-year-editor, .lot-review .lot-editor-actions {
+  margin-top: .55rem; padding-top: .5rem; border-top: 1px solid var(--lot-border);
+  color: var(--lot-ink); font-size: .84rem;
+}
+.lot-review .lot-year-editor {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem;
+}
+.lot-review .lot-human-state { font-weight: 600; overflow-wrap: anywhere; }
+.lot-review .lot-year-editor label {
+  display: grid; gap: .15rem; flex: 1 1 100%; min-width: 0; font-size: .8rem;
+}
+.lot-review .lot-year-editor select, .lot-review .lot-year-editor textarea,
+.lot-review .lot-year-editor button, .lot-review .lot-editor-actions button {
+  max-width: 100%; min-width: 0; padding: .38rem .55rem; border: 1px solid var(--lot-border);
+  border-radius: 2px; background: white; color: inherit; font: inherit;
+}
+.lot-review .lot-year-editor textarea { width: 100%; resize: vertical; }
+.lot-review .lot-draft-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.lot-review .lot-editor-actions .lot-save { background: var(--lot-green); border-color: var(--lot-green); color: white; }
+.lot-review .lot-editor-actions [role=status]:not(:empty) { padding-block: .4rem; }
+.lot-review .lot-publish summary { cursor: pointer; width: fit-content; padding-block: .3rem; }
+.lot-review .lot-publish ul { max-height: 9rem; overflow: auto; padding-left: 1.3rem; overflow-wrap: anywhere; }
+.lot-review .lot-publish button + button { margin-left: .4rem; }

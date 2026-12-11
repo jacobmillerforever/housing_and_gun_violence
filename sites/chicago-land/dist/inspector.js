@@ -176,6 +176,8 @@ export function openInspector(plotId, options = {}) {
     }
   }
   clearPhotos();
+  byId("figure").querySelectorAll("[data-owner-editor]").forEach(element => element.remove());
+  dialog.classList.remove("lot-owner");
   reviewControls(options.review);
   byId("address").textContent = options.address || "Study plot";
   byId("identification").textContent = options.review?.plot.pins?.length ? "PIN · " + options.review.plot.pins.join(", ") : options.pin ? "Parcel " + options.pin : "";
@@ -234,10 +236,33 @@ async function loadEvidence(selection) {
     const onset = selection.options.review?.plot.onset;
     const initialYear = [selection.options.initialYear, onset, onset-1, 2025, ...years.keys()].find(y => years.has(y));
     selectYear(initialYear);
+    if (selection.options.review?.editor) openLabelEditor(selection);
   } catch {
     if (requestNumber !== token) return;
     byId("message").textContent = "This plot’s records could not be loaded.";
     byId("retry").hidden = false;
+  }
+}
+
+async function openLabelEditor(selection) {
+  const status = document.createElement("div");
+  status.dataset.ownerEditor = "";
+  status.className = "lot-editor-actions";
+  status.setAttribute("role", "status");
+  status.textContent = "Opening private labels…";
+  byId("event-pair").after(status);
+  try {
+    const {attachEditor} = await import("./review-labels.js");
+    if (active !== selection) return;
+    await attachEditor({
+      plot: selection.id, onset: selection.options.review.plot.onset, states, status,
+      frames: [byId("before"), byId("main")], dialog,
+      isCurrent: () => active === selection,
+      next: selection.options.review.index + 1 < selection.options.review.total
+        ? () => selection.options.review.move(1) : null
+    });
+  } catch {
+    if (active === selection) status.textContent = "Private labels could not be opened. Reload the reviewer to try again.";
   }
 }
 
