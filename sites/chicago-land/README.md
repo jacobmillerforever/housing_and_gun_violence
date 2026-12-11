@@ -1,6 +1,8 @@
-# Chicago, Lot by Lot
+# After Infill
 
-The landing page introduces the study and links to the paper, interactive map and GitHub repository. The atlas opens on Chicago in 2025. Selecting a block group or ward opens its aerial. Click a neighboring area on that aerial to explore it with the same year and overlay settings. The year slider changes the imagery, model labels, plot outlines and shooting locations together from 2010 through 2025. Current ward boundaries (effective May 2023) apply throughout. Historical shootings can be shown for one year or cumulatively from 2010. Each incident opens its RD number and its fatal and nonfatal gunshot victim counts.
+The [After Infill homepage](https://afterinfill.com/) shows the Hamlin Avenue parcel in 2019, 2020, and 2021. Below the photographs are the study, interactive map, parcel review, and GitHub links. The After Infill masthead on each page returns to the homepage.
+
+The atlas opens on Chicago in 2025. Selecting a block group or ward opens its aerial. Click a neighboring area on that aerial to explore it with the same year and overlay settings. The year slider changes the imagery, model labels, plot outlines and shooting locations together from 2010 through 2025. Current ward boundaries (effective May 2023) apply throughout. Historical shootings can be shown for one year or cumulatively from 2010. Each incident opens its RD number and its fatal and nonfatal gunshot victim counts.
 
 The geographic release includes the Chicago portions of 2,313 Census block groups and all 50 wards. The paper follows 2,167 block groups and a fixed cohort of 488,506 plots. Each of the 498,820 scored plots has a read-only history, including supplemental plots outside that cohort. Ownership and forfeited tax certificates describe the 2025 snapshot. CMAP observations retain their inventory year. Plot histories distinguish dated parcel outlines from reference outlines.
 

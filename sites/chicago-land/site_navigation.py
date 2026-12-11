@@ -13,8 +13,19 @@ END = "<!-- site-nav:end -->"
 
 
 def navigation(page, prefix=""):
+    if page == "home":
+        links = [("Read the paper", "paper/"), ("Explore the map", "atlas.html"),
+                 ("Review vacant-to-housing plots", "atlas.html?review=switchers")]
+        if SLIDES_URL:
+            links.append(("Slides", SLIDES_URL))
+        links.append(("GitHub", REPOSITORY))
+        return "\n".join([
+            START, '<nav class="study-links" aria-label="Explore the study">',
+            *(f'  <a href="{escape(url, quote=True)}">{label}</a>' for label, url in links),
+            '</nav>', END,
+        ])
     links = [("paper", "Paper", "paper/"), ("atlas", "Interactive map", "atlas.html"),
-             ("review", "Switcher parcel review", "atlas.html?review=switchers")]
+             ("review", "Parcel review", "atlas.html?review=switchers")]
     if SLIDES_URL:
         links.append(("slides", "Slides", SLIDES_URL))
 
@@ -23,11 +34,10 @@ def navigation(page, prefix=""):
         current = ' aria-current="page"' if page == key else ""
         anchors.append(f'<a href="{escape(prefix + url, quote=True)}" data-section="{key}"{current}>{label}</a>')
     anchors.append(f'<a href="{REPOSITORY}" aria-label="GitHub research repository">GitHub <span aria-hidden="true">↗</span></a>')
-    home_current = ' aria-current="page"' if page == "home" else ""
     return "\n".join([
         START,
         f'<header class="folio-mast" data-page="{page}">',
-        f'  <a class="folio-brand" href="{prefix or "./"}" aria-label="Chicago, Lot by Lot home"{home_current}>Chicago, Lot by Lot</a>',
+        f'  <a class="folio-brand" href="{prefix or "./"}" aria-label="After Infill home">After Infill</a>',
         '  <nav class="folio-nav" aria-label="Site navigation">',
         *("    " + anchor for anchor in anchors),
         '  </nav>',

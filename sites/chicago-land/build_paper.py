@@ -66,9 +66,12 @@ def build():
     # The downloadable directory links to the public domain. Its web copy
     # should open parcel histories on the same host, including a local preview.
     directory = (SOURCE / roster).read_text(encoding="utf-8")
-    directory = directory.replace('href="https://chicagolotbylot.com/atlas.html?', 'href="../../atlas.html?')
+    directory = directory.replace('href="https://afterinfill.com/atlas.html?', 'href="../../atlas.html?')
     directory = directory.replace("</head>", '<link rel="stylesheet" href="../../site-nav.css"></head>', 1)
-    directory = directory.replace("<body>", "<body>" + navigation("directory", "../../"), 1)
+    directory, count = re.subn(r'<header class="directory-mast">.*?</header>',
+                               lambda _: navigation("directory", "../../"), directory, count=1)
+    if count != 1:
+        raise ValueError("Missing standalone parcel directory masthead")
     (DEST / roster).write_bytes(directory.encode("utf-8"))
 
     # Reuse the figure's published filename so its image and lightbox share one request.
@@ -131,8 +134,8 @@ def build():
     # Keep site navigation separate from the authored Quarto article.
     markup = re.sub(r'(<body\b[^>]*>)', lambda m: m[0] + navigation("paper", "../"), markup, count=1)
     style = '<link href="../site-nav.css" rel="stylesheet">'
-    site_meta = ('<meta name="application-name" content="Chicago, Lot by Lot">'
-                 '<meta property="og:site_name" content="Chicago, Lot by Lot">')
+    site_meta = ('<meta name="application-name" content="After Infill">'
+                 '<meta property="og:site_name" content="After Infill">')
     markup = markup.replace("</head>", site_meta + style + "</head>", 1)
     links = References()
     links.feed(markup)

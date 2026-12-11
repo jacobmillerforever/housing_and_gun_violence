@@ -3,77 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172d40">
+  <meta name="theme-color" content="#faf7ed">
   <meta name="description" content="Homes were built on 2,729 previously vacant plots in Chicago from 2010 to 2025. Explore the land, the evidence, and what changed after construction began.">
-  <title>Chicago, Lot by Lot · Vacant land, housing, and shootings</title>
-  <script>
-    // Preserve atlas bookmarks created when the map was the homepage.
-    const atlasParams = new URLSearchParams(location.search);
-    if (["group", "ward", "layer", "plot", "year", "shootings", "cumulative"].some(key => atlasParams.has(key))) {
-      location.replace("atlas.html" + location.search + location.hash);
-    }
-  </script>
+  <title>After Infill · Vacant land, housing, and shootings in Chicago</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="landing.css">
   <link rel="stylesheet" href="site-nav.css">
-  <script defer src="landing.js"></script>
+  <link rel="stylesheet" href="landing.css">
+  <script src="landing.js" defer></script>
 </head>
-<body class="landing">
+<body>
   <a class="skip-story" href="#story">Skip to the study</a>
-  <!-- site-nav:start -->
-<header class="folio-mast" data-page="home">
-  <a class="folio-brand" href="./" aria-label="Chicago, Lot by Lot home" aria-current="page">Chicago, Lot by Lot</a>
-  <nav class="folio-nav" aria-label="Site navigation">
-    <a href="paper/" data-section="paper">Paper</a>
-    <a href="atlas.html" data-section="atlas">Interactive map</a>
-    <a href="atlas.html?review=switchers" data-section="review">Switcher parcel review</a>
-    <a href="https://github.com/jacobmillerforever/housing_and_gun_violence" aria-label="GitHub research repository">GitHub <span aria-hidden="true">↗</span></a>
-  </nav>
-</header>
-<!-- site-nav:end -->
-  <main id="story" class="folio-page">
-    <div class="opening">
-      <section class="story" aria-labelledby="headline">
-        <h1 id="headline">From 2010 to 2025, homes were built on 2,729 formerly vacant plots in Chicago.</h1>
-        <p class="finding">In 621 Chicago block groups, building on vacant land may have prevented <strong>669 shootings.</strong></p>
-        <p class="question">In 2025, <strong>30,058 plots</strong> in the study were vacant. What might change if more of them became homes?</p>
-        <div class="story-links">
-          <a href="paper/">Read the paper</a>
-          <a href="atlas.html">Explore the map</a>
-          <a href="atlas.html?review=switchers">Review vacant-to-housing plots</a>
-        </div>
-      </section>
-      <figure class="parcel-plate">
-        <figcaption class="plate-heading">
-          <h2>1336 N Hamlin Avenue</h2>
-          <span class="location">Humboldt Park</span>
-        </figcaption>
-        <fieldset class="parcel-history">
-          <legend class="visually-hidden">Choose a year to see this plot change</legend>
-          <input class="year-input" type="radio" id="p2019" name="hamlin-year" checked>
-          <input class="year-input" type="radio" id="p2020" name="hamlin-year">
-          <input class="year-input" type="radio" id="p2021" name="hamlin-year">
-          <div class="photographs" role="group" aria-label="Aerial photographs from 2019 through 2021">
-            <img src="assets/hamlin-2019.webp" width="448" height="282" fetchpriority="high" alt="In 2019, the yellow outline encloses an empty lot between neighboring buildings.">
-            <img src="assets/hamlin-2020.webp" width="448" height="282" loading="lazy" alt="In 2020, construction is visible inside the same plot outline.">
-            <img src="assets/hamlin-2021.webp" width="448" height="282" loading="lazy" alt="In 2021, the roof of a completed home fills the outlined plot.">
+  <main>
+    <div class="frontispiece page-width">
+      <header class="masthead">
+        <h1>After Infill</h1>
+        <span>Chicago · 2010–2025</span>
+      </header>
+      <div class="spread">
+        <dl class="definitions">
+          <div>
+            <dt>after <i>prep.</i></dt>
+            <dd>Later in time than a particular event.</dd>
           </div>
-          <div class="timeline">
-            <label for="p2019"><span>2019</span>Vacant</label>
-            <label for="p2020"><span>2020</span>Construction</label>
-            <label for="p2021"><span>2021</span>Housing</label>
+          <div>
+            <dt>infill <i>n.</i></dt>
+            <dd>Development on vacant or underused land within an already built-up area.</dd>
           </div>
-          <div class="plate-note">
-            <button type="button" id="playback" hidden>Pause slideshow</button>
-            <a class="year-2019" href="atlas.html?group=170312307003&amp;plot=plot_1f9e397e8aa8c6bd79f4&amp;year=2019">Inspect this plot</a>
-            <a class="year-2020" href="atlas.html?group=170312307003&amp;plot=plot_1f9e397e8aa8c6bd79f4&amp;year=2020">Inspect this plot</a>
-            <a class="year-2021" href="atlas.html?group=170312307003&amp;plot=plot_1f9e397e8aa8c6bd79f4&amp;year=2021">Inspect this plot</a>
-          </div>
-          <small class="source">Cook County aerial imagery</small>
-        </fieldset>
-      </figure>
+        </dl>
+        <section class="contact-sheet" aria-labelledby="hamlin">
+          <header class="plate-title">
+            <h2 id="hamlin">1336 N Hamlin Avenue</h2>
+            <span>Humboldt Park, Chicago</span>
+          </header>
+          <ol class="photographs">
+            <li>
+              <a href="atlas.html?group=170312307003&amp;plot=plot_1f9e397e8aa8c6bd79f4&amp;year=2019">
+                <img src="assets/hamlin-2019.webp" width="448" height="282" alt="An empty lot outlined between neighboring buildings.">
+                <span class="frame-year">1 · 2019</span>
+                <span class="frame-state">Vacant</span>
+              </a>
+            </li>
+            <li>
+              <a href="atlas.html?group=170312307003&amp;plot=plot_1f9e397e8aa8c6bd79f4&amp;year=2020">
+                <img src="assets/hamlin-2020.webp" width="448" height="282" alt="Construction is visible inside the same plot outline.">
+                <span class="frame-year">2 · 2020</span>
+                <span class="frame-state">Construction</span>
+              </a>
+            </li>
+            <li>
+              <a href="atlas.html?group=170312307003&amp;plot=plot_1f9e397e8aa8c6bd79f4&amp;year=2021">
+                <img src="assets/hamlin-2021.webp" width="448" height="282" alt="The roof of a completed home fills the outlined plot.">
+                <span class="frame-year">3 · 2021</span>
+                <span class="frame-state">Housing</span>
+              </a>
+            </li>
+          </ol>
+          <p class="source">Cook County aerial imagery</p>
+        </section>
+      </div>
+      <div class="imprint">
+        <a href="#story">The study <span aria-hidden="true">↓</span></a>
+        <span>Jacob Miller</span>
+      </div>
     </div>
+    <section class="study" id="story" aria-labelledby="headline">
+      <div class="page-width">
+        <h2 id="headline">From 2010 to 2025, homes were built on 2,729 formerly vacant plots in Chicago.</h2>
+        <p>In 621 Chicago block groups, building on vacant land may have prevented <strong>669 shootings.</strong></p>
+        <p>In 2025, <strong>30,058 plots</strong> in the study were vacant. What might change if more of them became homes?</p>
+<!-- site-nav:start -->
+<nav class="study-links" aria-label="Explore the study">
+  <a href="paper/">Read the paper</a>
+  <a href="atlas.html">Explore the map</a>
+  <a href="atlas.html?review=switchers">Review vacant-to-housing plots</a>
+  <a href="https://github.com/jacobmillerforever/housing_and_gun_violence">GitHub</a>
+</nav>
+<!-- site-nav:end -->
+      </div>
+    </section>
   </main>
-  <footer class="author">Jacob Miller</footer>
 </body>
 </html>

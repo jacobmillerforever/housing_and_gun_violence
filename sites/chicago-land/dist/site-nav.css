@@ -1,8 +1,14 @@
 :root {
-  --folio-sans: Inter, "Segoe UI", Arial, sans-serif;
+  --folio-paper: #faf7ed;
+  --folio-ink: #29453b;
+  --folio-muted: #49594e;
+  --folio-rule: #acb39e;
+  --folio-tint: #f3f1e4;
+  --folio-link: #365e48;
+  --folio-serif: Georgia, "Times New Roman", serif;
+  --folio-sans: "Segoe UI", Arial, sans-serif;
   --folio-mono: "IBM Plex Mono", Consolas, monospace;
-  --folio-ink: #1b2e43;
-  --folio-mast-height: 52px;
+  --folio-mast-height: 60px;
 }
 
 .folio-mast {
@@ -17,8 +23,9 @@
   gap: 0 clamp(1rem, 4vw, 3rem);
   min-height: var(--folio-mast-height);
   padding-inline: clamp(1.1rem, 3vw, 3.5rem);
-  color: white;
-  background: #172d40;
+  color: var(--folio-ink);
+  background: var(--folio-paper);
+  border-bottom: 3px double var(--folio-ink);
   font-family: var(--folio-sans);
 }
 
@@ -29,8 +36,8 @@
 
 .folio-mast .folio-brand {
   white-space: nowrap;
-  font: 650 1.23rem/1.2 var(--folio-sans);
-  letter-spacing: -.025em;
+  font: 400 2rem/1 var(--folio-serif);
+  letter-spacing: -.065em;
 }
 
 .folio-mast .folio-nav {
@@ -40,7 +47,7 @@
   flex-wrap: nowrap;
   align-items: stretch;
   align-self: stretch;
-  gap: clamp(1rem, 2.5vw, 2.2rem);
+  gap: clamp(.65rem, 2.5vw, 2.2rem);
 }
 
 .folio-nav a {
@@ -52,33 +59,49 @@
   padding-top: 3px;
   border-bottom: 3px solid transparent;
   text-wrap: balance;
-  font: 550 .9rem/1.2 var(--folio-sans);
+  font: 400 1rem/1.2 var(--folio-serif);
 }
 
 .folio-nav a[aria-current="page"],
 .folio-nav a:hover {
-  color: white;
-  border-bottom-color: #7bd4d2;
+  color: var(--folio-ink);
+  border-bottom-color: var(--folio-link);
 }
 
 .folio-nav span[aria-hidden] { font: .8em/1 Arial, sans-serif; }
-.folio-mast a:focus-visible { outline: 2px solid #7bd4d2; outline-offset: -2px; }
+.folio-mast a:focus-visible { outline: 2px solid var(--folio-ink); outline-offset: -2px; }
 
 html:has(.folio-mast[data-page="paper"], .folio-mast[data-page="directory"]) {
   scroll-padding-top: calc(var(--folio-mast-height) + 1rem);
 }
 
-body:has(.folio-mast[data-page="paper"]) {
-  background-color: white;
+body:has(> .folio-mast:is([data-page="paper"], [data-page="directory"])) {
+  --bs-body-bg: var(--folio-paper);
+  --bs-body-color: var(--folio-ink);
+  --bs-link-color: var(--folio-link);
+  --bs-link-color-rgb: 54, 94, 72;
+  --bs-link-hover-color-rgb: 41, 69, 59;
+  --bs-border-color: var(--folio-rule);
+  background: var(--folio-paper);
   color: var(--folio-ink);
+  font-family: var(--folio-serif);
 }
 
-.folio-mast[data-page="paper"] ~ #quarto-content h1,
-.folio-mast[data-page="paper"] ~ #quarto-content h2,
-.folio-mast[data-page="paper"] ~ #quarto-content h3 {
-  font-family: var(--folio-sans);
+.folio-mast ~ :is(#quarto-content,main) :is(h1,h2,h3,h4) {
+  font-family: var(--folio-serif);
+  font-weight: 400;
+  letter-spacing: -.025em;
   color: var(--folio-ink);
 }
+.folio-mast ~ :is(#quarto-content,main) h2 { border-color: var(--folio-rule); }
+.folio-mast ~ :is(#quarto-content,main) a { color: var(--folio-link); text-underline-offset: .15em; }
+.folio-mast ~ :is(#quarto-content,main) :is(th, td) { border-color: var(--folio-rule); }
+.folio-mast[data-page="directory"] ~ main th { background: var(--folio-tint); }
+.folio-mast[data-page="directory"] ~ main table,
+.folio-mast[data-page="paper"] ~ #quarto-content :is(.quarto-title-meta, nav, figcaption) {
+  font-family: var(--folio-sans);
+}
+#quarto-content nav[role="doc-toc"] a.nav-link.active { color: var(--folio-link); border-color: var(--folio-link); }
 
 .folio-mast[data-page="paper"] ~ #quarto-content #quarto-margin-sidebar {
   top: calc(var(--folio-mast-height) + 1rem);
@@ -87,11 +110,11 @@ body:has(.folio-mast[data-page="paper"]) {
 }
 
 @media (max-width: 46rem) {
-  :root { --folio-mast-height: 84px; }
+  :root { --folio-mast-height: 89px; }
   .folio-mast { align-content: center; padding-top: 9px; }
   .folio-mast .folio-brand { flex-basis: 100%; }
-  .folio-mast .folio-nav { gap: clamp(.55rem, 2.5vw, 1.45rem); }
-  .folio-nav a { font-size: .9rem; }
+  .folio-mast .folio-nav { flex-wrap: wrap; gap: 0 clamp(.55rem, 2.5vw, 1.45rem); }
+  .folio-nav a { font-size: .92rem; }
 }
 
 @media print {

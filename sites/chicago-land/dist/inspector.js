@@ -10,6 +10,7 @@ const states = {
 };
 const noState = ["No model label", "The published history has no classification for this year.", "#a7aaa5"];
 const number = new Intl.NumberFormat("en-US");
+const mapTitle = document.title;
 const money = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD", maximumFractionDigits: 0});
 let dialog;
 let active;
@@ -187,6 +188,7 @@ export function openInspector(plotId, options = {}) {
   byId("figure").querySelectorAll("[data-owner-editor]").forEach(element => element.remove());
   dialog.classList.remove("lot-owner");
   reviewControls(options.review);
+  document.title = options.review ? "After Infill · Parcel review" : mapTitle;
   byId("address").textContent = options.address || "Study plot";
   byId("identification").textContent = options.review?.plot.pins?.length ? "PIN · " + options.review.plot.pins.join(", ") : options.pin ? "Parcel " + options.pin : "";
   dialog.querySelector(".lot-scroll").scrollTop = 0;
@@ -200,6 +202,7 @@ export function closeInspector() {
   active = null;
   requestNumber += 1;
   dialog.close();
+  document.title = mapTitle;
   clearPhotos();
   if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({preventScroll: true});
   options.onClose?.();

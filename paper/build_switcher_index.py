@@ -18,7 +18,7 @@ ATLAS = PAPER.parent / "sites/chicago-land/dist"
 LOCATIONS = DATA / "switcher_locations.csv"
 DOCUMENT = PACKET / "Switcher plots.html"
 ASSET = ATLAS / "assets/switchers.json"
-SITE = "https://chicagolotbylot.com"
+SITE = "https://afterinfill.com"
 YEARS = range(2010, 2026)
 
 
@@ -148,18 +148,19 @@ def document(plots):
     initial = [p for p in plots if p["first"]]
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vacant-to-housing switches by cohort · Chicago, Lot by Lot</title>
+<title>Vacant-to-housing switches by cohort · After Infill</title>
 <style>
-*{{box-sizing:border-box}}body{{margin:0;color:#202326;background:white;font:16px/1.55 system-ui,sans-serif}}
-main{{max-width:1220px;margin:auto;padding:24px clamp(16px,4vw,48px) 64px}}h1,h2{{line-height:1.2;font-weight:600}}
+*{{box-sizing:border-box}}body{{margin:0;color:#29453b;background:#faf7ed;font:16px/1.55 Georgia,serif}}
+.directory-brand{{display:block;padding:12px clamp(16px,4vw,48px);border-bottom:3px double #29453b;font:32px/1.1 Georgia,serif;letter-spacing:-.065em;text-decoration:none}}
+main{{max-width:1220px;margin:auto;padding:24px clamp(16px,4vw,48px) 64px}}h1,h2{{line-height:1.2;font-weight:400}}
 h1{{font-size:clamp(26px,4vw,38px)}}h2{{font-size:23px;margin:0}}p{{max-width:83ch;margin:10px 0}}
-nav{{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0}}a{{color:#16548b;text-underline-offset:.15em}}
+nav{{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0}}a{{color:#365e48;text-underline-offset:.15em}}
 a:focus-visible{{outline:2px solid currentColor;outline-offset:2px}}section{{border-top:1px solid #afb8bf;padding-top:16px;margin:32px 0}}.scroller{{overflow:auto}}
-table{{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}}
-td,th{{text-align:left;border-bottom:1px solid #d9dee2;padding:7px 8px;vertical-align:top}}th{{background:#f3f5f6}}
+table{{border-collapse:collapse;width:100%;font:14px/1.4 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}}
+td,th{{text-align:left;border-bottom:1px solid #acb39e;padding:7px 8px;vertical-align:top}}th{{background:#f3f1e4}}
 th:first-child,td:first-child{{min-width:15em}}.top{{display:inline-block;margin-top:12px;font-size:14px}}
 @media print{{nav,.top{{display:none}}.scroller{{overflow:visible}}th:first-child,td:first-child{{min-width:0}}th,td{{font-size:9px}}tr{{break-inside:avoid}}}}
-</style></head><body><main>
+</style></head><body><header class="directory-mast"><a class="directory-brand" href="{SITE}/">After Infill</a></header><main>
 <h1>Vacant-to-housing switches by cohort</h1>
 <p>Each address opens the parcel history at the first year construction is visible, or the first year of housing for a direct switch. Use <strong>Next parcel</strong> in the atlas to continue in directory order.</p>
 <p>These {len(plots):,} distinct plots changed from vacant land to housing during 2010–2025. The block group’s first construction year determines its cohort. The {len(initial):,} first-year plots set treatment timing in the paper’s {len({p['group'] for p in initial}):,} switching block groups. Later plots appear in the same cohort. Groups that already switched in 2011 appear at the end because the paper excludes them from estimation.</p>
