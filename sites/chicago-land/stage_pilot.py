@@ -51,7 +51,7 @@ def paper_paths():
         target = local_reference(url)
         if not target or target in {"../", "../paper/"}:
             continue
-        if target in {"../atlas.html", "../site-nav.css"}:
+        if target in {"../atlas.html", "../site-nav.css", "../assets/mark.svg"}:
             paths.add(Path(target[3:]))
             continue
         if SLIDES_URL and target == "../" + SLIDES_URL:

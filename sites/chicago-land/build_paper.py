@@ -67,7 +67,8 @@ def build():
     # should open parcel histories on the same host, including a local preview.
     directory = (SOURCE / roster).read_text(encoding="utf-8")
     directory = directory.replace('href="https://afterinfill.com/atlas.html?', 'href="../../atlas.html?')
-    directory = directory.replace("</head>", '<link rel="stylesheet" href="../../site-nav.css"></head>', 1)
+    directory = directory.replace("</head>", '<link rel="stylesheet" href="../../site-nav.css">'
+                                  '<link rel="icon" href="../../assets/mark.svg?v=ai" type="image/svg+xml"></head>', 1)
     directory, count = re.subn(r'<header class="directory-mast">.*?</header>',
                                lambda _: navigation("directory", "../../"), directory, count=1)
     if count != 1:
@@ -133,7 +134,8 @@ def build():
 
     # Keep site navigation separate from the authored Quarto article.
     markup = re.sub(r'(<body\b[^>]*>)', lambda m: m[0] + navigation("paper", "../"), markup, count=1)
-    style = '<link href="../site-nav.css" rel="stylesheet">'
+    style = ('<link href="../site-nav.css" rel="stylesheet">'
+             '<link rel="icon" href="../assets/mark.svg?v=ai" type="image/svg+xml">')
     site_meta = ('<meta name="application-name" content="After Infill">'
                  '<meta property="og:site_name" content="After Infill">')
     markup = markup.replace("</head>", site_meta + style + "</head>", 1)
