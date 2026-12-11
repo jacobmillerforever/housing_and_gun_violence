@@ -103,6 +103,8 @@ function setup() {
         </section>
       </div>
     </div>`;
+  // A modal makes the page behind it inert. Keep the site links reachable inside it.
+  dialog.prepend(document.querySelector(".folio-mast").cloneNode(true));
   host.append(dialog);
   byId("close").onclick = closeInspector;
   byId("prev-parcel").onclick = () => active.options.review.move(-1);
@@ -135,6 +137,12 @@ function setup() {
 
 function reviewControls(review) {
   dialog.classList.toggle("lot-review", Boolean(review));
+  const mast = dialog.querySelector(".folio-mast");
+  mast.dataset.page = review ? "review" : "atlas";
+  for (const link of mast.querySelectorAll("[data-section]")) {
+    if (link.dataset.section === mast.dataset.page) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
   byId("heading").textContent = review ? "Switcher parcel review" : "Parcel history";
   byId("close").setAttribute("aria-label", review ? "Close review and view the block group" : "Close parcel history");
   byId("close").title = review ? "View this block group on the map" : "Close parcel history";
