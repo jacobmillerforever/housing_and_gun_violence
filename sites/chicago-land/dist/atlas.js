@@ -1,5 +1,5 @@
 import {AtlasMap, prepareArea, frame, measures, overlays, xy} from "./cartography.js";
-import {loadCityOverview, loadRegionOverview, loadRegionPlots, loadRegionShootings} from "./citywide-region.js";
+import {loadAerialBoundaries, loadCityOverview, loadRegionOverview, loadRegionPlots, loadRegionShootings} from "./citywide-region.js";
 import {renderShootingDetails} from "./shooting-details.js";
 
 const $=id=>document.getElementById(id);
@@ -17,20 +17,20 @@ const icons={
   grid:"M3 4h18v16H3z M3 11h18 M10 4v16 M16 11v9",down:"m6 9 6 6 6-6",
   plot:"m3 15 11-8 7 3-11 9z M6 13V9 M15 8V5",house:"m2 11 10-8 10 8 M5 10v11h14V10 M10 21v-7h4v7",
   pulse:"M2 13h5l3-7 4 13 3-8h5",rank:"M4 19V11h4v8 M10 19V7h4v12 M16 19V3h4v16",
-  inspect:"M5 9V4h5 M14 4h5v5 M19 14v5h-5 M10 19H5v-5 M9 12h6 M12 9v6",
   search:"M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0",satellite:"m3 11 9-7 9 7-9 8z M5 15l7 6 7-6",
   plus:"M4 12h16 M12 4v16",minus:"M4 12h16",fit:"M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6",
   info:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v6 M12 7v.1",close:"m5 5 14 14 M19 5 5 19",
-  undo:"m9 5-6 6 6 6 M4 11h10a6 6 0 0 1 6 6",loc:"M19 9c0 5-7 12-7 12S5 14 5 9a7 7 0 1 1 14 0z M14 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0"
+  undo:"m9 5-6 6 6 6 M4 11h10a6 6 0 0 1 6 6"
 };
 for(const el of document.querySelectorAll("[data-icon]")){
   el.outerHTML='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[el.dataset.icon]+'"/></svg>';
 }
 const layers=new Map(), memo=new Map();
-let city,meta,shape,locationArea=null,detail=false,generation=0,plotList=[],matches=[],searchIndex=-1;
+let city,meta,locationArea=null,detail=false,generation=0,plotList=[],matches=[],searchIndex=-1;
 let inspectorOpen=false,closingForNavigation=false;
 let shootingData=null, cumulativeShootings=false;
-const map=new AtlasMap($("canvas"),{hover,pick,position:positionPin,camera:updateAerialTiles,
+const map=new AtlasMap($("canvas"),{hover,pick,camera:updateAerialTiles,
+  boundaryError:index=>{if(detail&&map.boundaries===index)$("retryNeighbors").hidden=false;},
   ready:()=>{$("initialCity").hidden=true;}});
 function cached(key,load){
   if(!memo.has(key))memo.set(key,load().catch(error=>{memo.delete(key);throw error;}));
@@ -42,7 +42,6 @@ function getLayer(key){
     const layer=value.areas.map(a=>{const area=prepareArea(a);area.vacant=a.studyVacant;return area;});
     layers.set(key,layer);
     city={...value.city,vacant:value.city.studyVacant};
-    if(key==="groups")shape=layer.find(a=>a.id===pilotId);
     return layer;
   });
 }
@@ -67,22 +66,16 @@ function hover(hit,point,symbol){
     const first=symbol.incidents[0];
     main.textContent=symbol.count===1?"RD "+first.caseNumber+" · "+first.year:incidentCount(symbol.count);
     sub.textContent=symbol.count===1?first.fatal+" fatal · "+first.nonfatal+" nonfatal":symbol.labels.join(" / ");
+  }else if(hit.row){
+    main.textContent=address(hit.row);
+    sub.textContent=states[hit.row[3]]||"Study plot";
   }else{
-    main.textContent=hit.row?address(hit.row):hit.name;
-    sub.textContent=hit.row?(states[hit.row[3]]||"Study plot"):number(hit[map.metric])+" "+measures[map.metric].unit;
+    main.textContent=hit.name;
+    sub.textContent=detail?"Open "+requestedYear+" aerial":number(hit[map.metric])+" "+measures[map.metric].unit;
   }
   tip.replaceChildren(main,sub);tip.hidden=false;
   tip.style.left=Math.max(3,Math.min(point[0]+12,map.w-tip.offsetWidth-5))+"px";
   tip.style.top=Math.max(3,Math.min(point[1]+12,map.h-tip.offsetHeight-5))+"px";
-}
-function positionPin(){
-  const pin=$("pilotPin"),ward=map.layer==="wards";
-  if((!shape&&!ward)||detail){pin.hidden=true;return;}
-  const anchor=ward?xy(-87.68429,41.88920):[shape.box.x+shape.box.w/2,shape.box.y+shape.box.h/2];
-  const [x,y]=map.screen(...anchor);
-  pin.hidden=x<10||x>map.w-30||y<20||y>map.h-15;
-  pin.classList.toggle("label-left",x>map.w-115);
-  pin.style.left=x+"px";pin.style.top=y+"px";
 }
 function address(row){return row[13]||"Parcel "+row[9];}
 function pick(hit,symbol){
@@ -92,7 +85,7 @@ function pick(hit,symbol){
     return;
   }
   if(hit.row){inspect(hit);return;}
-  showArea(map.layer,hit);
+  showArea(map.layer,hit,detail?requestedYear:2025);
 }
 function regionFor(layer,area){
   if(layer==="groups" && area.id===pilotId)return woodlawn;
@@ -102,7 +95,7 @@ function regionFor(layer,area){
     subtitle:layer==="wards"?"Current ward boundary · effective May 2023":"2020 census block group "+area.id
   };
 }
-function showArea(key,area){return openRegion(null,2025,true,regionFor(key,area));}
+function showArea(key,area,year=2025){return openRegion(null,year,true,regionFor(key,area));}
 function setAreas(){
   const all=layers.get(map.layer)||[];
   map.areas=map.layer==="groups"&&$("treatedOnly").checked&&!detail?all.filter(a=>a.first>=2012):all;
@@ -112,6 +105,7 @@ async function overview(key="groups",save=true){
   const ticket=++generation;closeInspector();hover(null);searchClose();
   try{await getLayer(key);if(ticket!==generation)return;
     clearZoomDetail();$("search").value="";originalRows.clear();map.plotOverlay=null;detail=false;plotList=[];locationArea=null;map.layer=key;map.group=null;map.scope=null;map.photo=false;map.aerial=null;map.plots=[];map.activePlot=null;
+    map.boundaries=null;
     $("geography").value=key;setAreas();map.fit(undefined,true);alertMap();panel();if(save)updateRoute();
     map.loadCityBasemap();
   }catch{if(ticket===generation)fail("The overview could not be loaded.",()=>overview(key,save));}
@@ -131,7 +125,7 @@ function clearZoomDetail(){
 function aerialViewport(){
   const [x,y]=map.world(0,0), [right,bottom]=map.world(map.w,map.h);
   const [ox,oy]=xy(0,0);
-  const box=map.group.box;
+  const box=frame(annualImagery.bounds);
   return [Math.max(x,box.x)-ox,oy-Math.min(bottom,box.y+box.h),
           Math.min(right,box.x+box.w)-ox,oy-Math.max(y,box.y)];
 }
@@ -143,7 +137,7 @@ function updateAerialTiles(){
   clearTimeout(zoomTimer);
   zoomKey=key;
   if(bounds[0]>=bounds[2] || bounds[1]>=bounds[3]){
-    map.detailTiles=[];loadAerialSurroundings();return;
+    map.detailTiles=[];aerialDetailUnavailable=false;legend();loadAerialSurroundings();return;
   }
   const metresPerPixel=1/(map.view.k*map.dpr);
   zoomTimer=setTimeout(async()=>{
@@ -199,6 +193,7 @@ async function openRegion(target=null,year=2025,save=true,region=woodlawn){
   clearTimeout(previewTimer);
   if(!Number.isInteger(year)||year<2010||year>2025)year=2025;
   const ticket=++generation;
+  if(detail&&region!==pilot&&inspectorOpen)closeInspector();
   searchClose();hover(null);setYearControl(year,true);
   if(!detail||region!==pilot)alertMap("Opening the "+region.title+" aerial…");
   await loadRegionYear(region,year,ticket,{target,save});
@@ -206,8 +201,20 @@ async function openRegion(target=null,year=2025,save=true,region=woodlawn){
 function enterAerial(region,summary){
   pilot=region;meta=summary;detail=true;locationArea=null;map.scope=null;map.layer=region.layer;
   map.group=prepareArea(summary);map.areas=[map.group];map.photo=true;map.activePlot=null;
+  if(map.boundaries?.layer!==region.layer)map.boundaries=null;
   plotList=[];map.plots=[];shootingData=null;plotsReady=false;
   map.fit(summary.bounds);
+  loadNeighborOutlines();
+}
+async function loadNeighborOutlines(){
+  const group=map.group;
+  $("retryNeighbors").hidden=true;
+  try{
+    const index=await loadAerialBoundaries(map.layer);
+    if(map.group===group){map.boundaries=index;map.drawSoon();}
+  }catch{
+    if(map.group===group)$("retryNeighbors").hidden=false;
+  }
 }
 async function loadRegionYear(region,year,ticket,{target=null,save=false,replace=false,fromInspector=false}){
   const opening=!detail || region!==pilot;
@@ -353,18 +360,11 @@ function buildPlotList(){
 }
 function panel(){
   const a=detail?meta:locationArea||city;if(!a)return;
-  const wardLayer=map.layer==="wards",featured=wardLayer?ward27:woodlawn;
+  const wardLayer=map.layer==="wards";
   $("areaTitle").textContent=detail?pilot.title:locationArea?locationArea.name:"Explore Chicago";
-  $("areaIntro").textContent=detail?(pilot.layer==="wards"?"The May 2023 ward boundary applies to every year. Zoom in or search for a plot to see its history.":meta.name+" · Select any outlined plot, or search by address to read its 2010–2025 history."):locationArea?"Explore this area’s 2025 counts.":wardLayer?"Compare Chicago’s current wards. Select a ward for its aerial, plot histories, and shooting incidents.":"Select a block group to see its aerial and explore how individual plots changed.";
-  const entry=$("enterPilot");
-  entry.querySelector("strong").textContent=featured.title;
-  entry.querySelector("strong + span").textContent=wardLayer?"Open the ward aerial":"Open the block group aerial";
-  const thumbnail=entry.querySelector("img"),thumbPath=wardLayer?"assets/ward27-card.webp":"assets/woodlawn-card.webp";
-  if(!detail&&thumbnail.getAttribute("src")!==thumbPath)thumbnail.src=thumbPath;
-  thumbnail.alt=featured.title+" from the air";
-  $("pilotPin").title="Open the "+featured.title+" aerial";
-  $("pilotPin").querySelector(".pin-label").textContent=featured.title;
-  $("back").hidden=!(detail||locationArea);$("entryCard").hidden=detail;
+  $("areaIntro").textContent=detail?"Select a plot for its history, or a neighboring "+layerNames[map.layer]+" for its aerial.":locationArea?"Explore this area’s 2025 counts.":wardLayer?"Compare Chicago’s current wards. Select a ward for its aerial, plot histories, and shooting incidents.":"Select a block group to see its aerial and explore how individual plots changed.";
+  if(!detail)$("retryNeighbors").hidden=true;
+  $("back").hidden=!(detail||locationArea);
   $("geographyControl").hidden=detail;$("metrics").hidden=detail;$("studyFilter").hidden=detail||map.layer!=="groups";
   updatePlotControls();$("shootingLayer").hidden=!detail;$("plotListSection").hidden=!detail||!plotsReady;$("rank").hidden=detail;
   $("layersTitle").lastChild.textContent=detail?"Aerial overlays":"Map layers";
@@ -383,7 +383,7 @@ function panel(){
   $("map").classList.toggle("ward-view",detail&&pilot.layer==="wards");
   $("search").placeholder=detail?"Search address or parcel number":"Search Chicago areas";
   $("search").setAttribute("aria-label",$("search").placeholder);
-  syncShootings();positionPin();
+  syncShootings();
 }
 function legend(){
   const box=$("legend");box.replaceChildren();
@@ -536,15 +536,20 @@ $("search").onkeydown=e=>{if(e.key==="Escape"){searchClose();return;}if(!matches
 document.addEventListener("pointerdown",e=>{if(!e.target.closest(".search"))searchClose();});
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!document.querySelector("dialog[open]")&&!["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName)){e.preventDefault();$("search").focus();}});
 $("plotSelect").onchange=()=>{const p=plotList.find(p=>p.row[0]===$("plotSelect").value);if(p)inspect(p);};
-function openLayerPilot(){openRegion(null,2025,true,map.layer==="wards"?ward27:woodlawn);}
-for(const id of ["entryCard","pilotPin"]){$(id).onclick=openLayerPilot;}
 $("findWardPlot").onclick=()=>{$("map").scrollIntoView({block:"nearest"});$("search").focus();};
-$("aerial").onclick=()=>{if(!detail)openLayerPilot();};
+$("aerial").onclick=()=>{
+  if(!detail)alertMap("Select a "+layerNames[map.layer]+" on the map or use the search box to open its aerial.");
+};
 for(const id of ["street","back"]){$(id).onclick=()=>overview(map.layer);}
 $("geography").onchange=e=>overview(e.target.value);
 $("metrics").onchange=e=>{map.metric=e.target.value;map.drawSoon();legend();};
 $("treatedOnly").onchange=()=>{setAreas();alertMap($("treatedOnly").checked?"Showing the 621 treated block groups.":"");};
 $("plus").onclick=()=>map.zoom(1.5);$("minus").onclick=()=>map.zoom(1/1.5);
+$("retryNeighbors").onclick=()=>{
+  if(!map.boundaries){loadNeighborOutlines();return;}
+  $("retryNeighbors").hidden=true;
+  map.boundaries.retry();map.drawSoon();
+};
 $("reset").onclick=()=>detail?map.fit(meta.bounds):overview(map.layer);
 $("sources").onclick=dataNotes;$("rank").onclick=ranking;$("closeDialog").onclick=()=>$("dialog").close();
 function shootingControlsChanged(){hover(null);syncShootings();updateRoute(map.activePlot,displayedYear,true);}

@@ -87,6 +87,11 @@ export class AtlasMap {
     this.bg=new Image();this.bg.onload=()=>this.drawSoon();this.bgFrame=frame(baseBounds);
     this.cache=new Map();this.imgSerial=0;this.events();this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(canvas);
   }
+  set boundaries(index){
+    if(this.boundaryIndex!==index)this.boundaryIndex?.pause();
+    this.boundaryIndex=index;
+  }
+  get boundaries(){return this.boundaryIndex;}
   loadCityBasemap(full=false){
     const src=full?"assets/chicago.webp":"assets/chicago-overview.webp";
     if(!this.bg.hasAttribute("src")){this.bg.src=src;return;}
@@ -142,6 +147,20 @@ export class AtlasMap {
       surround.rect(viewNW[0],viewNW[1],viewSE[0]-viewNW[0],viewSE[1]-viewNW[1]);
       surround.addPath(this.group.path);c.fillStyle="#17282043";c.fill(surround,"evenodd");
       c.strokeStyle="#23372bbc";c.lineWidth=3.5/k;c.stroke(this.group.path);
+    }
+    if(detail && this.boundaries?.layer===this.layer){
+      const index=this.boundaries;
+      index.request(viewNW,viewSE,()=>this.drawSoon(),()=>this.actions.boundaryError?.(index));
+      c.lineWidth=1.25/k;c.strokeStyle="#fff5d4c9";
+      for(const a of index.areas){
+        if(a.id===this.group.id || a.box.x+a.box.w<viewNW[0] || a.box.x>viewSE[0] ||
+           a.box.y+a.box.h<viewNW[1] || a.box.y>viewSE[1])continue;
+        c.stroke(a.path);
+      }
+      if(this.hover?.id && this.hover.id!==this.group.id){
+        c.fillStyle="#ffedaa31";c.fill(this.hover.path,"evenodd");
+        c.strokeStyle="#fff3ba";c.lineWidth=2.2/k;c.stroke(this.hover.path);
+      }
     }
     for(const a of this.areas){
       if(a.box.x+a.box.w<viewNW[0]||a.box.x>viewSE[0]||a.box.y+a.box.h<viewNW[1]||a.box.y>viewSE[1])continue;
@@ -244,6 +263,7 @@ export class AtlasMap {
   }
   hit(x,y){
     const [wx,wy]=this.world(x,y),c=this.ctx;c.save();c.setTransform(1,0,0,1,0,0);
+    const containsPoint=a=>inside(a.box,wx,wy)&&c.isPointInPath(a.path,wx,wy,"evenodd");
     let found=null;
     if(this.group){
       let distance=Infinity;
@@ -252,20 +272,24 @@ export class AtlasMap {
         if(p.path && inside(p.box,wx,wy) && c.isPointInPath(p.path,wx,wy,"evenodd")){found=p;break;}
         if(!p.path){const d=Math.hypot(p.x-wx,p.y-wy)*this.view.k;if(d<7&&d<distance){distance=d;found=p;}}
       }
+      // Active parcel outlines win, including ones that straddle the boundary.
+      // A click on a street or open space in this area keeps the current view.
+      if(!found && this.boundaries?.layer===this.layer && !containsPoint(this.group)){
+        found=this.boundaries.areas.find(a=>a.id!==this.group.id && containsPoint(a));
+      }
     }else{
-      const containsPoint=a=>inside(a.box,wx,wy)&&c.isPointInPath(a.path,wx,wy,"evenodd");
       found=this.areas.find(containsPoint);
     }
     c.restore();return found;
   }
   events(){
     const el=this.canvas,loc=e=>{const b=el.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top];};
-    el.addEventListener("wheel",e=>{e.preventDefault();this.zoom(Math.exp(-Math.sign(e.deltaY)*.18),...loc(e));this.actions.hover(null);},{passive:false});
-    el.addEventListener("pointerdown",e=>{const p=loc(e);el.setPointerCapture(e.pointerId);this.pointers.set(e.pointerId,p);this.press=p;this.drag=this.pointers.size>1;this.actions.hover(null);});
+    el.addEventListener("wheel",e=>{e.preventDefault();this.hover=null;this.zoom(Math.exp(-Math.sign(e.deltaY)*.18),...loc(e));this.actions.hover(null);},{passive:false});
+    el.addEventListener("pointerdown",e=>{const p=loc(e);el.setPointerCapture(e.pointerId);this.pointers.set(e.pointerId,p);this.press=p;this.drag=this.pointers.size>1;this.actions.hover(null);if(this.hover?.id)this.drawSoon();this.hover=null;});
     el.addEventListener("pointermove",e=>{const p=loc(e),old=this.pointers.get(e.pointerId);
       if(!old){const hit=this.hit(...p),symbol=this.shootingHit(...p,e.pointerType);
-        this.hover=hit;el.classList.toggle("pick",Boolean(hit||symbol));
-        this.actions.hover(hit,p,symbol);if(!this.group)this.drawSoon();return;}
+        const previous=this.hover;this.hover=symbol?null:hit;el.classList.toggle("pick",Boolean(hit||symbol));
+        this.actions.hover(hit,p,symbol);if(!this.group || (previous!==this.hover && (previous?.id || this.hover?.id)))this.drawSoon();return;}
       const previous=[...this.pointers.values()];this.pointers.set(e.pointerId,p);
       if(this.pointers.size===2){const next=[...this.pointers.values()];const dist=pts=>Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]);this.drag=true;this.zoom(dist(next)/Math.max(dist(previous),1),(next[0][0]+next[1][0])/2,(next[0][1]+next[1][1])/2);return;}
       if(!this.drag&&Math.hypot(p[0]-this.press[0],p[1]-this.press[1])<=4)return;
@@ -279,7 +303,7 @@ export class AtlasMap {
       if(!this.pointers.size){el.classList.remove("drag");this.drag=false;}
     };
     el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
-    el.addEventListener("pointerleave",()=>{this.hover=null;this.actions.hover(null);this.drawSoon();});
+    el.addEventListener("pointerleave",()=>{this.hover=null;el.classList.remove("pick");this.actions.hover(null);this.drawSoon();});
   }
   image(url,priority="auto"){if(!this.cache.has(url)){
     if(this.cache.size>=10)this.cache.delete(this.cache.keys().next().value);

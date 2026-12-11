@@ -1,6 +1,6 @@
 # Chicago, Lot by Lot
 
-The landing page introduces the study and links to the paper, interactive map and GitHub repository. The atlas opens on Chicago in 2025. Selecting a block group or ward opens its aerial. The year slider changes the imagery, model labels, plot outlines and shooting locations together from 2010 through 2025. Current ward boundaries (effective May 2023) apply throughout. Historical shootings can be shown for one year or cumulatively from 2010. Each incident opens its RD number and its fatal and nonfatal gunshot victim counts.
+The landing page introduces the study and links to the paper, interactive map and GitHub repository. The atlas opens on Chicago in 2025. Selecting a block group or ward opens its aerial. Click a neighboring area on that aerial to explore it with the same year and overlay settings. The year slider changes the imagery, model labels, plot outlines and shooting locations together from 2010 through 2025. Current ward boundaries (effective May 2023) apply throughout. Historical shootings can be shown for one year or cumulatively from 2010. Each incident opens its RD number and its fatal and nonfatal gunshot victim counts.
 
 The geographic release includes the Chicago portions of 2,313 Census block groups and all 50 wards. The paper follows 2,167 block groups and a fixed cohort of 488,506 plots. Each of the 498,820 scored plots has a read-only history, including supplemental plots outside that cohort. Ownership and forfeited tax certificates describe the 2025 snapshot. CMAP observations retain their inventory year. Plot histories distinguish dated parcel outlines from reference outlines.
 
@@ -31,6 +31,7 @@ gcloud storage cp "$atlasSource/evidence/codebook.json" "$atlasDir/evidence/code
 gcloud storage rsync "$atlasSource/aerial" "$atlasDir/aerial" --recursive --exclude='(^|/)tiles[.]bin$'
 python build_parcel_map.py
 node check_parcel_map.mjs
+python build_aerial_boundaries.py
 python build_area_previews.py
 ```
 

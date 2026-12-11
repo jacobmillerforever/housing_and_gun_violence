@@ -61,12 +61,9 @@
       <div class="kicker"><span class="time-line"></span>2010 <span class="range-dash">—</span> 2025</div>
       <h1 id="areaTitle">Explore Chicago</h1>
       <p id="areaIntro">Follow the city’s vacant residential land, from an entire neighborhood to a single plot.</p>
+      <button type="button" class="text-link" id="retryNeighbors" hidden>Retry loading neighboring boundaries</button>
       <button type="button" class="back-link" id="back" hidden><i data-icon="undo"></i>Chicago overview</button>
     </div>
-    <section class="entry-card" id="entryCard"><button type="button" id="enterPilot">
-      <img src="assets/woodlawn-card.webp" width="82" height="74" alt="Woodlawn from the air">
-      <span><small>Featured area</small><strong>Woodlawn</strong><span>Open the block group aerial</span></span><i data-icon="inspect"></i>
-    </button></section>
     <section class="side-section controls" aria-labelledby="layersTitle">
       <h2 id="layersTitle"><i data-icon="layers"></i>Map layers</h2>
       <div id="geographyControl"><label class="field-label" for="geography">Geography</label>
@@ -117,7 +114,6 @@
       <div class="basemaps" aria-label="Map view"><button type="button" id="street" aria-pressed="true"><i data-icon="map"></i>City map</button><button type="button" id="aerial" aria-pressed="false"><i data-icon="satellite"></i>Aerial view</button></div>
     </div>
     <div class="map-controls"><div class="north" aria-hidden="true">N<svg viewBox="0 0 16 22" width="14" height="20"><path fill="#374d47" d="M8 1 14 20 8 16Z"/><path fill="#abbcb2" d="M8 1 2 20 8 16Z"/></svg></div><div class="zoom"><button id="plus" type="button" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button><button id="minus" type="button" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button></div><button class="fit" id="reset" type="button" title="Fit map to area" aria-label="Fit map to area"><i data-icon="fit"></i></button></div>
-    <button id="pilotPin" type="button" title="Open the Woodlawn block group aerial" hidden><span class="pin-circle"><i data-icon="loc"></i></span><span class="pin-label">Woodlawn</span></button>
     <div id="hover" hidden></div>
     <div class="map-bottom"><div class="legend" id="legend" aria-live="polite"></div><div class="read-map"><span id="scale"><b></b><em></em></span><span id="attribution">U.S. Census Bureau · City of Chicago</span></div></div>
     <div id="mapMessage" role="status" hidden></div>

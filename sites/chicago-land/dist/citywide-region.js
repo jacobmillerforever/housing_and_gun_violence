@@ -1,5 +1,5 @@
-import {zipped} from "./cartography.js";
-import {compactCityOverview} from "./city-overview.js";
+import {frame, zipped} from "./cartography.js";
+import {aerialBoundaryChunk, compactCityOverview} from "./city-overview.js";
 
 const cache = new Map(), pending = new Map();
 const parcelQueue = [];
@@ -68,6 +68,70 @@ export function loadCityOverview(layer) {
 
 export function loadRegionOverview(layer, id) {
   return asset(`areas/${areaPath(layer, String(id))}`);
+}
+
+const boundaryIndexes = new Map();
+
+export function loadAerialBoundaries(layer) {
+  if (layer !== "groups" && layer !== "wards") throw Error("Unknown map geography.");
+  if (!boundaryIndexes.has(layer)) {
+    const load = fetch(`assets/aerial-boundaries/${layer}/index.json`, {priority:"low"})
+      .then(async response => {
+        if (!response.ok) throw Error("Aerial boundary index unavailable.");
+        const index = await response.json();
+        if (index.version !== 1 || !index.chunks?.length) throw Error("Unknown aerial boundary index.");
+        return boundaryLayer(layer, index.chunks);
+      }).catch(error => {boundaryIndexes.delete(layer); throw error;});
+    boundaryIndexes.set(layer, load);
+  }
+  return boundaryIndexes.get(layer);
+}
+
+function boundaryLayer(layer, bounds) {
+  const areas = [], chunks = bounds.map((b, index) => ({...frame(b), index, state:"idle"}));
+  let viewport, queue = [], loading = 0, onChange, onError;
+  function pump() {
+    while (loading < 3 && queue.length) {
+      const chunk = queue.shift();
+      chunk.state = "loading";
+      loading++;
+      aerialBoundaryChunk(layer,chunk.index).then(value => {
+        areas.push(...value);
+        chunk.state = "ready";
+        onChange?.();
+      }).catch(() => {
+        chunk.state = "failed";
+        if (viewport && intersects(chunk)) onError?.();
+      }).finally(() => {loading--; pump();});
+    }
+  }
+  function intersects(c) {
+    const [left, top, right, bottom] = viewport;
+    return c.x <= right && c.y <= bottom && c.x+c.w >= left && c.y+c.h >= top;
+  }
+  function queueVisible() {
+    if (!viewport) return;
+    const [left,top,right,bottom] = viewport, x = (left+right)/2, y = (top+bottom)/2;
+    const distance = c => Math.hypot(c.x+c.w/2-x,c.y+c.h/2-y);
+    queue = chunks.filter(c => c.state==="idle" && intersects(c)).sort((a,b) => distance(a)-distance(b));
+    pump();
+  }
+  return {
+    layer, areas,
+    request(nw, se, change, error) {
+      onChange = change; onError = error;
+      if (viewport && viewport[0]===nw[0] && viewport[1]===nw[1] &&
+          viewport[2]===se[0] && viewport[3]===se[1]) return;
+      viewport = [...nw,...se];
+      queueVisible();
+      if (chunks.some(c => c.state==="failed" && intersects(c))) onError?.();
+    },
+    pause() {viewport=null; queue=[]; onChange=null; onError=null;},
+    retry() {
+      for (const c of chunks) if (c.state==="failed") c.state="idle";
+      queueVisible();
+    }
+  };
 }
 
 async function areaBundles(layer, id, consume, current = () => true) {

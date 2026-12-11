@@ -26,6 +26,13 @@ DATA_DIRS = ("geography", "areas", "plots", "footprints", "shootings")
 
 def collect():
     files = set(map(Path, UI)) | paper_paths()
+    for layer in ("groups", "wards"):
+        directory = Path("assets/aerial-boundaries", layer)
+        index = directory / "index.json"
+        manifest = json.loads((SOURCE / index).read_bytes())
+        require(manifest["version"] == 1 and manifest["chunks"], f"Missing {layer} aerial boundaries")
+        files.add(index)
+        files.update(directory / f"{i}.bin.gz" for i in range(len(manifest["chunks"])))
     if SLIDES_URL:
         require(re.fullmatch(r"slides/[A-Za-z0-9_-]+\.(?:html|pdf)", SLIDES_URL),
                 "Use a self-contained HTML deck or PDF under slides/.")
