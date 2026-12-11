@@ -30,6 +30,9 @@ function setup() {
   dialog = document.createElement("dialog");
   dialog.className = "lot-inspector";
   dialog.setAttribute("aria-labelledby", "lot-address");
+  const photoPanel = (photo, source) => `
+    <div class="lot-photo" id="lot-${photo}"></div>
+    <figcaption><a href="https://gis.cookcountyil.gov/imagery/rest/services" target="_blank" rel="noopener">Cook County GIS</a><span id="lot-${source}"></span></figcaption>`;
   dialog.innerHTML = `
     <header class="lot-header">
       <div class="lot-header-line"><span id="lot-heading">Parcel history</span>
@@ -63,11 +66,25 @@ function setup() {
           </div>
           <div id="lot-years" role="group" aria-label="Select an observation year"></div>
         </section>
-        <figure id="lot-figure">
+        <section id="lot-figure" aria-label="Parcel imagery">
           <div class="lot-image-tabs" id="lot-views"><button type="button" id="lot-color">Aerial + plot outline</button><button type="button" id="lot-exact">Model close-up</button></div>
-          <div class="lot-photo" id="lot-photo"></div>
-          <figcaption><a href="https://gis.cookcountyil.gov/imagery/rest/services" target="_blank" rel="noopener">Cook County GIS</a><span id="lot-image-source"></span></figcaption>
-        </figure>
+          <div id="lot-event-pair">
+            <figure class="lot-event-frame" id="lot-before" hidden>
+              <h3 class="lot-frame-heading"><span id="lot-before-year"></span> · Year before (t−1)</h3>
+              <p class="lot-frame-state" id="lot-before-state"></p>
+              ${photoPanel("before-photo","before-source")}
+            </figure>
+            <figure class="lot-event-frame" id="lot-main">
+              <h3 class="lot-frame-heading" id="lot-onset-heading" hidden><span id="lot-onset-year"></span> · Conversion onset (t0)</h3>
+              <p class="lot-frame-state" id="lot-onset-state" hidden></p>
+              ${photoPanel("photo","image-source")}
+            </figure>
+          </div>
+          <figure id="lot-observation" hidden>
+            <h3 class="lot-frame-heading" id="lot-selected-heading"></h3>
+            ${photoPanel("selected-photo","selected-source")}
+          </figure>
+        </section>
         <section class="lot-section lot-label" aria-labelledby="lot-model-title">
           <h3 id="lot-model-title">Model classification</h3>
           <div class="lot-state-title"><i id="lot-state-mark"></i><strong id="lot-state"></strong></div>
@@ -124,6 +141,8 @@ function reviewControls(review) {
   byId("review-controls").hidden = !review;
   byId("review-map").hidden = !review;
   byId("review-dates").hidden = !review;
+  byId("before").hidden = byId("onset-heading").hidden = byId("onset-state").hidden = !review;
+  byId("observation").hidden = true;
   if (!review) return;
   const {plot, cohort, cohorts, scope, index, total} = review;
   byId("review-scope").value = scope;
@@ -147,12 +166,16 @@ export function openInspector(plotId, options = {}) {
   const modelView = Boolean(options.review && active?.options.review && active.modelView);
   active = {id: plotId, options, previousFocus, modelView, year: 2025};
   if (options.review) {
-    // Fetch the chosen photo while its administrative history is in flight.
-    for (const file of modelView ? ["close.jpg"] : ["wide.jpg", "outline.png"]) {
-      const image = new Image();
-      image.src = "v1/plots/" + plotId + "/" + options.initialYear + "/" + file;
+    // Fetch both event photos alongside their administrative history.
+    const onset = options.review.plot.onset;
+    for (const year of new Set([onset - 1, onset, options.initialYear])) {
+      for (const file of modelView ? ["close.jpg"] : ["wide.jpg", "outline.png"]) {
+        const image = new Image();
+        image.src = "v1/plots/" + plotId + "/" + year + "/" + file;
+      }
     }
   }
+  clearPhotos();
   reviewControls(options.review);
   byId("address").textContent = options.address || "Study plot";
   byId("identification").textContent = options.review?.plot.pins?.length ? "PIN · " + options.review.plot.pins.join(", ") : options.pin ? "Parcel " + options.pin : "";
@@ -167,9 +190,13 @@ export function closeInspector() {
   active = null;
   requestNumber += 1;
   dialog.close();
-  byId("photo").replaceChildren();
+  clearPhotos();
   if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({preventScroll: true});
   options.onClose?.();
+}
+
+function clearPhotos() {
+  for (const id of ["before-photo","photo","selected-photo"]) byId(id).replaceChildren();
 }
 
 async function loadEvidence(selection) {
@@ -204,7 +231,9 @@ async function loadEvidence(selection) {
       buttons.push(button);
     }
     byId("years").replaceChildren(...buttons);
-    selectYear(years.has(selection.options.initialYear) ? selection.options.initialYear : 2025);
+    const onset = selection.options.review?.plot.onset;
+    const initialYear = [selection.options.initialYear, onset, onset-1, 2025, ...years.keys()].find(y => years.has(y));
+    selectYear(initialYear);
   } catch {
     if (requestNumber !== token) return;
     byId("message").textContent = "This plot’s records could not be loaded.";
@@ -281,18 +310,45 @@ function selectYear(year) {
   const detailList=document.createElement("dl");
   for(const [key,value] of sourceRows)detailList.append(...record(key,value));
   byId("detail-body").replaceChildren(detailList);
-  byId("views").hidden=!row.modelImage;
-  const exact=Boolean(active.modelView && row.modelImage);
-  byId("color").setAttribute("aria-pressed",String(!exact));
-  byId("exact").setAttribute("aria-pressed",String(exact));
-  renderImage(exact?{...row,image:row.modelImage,outline:null,outlineImage:null,previewImage:null,preferLocalDetail:false,
-    imageAttribution:undefined,imageAttributionUrl:undefined,imageSource:row.modelImageSource || "Verified close-view model input · "+year}:row);
+  showPhotos(row);
   active.options.onYear?.(year);
 }
 
-function renderImage(row) {
-  const frame = byId("photo");
-  const caption = byId("image-source");
+function showPhotos(selected) {
+  const onset = active.options.review?.plot.onset;
+  const before = active.years.get(onset-1), start = active.years.get(onset);
+  const hasExact = selected.modelImage || before?.modelImage || start?.modelImage;
+  const exact = Boolean(active.modelView && hasExact);
+  byId("views").hidden = !hasExact;
+  byId("color").setAttribute("aria-pressed", String(!exact));
+  byId("exact").setAttribute("aria-pressed", String(exact));
+  if (onset === undefined) {
+    renderImage(selected, byId("photo"), byId("image-source"), exact);
+    return;
+  }
+
+  if (active.pairMode !== exact) {
+    active.pairMode = exact;
+    byId("before-year").textContent = onset-1;
+    byId("onset-year").textContent = onset;
+    byId("before-state").textContent = (states[before?.state] || noState)[0];
+    byId("onset-state").textContent = (states[start?.state] || noState)[0];
+    renderImage(before || {year:onset-1}, byId("before-photo"), byId("before-source"), exact);
+    renderImage(start || {year:onset}, byId("photo"), byId("image-source"), exact);
+  }
+  const extra = selected.year !== onset && selected.year !== onset-1;
+  byId("observation").hidden = !extra;
+  if (extra) {
+    byId("selected-heading").textContent = selected.year+" · Selected observation";
+    renderImage(selected, byId("selected-photo"), byId("selected-source"), exact);
+  } else {
+    byId("selected-photo").replaceChildren();
+  }
+}
+
+function renderImage(observation, frame, caption, exact) {
+  const row = exact ? {...observation,image:observation.modelImage,outlineImage:null,previewImage:null,preferLocalDetail:false,
+    imageAttribution:undefined,imageAttributionUrl:undefined,imageSource:observation.modelImageSource || "Verified close-view model input · "+observation.year} : observation;
   const fallback = document.createElement("div");
   fallback.className = "lot-image-message";
   fallback.setAttribute("role", "status");
@@ -304,11 +360,12 @@ function renderImage(row) {
     else attribution.removeAttribute("href");
     caption.textContent = [text, row.modelImage ? null : row.modelAvailabilityNote].filter(Boolean).map(note=>" · "+note).join("");
   }
-  credit(row.imageSource,row.imageAttribution,row.imageAttributionUrl);
+  caption.parentElement.hidden = !row.image;
   if (!row.image) {
-    fallback.textContent = `No aerial image linked for ${row.year}.`;
+    fallback.textContent = `No ${exact ? "model close-up" : "aerial image"} linked for ${row.year}.`;
     return;
   }
+  credit(row.imageSource,row.imageAttribution,row.imageAttributionUrl);
   const img = document.createElement("img");
   img.alt = `Aerial photograph of ${active.data.address || "the selected plot"} in ${row.year}.`;
   const stage = document.createElement("div");
@@ -316,7 +373,7 @@ function renderImage(row) {
   stage.hidden = true;
   stage.append(img);
   let outlineMissing = false;
-  const outline = row.outline ?? active.data.outline;
+  const outline = exact ? null : row.outline ?? active.data.outline;
   if (outline) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 256 256");
