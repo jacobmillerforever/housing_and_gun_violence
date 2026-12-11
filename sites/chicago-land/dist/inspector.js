@@ -1,0 +1,349 @@
+const states = {
+  R: ["Housing", "A completed dwelling stands on the plot.", "#347465"],
+  V: ["Vacant and unused", "The plot has no standing building or identifiable active use.", "#b38b44"],
+  C: ["Construction or demolition", "A principal building is going up or coming down.", "#b3664d"],
+  N: ["Nonresidential building", "A principal building has an identifiable nonhousing use.", "#687e98"],
+  B: ["Building of unknown use", "A principal building is visible. Its use is unresolved.", "#887d99"],
+  A: ["Accessory structure", "A garage, shed, or other outbuilding stands here without a principal building.", "#838875"],
+  Y: ["Side yard", "The plot forms part of a neighboring home's yard.", "#89a06a"],
+  O: ["Other active open land", "The open land has an identifiable use, such as parking, gardening, or recreation.", "#aa985c"],
+};
+const noState = ["No model label", "The published history has no classification for this year.", "#a7aaa5"];
+const number = new Intl.NumberFormat("en-US");
+const money = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD", maximumFractionDigits: 0});
+let dialog;
+let active;
+let requestNumber = 0;
+
+function byId(id) {
+  return dialog.querySelector("#lot-" + id);
+}
+
+function icon(path) {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+}
+
+function setup() {
+  if (dialog) return;
+  const host = document.getElementById("inspector");
+  host.hidden = false;
+  dialog = document.createElement("dialog");
+  dialog.className = "lot-inspector";
+  dialog.setAttribute("aria-labelledby", "lot-address");
+  dialog.innerHTML = `
+    <header class="lot-header">
+      <div class="lot-header-line"><span>Parcel history</span>
+        <button type="button" id="lot-close" class="lot-icon-btn" aria-label="Close parcel history" autofocus>${icon("M6 6l12 12M18 6 6 18")}</button>
+      </div>
+      <h2 id="lot-address">Study plot</h2>
+      <div id="lot-identification" class="lot-secondary"></div>
+    </header>
+    <div class="lot-scroll">
+      <div id="lot-message" role="status"></div>
+      <button type="button" id="lot-retry" class="lot-text-btn" hidden>Try loading this plot again</button>
+      <div id="lot-content" hidden>
+        <section class="lot-section lot-year-section" aria-labelledby="lot-year-heading">
+          <div class="lot-year-heading"><h3 id="lot-year-heading">Year</h3>
+            <span id="lot-year-value"></span>
+            <div class="lot-year-arrows">
+              <button type="button" class="lot-icon-btn" id="lot-previous" aria-label="Previous year">${icon("m14 6-6 6 6 6")}</button>
+              <button type="button" class="lot-icon-btn" id="lot-next" aria-label="Next year">${icon("m10 6 6 6-6 6")}</button>
+            </div>
+          </div>
+          <div id="lot-years" role="group" aria-label="Select an observation year"></div>
+        </section>
+        <figure id="lot-figure">
+          <div class="lot-image-tabs" id="lot-views"><button type="button" id="lot-color">Aerial + plot outline</button><button type="button" id="lot-exact">Model close-up</button></div>
+          <div class="lot-photo" id="lot-photo"></div>
+          <figcaption><a href="https://gis.cookcountyil.gov/imagery/rest/services" target="_blank" rel="noopener">Cook County GIS</a><span id="lot-image-source"></span></figcaption>
+        </figure>
+        <section class="lot-section lot-label" aria-labelledby="lot-model-title">
+          <h3 id="lot-model-title">Model classification</h3>
+          <div class="lot-state-title"><i id="lot-state-mark"></i><strong id="lot-state"></strong></div>
+          <p id="lot-description"></p>
+          <span id="lot-announcement" role="status" class="lot-sr-only"></span>
+        </section>
+        <section class="lot-section" aria-labelledby="lot-record-title">
+          <h3 id="lot-record-title">Administrative records</h3>
+          <dl id="lot-records"></dl>
+          <details id="lot-details" hidden><summary>View source records</summary><div id="lot-detail-body"></div></details>
+        </section>
+        <section class="lot-section lot-paper" aria-labelledby="lot-paper-heading">
+          <h3 id="lot-paper-heading">This plot in the paper</h3>
+          <p id="lot-treatment"></p>
+          <a href="paper/index.html#source-sample">How the study dates a conversion</a>
+        </section>
+      </div>
+    </div>`;
+  host.append(dialog);
+  byId("close").onclick = closeInspector;
+  byId("previous").onclick = () => selectYear(active.year - 1);
+  byId("next").onclick = () => selectYear(active.year + 1);
+  byId("color").onclick = () => { active.modelView=false; selectYear(active.year); };
+  byId("exact").onclick = () => { active.modelView=true; selectYear(active.year); };
+  byId("retry").onclick = () => loadEvidence(active);
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeInspector();
+  });
+  dialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    closeInspector();
+  });
+  byId("years").addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const shortcuts = {ArrowLeft: active.year - 1, ArrowRight: active.year + 1, Home: 2010, End: 2025};
+    if (!(event.key in shortcuts)) return;
+    event.preventDefault();
+    selectYear(shortcuts[event.key]);
+    byId("years").querySelector('[aria-pressed="true"]')?.focus();
+  });
+}
+
+export function openInspector(plotId, options = {}) {
+  setup();
+  const previousFocus = dialog.open ? active?.previousFocus : document.activeElement;
+  active = {id: plotId, options, previousFocus, year: 2025};
+  byId("address").textContent = "Study plot";
+  byId("identification").textContent = options.pin ? "Parcel " + options.pin : "";
+  dialog.querySelector(".lot-scroll").scrollTop = 0;
+  if (!dialog.open) dialog.showModal();
+  loadEvidence(active);
+}
+
+export function closeInspector() {
+  if (!dialog?.open) return;
+  const {options, previousFocus} = active;
+  active = null;
+  requestNumber += 1;
+  dialog.close();
+  byId("photo").replaceChildren();
+  if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({preventScroll: true});
+  options.onClose?.();
+}
+
+async function loadEvidence(selection) {
+  const token = ++requestNumber;
+  byId("retry").hidden = true;
+  byId("content").hidden = true;
+  byId("message").textContent = "Loading plot history…";
+  try {
+    const provider=selection.options.evidenceProvider ?? (await import("./evidence.js")).getParcelEvidence;
+    const data = await provider(selection.id);
+    if (requestNumber !== token) return;
+    if (!data?.years?.length) throw new Error("Missing history");
+    const years = new Map(data.years.map(row => [Number(row.year), row]));
+    Object.assign(selection, {data, years});
+    const pins = data.pins?.length ? data.pins : selection.options.pin ? [selection.options.pin] : [];
+    byId("address").textContent = data.address || "Study plot";
+    byId("identification").textContent = pins.length ? `Parcel ${pins.length === 1 ? "number" : "numbers"} · ${pins.join(", ")}` : `Study plot · ${selection.id}`;
+    byId("message").textContent = "";
+    byId("content").hidden = false;
+    byId("treatment").textContent = treatmentText(selection);
+    const buttons = [];
+    for (let year = 2010; year <= 2025; year++) {
+      const [label, , color] = states[years.get(year)?.state] || noState;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = year;
+      button.title = `${year} · ${label}`;
+      button.setAttribute("aria-label", button.title);
+      button.style.setProperty("--state-color", color);
+      button.disabled = !years.has(year);
+      button.onclick = () => selectYear(year);
+      buttons.push(button);
+    }
+    byId("years").replaceChildren(...buttons);
+    selectYear(years.has(selection.options.initialYear) ? selection.options.initialYear : 2025);
+  } catch {
+    if (requestNumber !== token) return;
+    byId("message").textContent = "This plot’s records could not be loaded.";
+    byId("retry").hidden = false;
+  }
+}
+
+function treatmentText({data, options}) {
+  if (!data.paperCohort) return "This plot falls outside the fixed 2010 sample used to estimate changes in shootings.";
+  const start = Number(options.conversionYear);
+  const group = Number(options.firstGroupYear);
+  if (options.treatedUnit || (start >= 2012 && start === group)) {
+    return `This plot helped set ${group || start} as its block group’s first year of housing construction on previously vacant land. The paper follows the group from that year.`;
+  }
+  const sentences = [];
+  if (start >= 2011) sentences.push(`The model dates the start of this plot’s vacancy-to-housing conversion to ${start}.`);
+  else sentences.push("The model records no confirmed vacancy-to-housing conversion on this plot during 2010–2025.");
+  if (group === 2011) sentences.push("Its block group had already converted a plot in 2011, the baseline year, and was excluded from the effect estimate.");
+  if (group >= 2012) sentences.push(`Another plot set ${group} as the first conversion year for this block group.`);
+  return sentences.join(" ");
+}
+
+function record(name, value) {
+  const term = document.createElement("dt");
+  const detail = document.createElement("dd");
+  term.textContent = name;
+  detail.textContent = value;
+  return [term, detail];
+}
+
+function selectYear(year) {
+  const row = active?.years?.get(year);
+  if (!row) return;
+  active.year = year;
+  const [state, description, color] = states[row.state] || noState;
+  byId("year-value").textContent = year;
+  byId("previous").disabled = !active.years.has(year - 1);
+  byId("next").disabled = !active.years.has(year + 1);
+  for (const button of byId("years").children) {
+    const selected = Number(button.textContent) === year;
+    button.setAttribute("aria-pressed", String(selected));
+    button.tabIndex = selected ? 0 : -1;
+  }
+  byId("state").textContent = state;
+  byId("state-mark").style.background = color;
+  byId("description").textContent = description;
+  byId("announcement").textContent = `${year}. Model classification: ${state}.`;
+  byId("record-title").textContent = `Administrative records · ${year}`;
+  const inventoryYear = [2010, 2013, 2015, 2020, 2023].includes(year);
+  const records = [
+    ...record("CMAP land use", row.cmap || (inventoryYear ? "No linked inventory record" : "No inventory this year")),
+    ...record("Assessor class", row.assessor || "No linked class"),
+    ...record("Building assessment", row.assessedBuildingValue == null ? "No linked assessment" : money.format(row.assessedBuildingValue)),
+  ];
+  if (row.buildingArea != null) records.push(...record("Largest building", `${number.format(row.buildingArea)} sq ft`));
+  if (row.geometryYear != null && row.geometryYear !== year) {
+    records.push(...record("Footprint used for imagery", `Reference outline from ${row.geometryYear}`));
+  }
+  records.push(...record("Permit categories used by model", row.permits || "No linked permit record"));
+  if (year === 2025 && active.data.ownership) records.push(...record("Ownership / tax status", active.data.ownership));
+  if (year === 2025 && active.data.certificate != null) {
+    records.push(...record("Forfeited tax certificate", active.data.certificate ? "Listed in December 2025" : "No linked listing in December 2025"));
+  }
+  byId("records").replaceChildren(...records);
+  const sourceRows=[];
+  for(const permit of row.permitRecords || []){
+    sourceRows.push([permit.source || "Building permit",[permit.date,permit.number,permit.type,permit.description].filter(Boolean).join(" · ")]);
+  }
+  for(const use of row.cmapRecords || []){
+    sourceRows.push(["CMAP land use",[use.code,use.name,typeof use.share==="number"?Math.round(100*use.share)+"% of plot":""].filter(Boolean).join(" · ")]);
+  }
+  for(const r of row.assessorRecords || [])sourceRows.push([r.source||"Assessor","Parcel "+r.pin+" · Class "+r.code]);
+  byId("details").hidden=!sourceRows.length;
+  const detailList=document.createElement("dl");
+  for(const [key,value] of sourceRows)detailList.append(...record(key,value));
+  byId("detail-body").replaceChildren(detailList);
+  byId("views").hidden=!row.modelImage;
+  const exact=Boolean(active.modelView && row.modelImage);
+  byId("color").setAttribute("aria-pressed",String(!exact));
+  byId("exact").setAttribute("aria-pressed",String(exact));
+  renderImage(exact?{...row,image:row.modelImage,outline:null,outlineImage:null,previewImage:null,preferLocalDetail:false,
+    imageAttribution:undefined,imageAttributionUrl:undefined,imageSource:row.modelImageSource || "Verified close-view model input · "+year}:row);
+  active.options.onYear?.(year);
+}
+
+function renderImage(row) {
+  const frame = byId("photo");
+  const caption = byId("image-source");
+  const fallback = document.createElement("div");
+  fallback.className = "lot-image-message";
+  fallback.setAttribute("role", "status");
+  frame.replaceChildren(fallback);
+  const attribution = caption.parentElement.querySelector("a");
+  function credit(text, name="Cook County GIS", url="https://gis.cookcountyil.gov/imagery/rest/services") {
+    attribution.textContent = name;
+    if (url) attribution.href = url;
+    else attribution.removeAttribute("href");
+    caption.textContent = [text, row.modelImage ? null : row.modelAvailabilityNote].filter(Boolean).map(note=>" · "+note).join("");
+  }
+  credit(row.imageSource,row.imageAttribution,row.imageAttributionUrl);
+  if (!row.image) {
+    fallback.textContent = `No aerial image linked for ${row.year}.`;
+    return;
+  }
+  const img = document.createElement("img");
+  img.alt = `Aerial photograph of ${active.data.address || "the selected plot"} in ${row.year}.`;
+  const stage = document.createElement("div");
+  stage.className = "lot-image-stage";
+  stage.hidden = true;
+  stage.append(img);
+  let outlineMissing = false;
+  const outline = row.outline ?? active.data.outline;
+  if (outline) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 256 256");
+    svg.setAttribute("aria-hidden", "true");
+    for (const name of ["shadow", "line"]) {
+      const path = document.createElementNS(svg.namespaceURI, "path");
+      path.setAttribute("d", outline);
+      path.setAttribute("class", "lot-outline-" + name);
+      svg.append(path);
+    }
+    stage.append(svg);
+  }
+  if (row.outlineImage) {
+    const overlay = document.createElement("img");
+    overlay.className = "lot-raster-outline";
+    overlay.alt = "";
+    overlay.setAttribute("aria-hidden","true");
+    overlay.src = row.outlineImage;
+    overlay.onerror = () => {
+      outlineMissing = true;
+      overlay.remove();
+      if (stage.isConnected) credit(row.imageSource.split(" · ").slice(0,2).join(" · ") + " · outline unavailable");
+    };
+    stage.append(overlay);
+  }
+  let displayedPreview = false;
+  let displayedFull = false;
+  let fullFailed = false;
+  function offerDetailUpgrade() {
+    if (!displayedPreview || (!fullFailed && !row.preferLocalDetail) || caption.querySelector("button")) return;
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "lot-text-btn";
+    retry.textContent = fullFailed ? "Retry full-resolution aerial" : "Load full-resolution aerial";
+    retry.onclick = () => { retry.remove(); fetchImage(); };
+    caption.append(" ", retry);
+  }
+  function fetchImage() {
+    fullFailed = false;
+    fallback.textContent = `Loading the ${row.year} aerial…`;
+    const full = new Image();
+    full.onload = () => {
+      if (!stage.isConnected) return;
+      displayedFull = true;
+      full.alt = img.alt;
+      img.replaceWith(full);
+      fallback.hidden = true;
+      stage.hidden = false;
+      credit(outlineMissing ? row.imageSource.split(" · ").slice(0,2).join(" · ")+" · outline unavailable" : row.imageSource,
+        row.imageAttribution,row.imageAttributionUrl);
+    };
+    full.onerror = () => {
+      if (!stage.isConnected) return;
+      fullFailed = true;
+      if (displayedPreview) { offerDetailUpgrade(); return; }
+      fallback.textContent = `The ${row.year} aerial could not be loaded. `;
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "lot-text-btn";
+      retry.textContent = "Retry image";
+      retry.onclick = fetchImage;
+      fallback.append(retry);
+    };
+    full.src = row.image;
+  }
+  frame.append(stage);
+  fallback.textContent = `Loading the ${row.year} aerial…`;
+  if (row.previewImage) row.previewImage().then(preview => {
+    if (!stage.isConnected || displayedFull) return;
+    if (!preview) { if (row.preferLocalDetail) fetchImage(); return; }
+    img.src = preview.src;
+    stage.hidden = false;
+    fallback.hidden = true;
+    displayedPreview = true;
+    credit(preview.source, preview.sourceName, preview.sourceUrl);
+    offerDetailUpgrade();
+  }).catch(() => { if (row.preferLocalDetail && stage.isConnected) fetchImage(); });
+  if (!row.preferLocalDetail || !row.previewImage) fetchImage();
+}

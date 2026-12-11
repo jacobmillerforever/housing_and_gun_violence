@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f5e9">
+  <meta name="application-name" content="Chicago, Lot by Lot">
+  <meta property="og:site_name" content="Chicago, Lot by Lot">
+  <meta name="description" content="Explore the history of Chicago’s residential lots. Compare neighborhoods, inspect the aerial evidence, and read Jacob Miller’s study of housing construction and shootings.">
+  <title>Chicago, Lot by Lot · Map explorer</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="site-nav.css">
+  <link rel="modulepreload" href="atlas.js">
+  <link rel="modulepreload" href="cartography.js">
+  <link rel="modulepreload" href="citywide-region.js">
+  <script>
+    const mapRoute=new URLSearchParams(location.search);
+    const areaKey=mapRoute.has("ward")?"wards":"groups";
+    const areaId=mapRoute.get(areaKey==="wards"?"ward":"group");
+    const openingArea=areaKey==="wards"?/^(?:[1-9]|[1-4]\d|50)$/.test(areaId):/^17\d{10}$/.test(areaId);
+    function preloadMapData(path){
+      const link=document.createElement("link");
+      link.rel="preload";link.as="fetch";link.crossOrigin="anonymous";link.href=path;
+      document.head.append(link);
+    }
+    if(openingArea){
+      preloadMapData("citywide/areas/"+areaKey+"/"+areaId+".json.gz");
+      preloadMapData("citywide/aerial/index.json");
+      const y=Number(mapRoute.get("year")||mapRoute.get("shootings"));
+      const year=Number.isInteger(y)&&y>=2010&&y<=2025?y:2025;
+      const first=areaKey==="wards"?year:2010+5*Math.floor((year-2010)/5);
+      const photo=document.createElement("link");
+      photo.rel="preload";photo.as="image";photo.href="citywide/aerial/first/"+areaKey+"/"+first+"/"+areaId+".webp";
+      document.head.append(photo);
+    }else{
+      preloadMapData(mapRoute.get("layer")==="wards"?"citywide/geography/wards.json.gz":"assets/chicago-groups.bin.gz");
+      const preview=document.createElement("link");
+      preview.rel="preload";preview.as="image";preview.fetchPriority="high";
+      preview.href=matchMedia("(min-width: 761px)").matches?"assets/chicago-initial-wide.webp":"assets/chicago-initial.webp";
+      document.head.append(preview);
+    }
+  </script>
+</head>
+<body>
+<a class="skip" href="#map">Skip to map</a>
+<!-- site-nav:start -->
+<header class="folio-mast" data-page="atlas">
+  <a class="folio-brand" href="./" aria-label="Chicago, Lot by Lot home">Chicago, Lot by Lot</a>
+  <nav class="folio-nav" aria-label="Site navigation">
+    <a href="paper/">Paper</a>
+    <a href="atlas.html" aria-current="page">Interactive map</a>
+    <a href="https://github.com/jacobmillerforever/housing_and_gun_violence" title="Private research repository. GitHub access required." aria-label="GitHub, private research repository">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<!-- site-nav:end -->
+<main class="workspace">
+  <aside id="sidebar" aria-label="Explorer controls">
+    <div class="mobile-grip" aria-hidden="true"></div>
+    <div class="side-intro">
+      <div class="kicker"><span class="time-line"></span>2010 <span class="range-dash">—</span> 2025</div>
+      <h1 id="areaTitle">Explore Chicago</h1>
+      <p id="areaIntro">Follow the city’s vacant residential land, from an entire neighborhood to a single plot.</p>
+      <button type="button" class="back-link" id="back" hidden><i data-icon="undo"></i>Chicago overview</button>
+    </div>
+    <section class="entry-card" id="entryCard"><button type="button" id="enterPilot">
+      <img src="assets/woodlawn-card.webp" width="82" height="74" alt="Woodlawn from the air">
+      <span><small>Featured area</small><strong>Woodlawn</strong><span>Open the block group aerial</span></span><i data-icon="inspect"></i>
+    </button></section>
+    <section class="side-section controls" aria-labelledby="layersTitle">
+      <h2 id="layersTitle"><i data-icon="layers"></i>Map layers</h2>
+      <div id="geographyControl"><label class="field-label" for="geography">Geography</label>
+      <div class="select-wrap"><i data-icon="grid"></i><select id="geography"><option value="groups">Census block groups</option><option value="wards">City wards</option></select><i data-icon="down"></i></div></div>
+      <fieldset id="metrics"><legend>Shade map by</legend>
+        <label><input type="radio" name="metric" value="vacant" checked><i data-icon="plot"></i><span>Vacant lots</span><span class="radio"></span></label>
+        <label><input type="radio" name="metric" value="converted"><i data-icon="house"></i><span>Housing on former lots</span><span class="radio"></span></label>
+        <label><input type="radio" name="metric" value="shootings"><i data-icon="pulse"></i><span>Shooting incidents</span><span class="radio"></span></label>
+      </fieldset>
+      <label class="study-filter" id="studyFilter"><input type="checkbox" id="treatedOnly">Only the paper’s treated groups</label>
+      <div id="shootingLayer" hidden>
+        <label class="plot-check shooting-toggle"><input type="checkbox" id="showShootings" checked aria-controls="shootingOptions"><span class="incident-swatch" aria-hidden="true"></span>Shooting incidents</label>
+        <div id="shootingOptions" hidden>
+          <button type="button" id="cumulativeShootings" aria-pressed="false" aria-label="Cumulative shootings since 2010"><span aria-hidden="true"></span>Cumulative since 2010</button>
+          <p id="shootingStatus" role="status"></p>
+          <button id="shootingRetry" type="button" class="text-link" hidden>Retry loading shootings</button>
+          <button id="shootingBreakdown" type="button" class="text-link" hidden>View incident records</button>
+        </div>
+      </div>
+      <div id="plotLayers" hidden><div class="section-title"><div class="field-label">Plot overlays</div><button type="button" class="text-link" id="togglePlots">Hide all</button></div><div id="plotFilters"></div><p id="ownerNote" hidden>Ownership and tax certificate categories are available for 2025.</p></div>
+    </section>
+    <section class="side-section snapshot">
+      <div class="section-title"><h2 id="snapshotTitle">Citywide snapshot</h2><span class="year-chip" id="snapshotYear">2025</span></div>
+      <div class="stats"><div><strong id="statVacant">30,058</strong><span>Vacant lots</span></div><div><strong id="statHousing">2,698</strong><span>Former lots now housing</span></div></div>
+      <button type="button" class="text-link" id="rank"><i data-icon="rank"></i>Compare wards</button>
+    </section>
+    <section class="side-section area-plots" id="plotListSection" hidden><h2>Inspect a plot</h2><label class="field-label" id="plotSelectLabel" for="plotSelect">All scored plots</label><select id="plotSelect"></select>
+      <button type="button" class="text-link" id="findWardPlot" hidden>Find a plot by address or parcel number</button>
+      <div id="examples"></div></section>
+    <button type="button" class="source-link" id="sources"><i data-icon="info"></i>About the data</button>
+  </aside>
+  <div class="map-pane"><section id="map" aria-label="Interactive map of Chicago" tabindex="0">
+    <canvas id="canvas" aria-label="Chicago land use map. Use the geography search to select an area by name or census ID."></canvas>
+    <picture id="initialCity" aria-hidden="true">
+      <source media="(min-width: 761px)">
+      <img fetchpriority="high" alt="">
+    </picture>
+    <script>
+      const initialCity=document.getElementById("initialCity");
+      if(openingArea)initialCity.hidden=true;
+      else{
+        initialCity.querySelector("source").srcset="assets/chicago-initial-wide.webp";
+        initialCity.querySelector("img").src="assets/chicago-initial.webp";
+      }
+    </script>
+    <div class="map-top">
+      <div class="search"><i data-icon="search"></i><input id="search" type="search" autocomplete="off" placeholder="Find a ward or block group" aria-label="Find a ward or block group" aria-controls="results" aria-expanded="false" role="combobox"><span class="keycap" aria-hidden="true">/</span><div id="results" role="listbox" hidden></div></div>
+      <div class="basemaps" aria-label="Map view"><button type="button" id="street" aria-pressed="true"><i data-icon="map"></i>City map</button><button type="button" id="aerial" aria-pressed="false"><i data-icon="satellite"></i>Aerial view</button></div>
+    </div>
+    <div class="map-controls"><div class="north" aria-hidden="true">N<svg viewBox="0 0 16 22" width="14" height="20"><path fill="#374d47" d="M8 1 14 20 8 16Z"/><path fill="#abbcb2" d="M8 1 2 20 8 16Z"/></svg></div><div class="zoom"><button id="plus" type="button" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button><button id="minus" type="button" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button></div><button class="fit" id="reset" type="button" title="Fit map to area" aria-label="Fit map to area"><i data-icon="fit"></i></button></div>
+    <button id="pilotPin" type="button" title="Open the Woodlawn block group aerial" hidden><span class="pin-circle"><i data-icon="loc"></i></span><span class="pin-label">Woodlawn</span></button>
+    <div id="hover" hidden></div>
+    <div class="map-bottom"><div class="legend" id="legend" aria-live="polite"></div><div class="read-map"><span id="scale"><b></b><em></em></span><span id="attribution">U.S. Census Bureau · City of Chicago</span></div></div>
+    <div id="mapMessage" role="status" hidden></div>
+  </section>
+  <section id="aerialTimeline" aria-label="Aerial timeline" hidden>
+    <div class="timeline-title"><label for="aerialYear">Aerial year</label><output id="yearValue" for="aerialYear">2025</output></div>
+    <div class="timeline-slider">
+      <div class="timeline-track"><button type="button" id="previousAerial" aria-label="Previous aerial year">−</button><input type="range" id="aerialYear" min="2010" max="2025" step="1" value="2025"><button type="button" id="nextAerial" aria-label="Next aerial year">+</button></div>
+      <div class="timeline-ends" aria-hidden="true"><span>2010</span><span>2025</span></div>
+    </div>
+    <span id="yearLoad" role="status" hidden></span>
+  </section></div>
+</main>
+<div id="inspector" hidden></div>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="icon-btn" type="button" id="closeDialog" aria-label="Close dialog"><i data-icon="close"></i></button></div><div id="dialogBody"></div></dialog>
+<script type="module" src="atlas.js"></script>
+</body></html>

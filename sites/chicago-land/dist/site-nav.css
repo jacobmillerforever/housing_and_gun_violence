@@ -1,0 +1,99 @@
+:root {
+  --folio-paper: #f8f5e9;
+  --folio-ink: #172c25;
+  --folio-forest: #2e553d;
+  --folio-rule: #a3ac98;
+  --folio-serif: "Baskervville", Georgia, "Times New Roman", serif;
+  --folio-mast-height: 64px;
+}
+
+.folio-mast {
+  box-sizing: border-box;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 clamp(1rem, 4vw, 3rem);
+  min-height: var(--folio-mast-height);
+  padding-inline: clamp(1.1rem, 3vw, 3.5rem);
+  border-bottom: 1px solid var(--folio-rule);
+  color: var(--folio-ink);
+  background: var(--folio-paper);
+  font-family: var(--folio-serif);
+}
+
+.folio-mast a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.folio-mast .folio-brand {
+  white-space: nowrap;
+  font: 400 clamp(1.45rem, 2.35vw, 2rem)/1.1 var(--folio-serif);
+  letter-spacing: -.055em;
+}
+
+.folio-mast .folio-nav {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  gap: clamp(1rem, 2.5vw, 2.2rem);
+}
+
+.folio-nav a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: .24em;
+  min-height: 44px;
+  padding-top: 3px;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  font: 600 1rem/1.2 var(--folio-serif);
+}
+
+.folio-nav a[aria-current="page"],
+.folio-nav a:hover {
+  color: var(--folio-forest);
+  border-bottom-color: var(--folio-forest);
+}
+
+.folio-nav span[aria-hidden] { font: .8em/1 Arial, sans-serif; }
+.folio-mast a:focus-visible { outline: 2px solid var(--folio-forest); outline-offset: 3px; }
+
+html:has(.folio-mast[data-page="paper"]) {
+  scroll-padding-top: calc(var(--folio-mast-height) + 1rem);
+}
+
+body:has(.folio-mast[data-page="paper"]) {
+  background-color: #fdfcf6;
+  color: var(--folio-ink);
+}
+
+.folio-mast[data-page="paper"] ~ #quarto-content h1,
+.folio-mast[data-page="paper"] ~ #quarto-content h2,
+.folio-mast[data-page="paper"] ~ #quarto-content h3 {
+  font-family: var(--folio-serif);
+  color: var(--folio-ink);
+}
+
+.folio-mast[data-page="paper"] ~ #quarto-content #quarto-margin-sidebar {
+  top: calc(var(--folio-mast-height) + 1rem);
+  max-height: calc(100vh - var(--folio-mast-height) - 2rem);
+  overflow-y: auto;
+}
+
+@media (max-width: 570px) {
+  :root { --folio-mast-height: 84px; }
+  .folio-mast { align-content: center; padding-top: 9px; }
+  .folio-mast .folio-brand { flex-basis: 100%; }
+  .folio-mast .folio-nav { gap: 1.45rem; }
+  .folio-nav a { font-size: .925rem; }
+}
+
+@media print {
+  .folio-mast { display: none; }
+}

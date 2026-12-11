@@ -1,0 +1,24 @@
+{
+  "hosting": {
+    "public": ".firebase-citywide/dist",
+    "predeploy": ["python stage_citywide.py"],
+    "rewrites": [
+      {"source": "/citywide/**", "run": {"serviceId": "lotbylot-evidence", "region": "us-central1"}},
+      {"source": "/v1/plots/**", "run": {"serviceId": "lotbylot-evidence", "region": "us-central1"}}
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}
+        ]
+      },
+      {
+        "source": "**/*.@(webp|jpg|jpeg|png|svg)",
+        "headers": [
+          {"key": "Cache-Control", "value": "public, max-age=86400"}
+        ]
+      }
+    ]
+  }
+}

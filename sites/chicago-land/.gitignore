@@ -1,0 +1,16 @@
+# Local hosting state and generated release copies
+/.firebase/
+/.firebase-release/
+/.firebase-citywide/
+/.openai/
+
+# dist contains the maintained browser entry points alongside generated data.
+/dist/citywide/
+/dist/data/
+/dist/evidence/
+/dist/paper/
+/dist/pilot/
+/dist/ward27/*
+!/dist/ward27/media/
+/dist/ward27/media/*
+!/dist/ward27/media/ward-2025-preview.webp
