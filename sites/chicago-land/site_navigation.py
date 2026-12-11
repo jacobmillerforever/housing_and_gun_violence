@@ -1,0 +1,53 @@
+"""Render the shared website navigation as ordinary HTML links."""
+
+from html import escape
+from pathlib import Path
+
+
+DIST = Path(__file__).resolve().parent / "dist"
+REPOSITORY = "https://github.com/jacobmillerforever/housing_and_gun_violence"
+# Set this to the website-relative deck URL when the slides are ready to share.
+SLIDES_URL = None
+START = "<!-- site-nav:start -->"
+END = "<!-- site-nav:end -->"
+
+
+def navigation(page, prefix=""):
+    links = [("paper", "Paper", "paper/"), ("atlas", "Interactive map", "atlas.html")]
+    if SLIDES_URL:
+        links.append(("slides", "Slides", SLIDES_URL))
+
+    anchors = []
+    for key, label, url in links:
+        current = ' aria-current="page"' if page == key else ""
+        anchors.append(f'<a href="{escape(prefix + url, quote=True)}"{current}>{label}</a>')
+    anchors.append(f'<a href="{REPOSITORY}" title="Private research repository. GitHub access required." '
+                   'aria-label="GitHub, private research repository">GitHub <span aria-hidden="true">↗</span></a>')
+    home_current = ' aria-current="page"' if page == "home" else ""
+    return "\n".join([
+        START,
+        f'<header class="folio-mast" data-page="{page}">',
+        f'  <a class="folio-brand" href="{prefix or "./"}" aria-label="Chicago, Lot by Lot home"{home_current}>Chicago, Lot by Lot</a>',
+        '  <nav class="folio-nav" aria-label="Site navigation">',
+        *("    " + anchor for anchor in anchors),
+        '  </nav>',
+        '</header>',
+        END,
+    ])
+
+
+def update_header(path, page, prefix=""):
+    source = path.read_text(encoding="utf-8")
+    if source.count(START) != 1 or source.count(END) != 1:
+        raise ValueError(f"Missing unique site-navigation markers in {path}")
+    before, marked = source.split(START)
+    _, after = marked.split(END)
+    result = before + navigation(page, prefix) + after
+    if result != source:
+        path.write_text(result, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    update_header(DIST / "index.html", "home")
+    update_header(DIST / "atlas.html", "atlas")
+    update_header(DIST / "paper" / "index.html", "paper", "../")

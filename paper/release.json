@@ -12,10 +12,10 @@
     "Recent lower minus upper -0.24754, analytical SE 0.25659, 95% CI [-0.750, +0.255]."
   ],
   "files": {
-    "Data guide.html": "2285edceae899a7acf753f32be3da75ea3802f7b107b179660660f25fb27225b",
+    "Data guide.html": "c01725c33790c8fd059b34f47a4c63f108538976fae1204147d030f0e863519c",
     "Paper.pdf": "43ca757c9a7fe0a0421bb5bee314c268ef7591d8d35459aeadc99f1c76d0c624",
     "Replication.ipynb": "52287f63283492ea2c32800d68f04595a1a03a9f2acf919b5cf7e81873876266",
-    "Start here.html": "9eeac00bd8edb6488e42be05f351896ab77e91445cd8d07cdc8e99dba9712a95",
+    "Start here.html": "8617818cf26615ad68adf9aefa2b5512c423d2b5789b0f10a4e391a3ac084436",
     "data/aerials/10634-s-throop-ave-2021.png": "2dd963eb24d61d7db2e68ed6a055d797195f70584984be52c2f458811d1d06b2",
     "data/aerials/1336-n-hamlin-ave-2019.png": "9cc3210269685c97ce7507b7c7511db71bc2614b5b49ae9c23db93c01a922d37",
     "data/aerials/1336-n-hamlin-ave-2020.png": "b503950ad0b442714812bc7c8c51e697e3f25b9fce7d513ed5dd3468b709067f",
@@ -65,6 +65,8 @@
     "data/wilcox_demolition_permits.csv": "ba2e6828b8d31db3e02bfdd4ee7e854aa5d0bd67b512e6896fc3747db8ca91b0",
     "data/wilcox_plots.csv": "03f8a4dfe728faff62f932b1f93ad5f5af2dfe51850a7abd953a4597b1342d52",
     "requirements.txt": "800264a985da0cb2d560f44fb0acbe3d3d7fd52e0c07851fa3e518401d00c9ad",
-    "citywide.py": "796c43988fa9381de10f3330ac20a20f864515f91bc1a686afb8a1cf327fd124"
+    "citywide.py": "796c43988fa9381de10f3330ac20a20f864515f91bc1a686afb8a1cf327fd124",
+    "Switcher plots.html": "5673fa6a1499d1c430dda7fd9c42a6fac2b1cc21a0c68f47124cb98b2be98496",
+    "data/switcher_locations.csv": "cda8900c52df4b9981e9693f31e6e19e3c7f6a333c35aea105043e0f05b0e843"
   }
 }

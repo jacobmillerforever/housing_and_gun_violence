@@ -1,0 +1,23 @@
+#dialogBody .shooting-case {
+  border-top: 1px solid var(--line);
+  padding: .65rem 0;
+}
+#dialogBody .shooting-case h3 { margin: 0; }
+#dialogBody .shooting-case p { margin: .22rem 0 .5rem; }
+.shooting-case dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.4rem;
+  margin: 0;
+}
+.shooting-case dl div {
+  display: flex;
+  align-items: baseline;
+  gap: .4rem;
+}
+.shooting-case dt { font-size: .88rem; }
+.shooting-case dd {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}

@@ -82,12 +82,14 @@ def stratified_errors(truth, pred):
 
 def all_metrics(frame, truth, pred):
     result = base.metrics(frame, truth, pred)
-    # "historical" retains its prior meaning for comparisons (exclude both intentionally selected reviews).
+    # The historical diagnostics retain their original cohorts.
     roster = frame.iloc[::16]
     mask_class = roster.in_class390_review.to_numpy(dtype=bool)
-    hist = ~mask_class & ~roster.in_conversion_review.to_numpy(dtype=bool)
+    switchers = roster.cohort.eq("switcher_reviewer").to_numpy(dtype=bool)
+    hist = ~mask_class & ~roster.in_conversion_review.to_numpy(dtype=bool) & ~switchers
     sets = {"all": np.ones(len(roster), dtype=bool), "historical":hist, "class390_review":mask_class,
-            "prior_release": ~mask_class, "conversion_review":roster.in_conversion_review.to_numpy(dtype=bool)}
+            "prior_release": ~mask_class & ~switchers, "conversion_review":roster.in_conversion_review.to_numpy(dtype=bool),
+            "switcher_reviewer":switchers}
     for name, mask in sets.items():
         if not mask.any():
             result.pop(name, None)
@@ -215,10 +217,14 @@ def evaluate(frame, labels, models, params):
     base.log("Held-out evaluation complete",test["all"]["accuracy"],test["class390_review"]["accuracy"])
 
 
+def requires_tensor_features(roster):
+    return roster.in_conversion_review | roster.in_class390_review | roster.cohort.eq("switcher_reviewer")
+
+
 def prepare_frame(roster, encoder, hidden, device):
     columns, _ = metadata()
     old = pd.read_parquet(base.LEGACY, columns=["plot_id",*columns])
-    fresh = roster[roster.in_conversion_review | roster.in_class390_review].copy()
+    fresh = roster[requires_tensor_features(roster)].copy()
     parts = [old[~old.plot_id.isin(fresh.plot_id)]]
     for i, group in fresh.groupby(fresh.plot_id.map(base.shard_id)):
         parts.extend(base.encode_part(i,group.plot_id.tolist(),encoder,hidden,device))
