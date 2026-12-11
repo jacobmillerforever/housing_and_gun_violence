@@ -1,12 +1,7 @@
 ---
 title: "Residential Construction on Vacant Land and Shooting Incidents in Chicago"
-author:
-  - name: Jacob Miller
-    affiliations:
-      - name: "Department of Economics, University of Illinois Chicago"
 thesis:
   year: 2026
-subtitle: "Master’s Thesis, {{< meta thesis.year >}}"
 lang: en
 # Quarto's bundled citation style is Chicago author–date.
 bibliography: references.bib
@@ -15,6 +10,7 @@ crossref:
   title-delim: "."
 format:
   html:
+    author: Jacob Miller
     filters: [quarto, _plain-figure-refs.lua]
     toc: true
     toc-depth: 2
@@ -56,6 +52,11 @@ format:
         .study-map { display: block; width: 100%; max-width: 660px; aspect-ratio: 6.6 / 7.4; margin: auto; }
         </style>
   typst:
+    author:
+      - name: Jacob Miller
+        affiliations:
+          - name: "Department of Economics, University of Illinois Chicago"
+    subtitle: "Master’s Thesis, {{< meta thesis.year >}}"
     papersize: us-letter
     fontsize: 11pt
     mainfont: New Computer Modern
