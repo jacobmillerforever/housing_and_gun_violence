@@ -104,8 +104,6 @@ function setup() {
         </section>
       </div>
     </div>`;
-  // A modal makes the page behind it inert. Keep the site links reachable inside it.
-  dialog.prepend(document.querySelector(".folio-mast").cloneNode(true));
   host.append(dialog);
   byId("close").onclick = closeInspector;
   byId("prev-parcel").onclick = () => active.options.review.move(-1);
@@ -126,6 +124,12 @@ function setup() {
     event.preventDefault();
     closeInspector();
   });
+  dialog.addEventListener("keydown", event => {
+    if (event.key === "Escape" && active?.options.review && !event.defaultPrevented) {
+      event.preventDefault();
+      closeInspector();
+    }
+  });
   byId("years").addEventListener("keydown", event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const shortcuts = {ArrowLeft: active.year - 1, ArrowRight: active.year + 1, Home: 2010, End: 2025};
@@ -136,14 +140,17 @@ function setup() {
   });
 }
 
-function reviewControls(review) {
-  dialog.classList.toggle("lot-review", Boolean(review));
-  const mast = dialog.querySelector(".folio-mast");
-  mast.dataset.page = review ? "review" : "atlas";
+function setNavigation(page) {
+  const mast = document.querySelector("body > .folio-mast");
+  mast.dataset.page = page;
   for (const link of mast.querySelectorAll("[data-section]")) {
-    if (link.dataset.section === mast.dataset.page) link.setAttribute("aria-current", "page");
+    if (link.dataset.section === page) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
+}
+
+function reviewControls(review) {
+  dialog.classList.toggle("lot-review", Boolean(review));
   byId("heading").textContent = review ? "Switcher parcel review" : "Parcel history";
   byId("close").setAttribute("aria-label", review ? "Close review and view the block group" : "Close parcel history");
   byId("close").title = review ? "View this block group on the map" : "Close parcel history";
@@ -188,11 +195,19 @@ export function openInspector(plotId, options = {}) {
   byId("figure").querySelectorAll("[data-owner-editor]").forEach(element => element.remove());
   dialog.classList.remove("lot-owner");
   reviewControls(options.review);
+  setNavigation(options.review ? "review" : "atlas");
   document.title = options.review ? "After Infill · Parcel review" : mapTitle;
   byId("address").textContent = options.address || "Study plot";
   byId("identification").textContent = options.review?.plot.pins?.length ? "PIN · " + options.review.plot.pins.join(", ") : options.pin ? "Parcel " + options.pin : "";
   dialog.querySelector(".lot-scroll").scrollTop = 0;
-  if (!dialog.open) dialog.showModal();
+  // The full-page review uses the site's main navigation. A single parcel
+  // opens as a modal over the map and keeps keyboard focus in the popup.
+  const modal = !options.review;
+  if (dialog.open && dialog.matches(":modal") !== modal) dialog.close();
+  if (!dialog.open) {
+    if (modal) dialog.showModal();
+    else dialog.show();
+  }
   loadEvidence(active);
 }
 
@@ -202,6 +217,7 @@ export function closeInspector() {
   active = null;
   requestNumber += 1;
   dialog.close();
+  setNavigation("atlas");
   document.title = mapTitle;
   clearPhotos();
   if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({preventScroll: true});
