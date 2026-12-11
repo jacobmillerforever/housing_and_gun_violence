@@ -1,10 +1,8 @@
 :root {
-  --folio-paper: #f8f5e9;
-  --folio-ink: #172c25;
-  --folio-forest: #2e553d;
-  --folio-rule: #a3ac98;
-  --folio-serif: "Baskervville", Georgia, "Times New Roman", serif;
-  --folio-mast-height: 64px;
+  --folio-sans: Inter, "Segoe UI", Arial, sans-serif;
+  --folio-mono: "IBM Plex Mono", Consolas, monospace;
+  --folio-ink: #1b2e43;
+  --folio-mast-height: 52px;
 }
 
 .folio-mast {
@@ -19,10 +17,9 @@
   gap: 0 clamp(1rem, 4vw, 3rem);
   min-height: var(--folio-mast-height);
   padding-inline: clamp(1.1rem, 3vw, 3.5rem);
-  border-bottom: 1px solid var(--folio-rule);
-  color: var(--folio-ink);
-  background: var(--folio-paper);
-  font-family: var(--folio-serif);
+  color: white;
+  background: #172d40;
+  font-family: var(--folio-sans);
 }
 
 .folio-mast a {
@@ -32,8 +29,8 @@
 
 .folio-mast .folio-brand {
   white-space: nowrap;
-  font: 400 clamp(1.45rem, 2.35vw, 2rem)/1.1 var(--folio-serif);
-  letter-spacing: -.055em;
+  font: 650 1.23rem/1.2 var(--folio-sans);
+  letter-spacing: -.025em;
 }
 
 .folio-mast .folio-nav {
@@ -52,31 +49,31 @@
   padding-top: 3px;
   border-bottom: 3px solid transparent;
   white-space: nowrap;
-  font: 600 1rem/1.2 var(--folio-serif);
+  font: 550 .9rem/1.2 var(--folio-sans);
 }
 
 .folio-nav a[aria-current="page"],
 .folio-nav a:hover {
-  color: var(--folio-forest);
-  border-bottom-color: var(--folio-forest);
+  color: white;
+  border-bottom-color: #7bd4d2;
 }
 
 .folio-nav span[aria-hidden] { font: .8em/1 Arial, sans-serif; }
-.folio-mast a:focus-visible { outline: 2px solid var(--folio-forest); outline-offset: 3px; }
+.folio-mast a:focus-visible { outline: 2px solid #7bd4d2; outline-offset: -2px; }
 
 html:has(.folio-mast[data-page="paper"]) {
   scroll-padding-top: calc(var(--folio-mast-height) + 1rem);
 }
 
 body:has(.folio-mast[data-page="paper"]) {
-  background-color: #fdfcf6;
+  background-color: white;
   color: var(--folio-ink);
 }
 
 .folio-mast[data-page="paper"] ~ #quarto-content h1,
 .folio-mast[data-page="paper"] ~ #quarto-content h2,
 .folio-mast[data-page="paper"] ~ #quarto-content h3 {
-  font-family: var(--folio-serif);
+  font-family: var(--folio-sans);
   color: var(--folio-ink);
 }
 

@@ -4,6 +4,8 @@ The landing page introduces the study and links to the paper, interactive map an
 
 The geographic release includes the Chicago portions of 2,313 Census block groups and all 50 wards. The paper follows 2,167 block groups and a fixed cohort of 488,506 plots. Each of the 498,820 scored plots has a read-only history, including supplemental plots outside that cohort. Ownership and forfeited tax certificates describe the 2025 snapshot. CMAP observations retain their inventory year. Plot histories distinguish dated parcel outlines from reference outlines.
 
+The landing page’s **Review vacant-to-housing plots** link opens the 858 plots that set treatment timing in 621 block groups. Readers can move between parcel histories or choose a cohort. The full list includes all 2,729 distinct conversions. The [replication directory](../../paper/replication/Switcher%20plots.html) lists their PINs, addresses, and neighborhoods. Run `python paper/build_switcher_index.py` from the repository root to regenerate both the directory and the review roster from the replication data.
+
 ## Start from a clean checkout
 
 Git contains the landing page, atlas interface, styles, navigation, small display images, build and validation scripts, Firebase configuration, and source for the read-only Cloud Run service. The authored browser files live directly in `dist/`. The rendered study and its figures come from the repository's `paper/` directory. To review the home page and HTML paper locally, run the following from the repository root with Python 3.12.

@@ -564,6 +564,32 @@ $("previousAerial").onclick=()=>queueYear(Math.max(2010,Number($("aerialYear").v
 $("nextAerial").onclick=()=>queueYear(Math.min(2025,Number($("aerialYear").value)+1));
 $("shootingRetry").onclick=syncShootings;$("shootingBreakdown").onclick=shootingBreakdown;
 overlayControls();
+async function reviewRoute(params,ticket){
+  alertMap("Loading switcher parcels…");
+  const [review,inspector]=await Promise.all([
+    import("./switcher-review.js"),import("./inspector.js"),loadInspectorStyles()
+  ]);
+  if(ticket!==generation)return true;
+  inspectorModule=inspector;
+  return review.openSwitcherReview(params,{
+    current:()=>ticket===generation,
+    evidence:cityEvidence,
+    present:(id,options)=>{
+      inspectorOpen=true;
+      alertMap();
+      inspector.openInspector(id,options);
+    },
+    leave:(group,year)=>{
+      inspectorOpen=false;
+      const url=new URL(location.href);
+      for(const key of ["review","plot","scope","cohort"])url.searchParams.delete(key);
+      url.searchParams.set("group",group);
+      url.searchParams.set("year",year);
+      history.replaceState({},"",url);
+      route();
+    }
+  });
+}
 async function route(){
   const ticket=++generation;
   const params=new URLSearchParams(location.search);closeInspector();
@@ -572,6 +598,13 @@ async function route(){
   cumulativeShootings=params.get("cumulative")==="1";
   const rawYear=Number(params.get("year")||period),year=Number.isInteger(rawYear)&&rawYear>=2010&&rawYear<=2025?rawYear:2025;
   try{
+    if(params.get("review")==="switchers"){
+      if(await reviewRoute(params,ticket)||ticket!==generation)return;
+      // A normal parcel link may have inherited the review query string.
+      const url=new URL(location.href);
+      for(const key of ["review","scope","cohort"])url.searchParams.delete(key);
+      history.replaceState({},"",url);
+    }
     const key=params.has("ward")?"wards":params.has("group")?"groups":null;
     if(key){
       const id=params.get(key==="wards"?"ward":"group");

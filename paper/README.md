@@ -4,7 +4,7 @@
 
 How did shootings change after housing construction began on previously vacant land? Across 621 Chicago census block groups with a first conversion, the estimated difference was **−0.128 shooting incidents per block group per year** during follow-up (95% CI −0.242 to −0.015). The study follows a fixed cohort of 488,506 residential plots from 2010 through 2025.
 
-**[Read the paper (PDF)](replication/Paper.pdf)** · [HTML manuscript](paper.html) · [Browse the calculations by figure and table](replication/Start%20here.html) · [Data guide](replication/Data%20guide.html)
+**[Read the paper (PDF)](replication/Paper.pdf)** · [HTML manuscript](paper.html) · [Browse the calculations by figure and table](replication/Start%20here.html) · [Data guide](replication/Data%20guide.html) · [Review vacant-to-housing switches by cohort](replication/Switcher%20plots.html)
 
 ## Reproduce the published paper
 
@@ -18,9 +18,11 @@ python paper/reproduce.py check
 python paper/reproduce.py run
 ```
 
-`check` uses the Python standard library to compare all 54 packet files with the [release manifest](release.json). `run` executes all 61 code cells and saves a fresh notebook to `paper/build/Replication.ipynb`. It checks the estimates, standard errors, and intervals for the citywide analysis, the within-quartile pooled analysis, and the lower-minus-upper difference among recent switchers. The headline uses **5,207 treated block-group years**. To step through the analysis interactively, open `paper/replication/Replication.ipynb` in JupyterLab with the same Python environment.
+`check` uses the Python standard library to compare all 56 packet files with the [release manifest](release.json). `run` executes all 61 code cells and saves a fresh notebook to `paper/build/Replication.ipynb`. It checks the estimates, standard errors, and intervals for the citywide analysis, the within-quartile pooled analysis, and the lower-minus-upper difference among recent switchers. The headline uses **5,207 treated block-group years**. To step through the analysis interactively, open `paper/replication/Replication.ipynb` in JupyterLab with the same Python environment.
 
-To build the standalone submission ZIP from these 54 files, run `python scripts/package_release.py paper`. The command verifies each file against the manifest and writes `output/Chicago housing replication.zip`. Extract the ZIP and open **Start here.html** inside the **Chicago housing replication** folder.
+To build the standalone submission ZIP from these 56 files, run `python scripts/package_release.py paper`. The command verifies each file against the manifest and writes `output/Chicago housing replication.zip`. Extract the ZIP and open **Start here.html** inside the **Chicago housing replication** folder.
+
+The parcel directory opens each switching plot in the online atlas at its first construction year. It distinguishes plots that set treatment timing from subsequent conversions and the 2011 baseline groups. Run `python paper/build_switcher_index.py` to regenerate the directory and the website review roster from the packaged histories, geography, matched PINs and property addresses.
 
 The replication tables retain the three source-specific owner classifications, deed dates, parcel links and agency seller codes. The CHA flag comes from the exemption-roll name. To rebuild the three tables from the original name-bearing study extracts, run `python paper/prepare_ownership.py ORIGINAL_EXTRACT_DIR OUTPUT_DIR`. Use a separate output directory. The [preparation code](prepare_ownership.py) includes the original name-matching rules.
 

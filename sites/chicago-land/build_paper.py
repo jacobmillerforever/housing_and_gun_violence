@@ -61,6 +61,15 @@ def build():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
 
+    roster = Path("replication/Switcher plots.html")
+    (DEST / roster.parent).mkdir(parents=True, exist_ok=True)
+    # The downloadable directory links to the public domain. Its web copy
+    # should open parcel histories on the same host, including a local preview.
+    directory = (SOURCE / roster).read_text(encoding="utf-8")
+    (DEST / roster).write_bytes(directory.replace(
+        'href="https://chicagolotbylot.com/atlas.html?', 'href="../../atlas.html?'
+    ).encode("utf-8"))
+
     # Reuse the figure's published filename so its image and lightbox share one request.
     images = {}
     for folder in ("exhibits", "data_construction_assets"):

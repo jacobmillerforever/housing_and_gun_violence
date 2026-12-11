@@ -16,6 +16,7 @@
   <link rel="modulepreload" href="citywide-region.js">
   <script>
     const mapRoute=new URLSearchParams(location.search);
+    const reviewingSwitchers=mapRoute.get("review")==="switchers";
     const areaKey=mapRoute.has("ward")?"wards":"groups";
     const areaId=mapRoute.get(areaKey==="wards"?"ward":"group");
     const openingArea=areaKey==="wards"?/^(?:[1-9]|[1-4]\d|50)$/.test(areaId):/^17\d{10}$/.test(areaId);
@@ -24,7 +25,9 @@
       link.rel="preload";link.as="fetch";link.crossOrigin="anonymous";link.href=path;
       document.head.append(link);
     }
-    if(openingArea){
+    if(reviewingSwitchers){
+      preloadMapData("assets/switchers.json");
+    }else if(openingArea){
       preloadMapData("citywide/areas/"+areaKey+"/"+areaId+".json.gz");
       preloadMapData("citywide/aerial/index.json");
       const y=Number(mapRoute.get("year")||mapRoute.get("shootings"));
@@ -61,6 +64,7 @@
       <div class="kicker"><span class="time-line"></span>2010 <span class="range-dash">—</span> 2025</div>
       <h1 id="areaTitle">Explore Chicago</h1>
       <p id="areaIntro">Follow the city’s vacant residential land, from an entire neighborhood to a single plot.</p>
+      <p class="review-link"><a class="text-link" href="atlas.html?review=switchers">Review vacant-to-housing plots</a></p>
       <button type="button" class="text-link" id="retryNeighbors" hidden>Retry loading neighboring boundaries</button>
       <button type="button" class="back-link" id="back" hidden><i data-icon="undo"></i>Chicago overview</button>
     </div>
@@ -103,7 +107,7 @@
     </picture>
     <script>
       const initialCity=document.getElementById("initialCity");
-      if(openingArea)initialCity.hidden=true;
+      if(openingArea||reviewingSwitchers)initialCity.hidden=true;
       else{
         initialCity.querySelector("source").srcset="assets/chicago-initial-wide.webp";
         initialCity.querySelector("img").src="assets/chicago-initial.webp";

@@ -32,11 +32,22 @@ function setup() {
   dialog.setAttribute("aria-labelledby", "lot-address");
   dialog.innerHTML = `
     <header class="lot-header">
-      <div class="lot-header-line"><span>Parcel history</span>
-        <button type="button" id="lot-close" class="lot-icon-btn" aria-label="Close parcel history" autofocus>${icon("M6 6l12 12M18 6 6 18")}</button>
+      <div class="lot-header-line"><span id="lot-heading">Parcel history</span>
+        <button type="button" id="lot-close" class="lot-icon-btn" aria-label="Close parcel history" autofocus><span id="lot-review-map" hidden>View block group</span>${icon("M6 6l12 12M18 6 6 18")}</button>
       </div>
+      <nav id="lot-review-controls" aria-label="Review switcher parcels" hidden>
+        <label>Plots<select id="lot-review-scope"><option value="first">First conversions in treated groups</option><option value="all">All vacant-to-housing plots</option></select></label>
+        <label>Cohort<select id="lot-review-cohort"></select></label>
+        <div class="lot-review-paging">
+          <button type="button" id="lot-prev-parcel">Previous parcel</button>
+          <button type="button" id="lot-next-parcel">Next parcel</button>
+          <span id="lot-review-position" role="status"></span>
+        </div>
+        <a class="lot-review-directory" href="paper/replication/Switcher%20plots.html">Plot list by cohort</a>
+      </nav>
       <h2 id="lot-address">Study plot</h2>
       <div id="lot-identification" class="lot-secondary"></div>
+      <div id="lot-review-dates" class="lot-secondary" hidden></div>
     </header>
     <div class="lot-scroll">
       <div id="lot-message" role="status"></div>
@@ -77,6 +88,10 @@ function setup() {
     </div>`;
   host.append(dialog);
   byId("close").onclick = closeInspector;
+  byId("prev-parcel").onclick = () => active.options.review.move(-1);
+  byId("next-parcel").onclick = () => active.options.review.move(1);
+  byId("review-scope").onchange = event => active.options.review.setScope(event.target.value);
+  byId("review-cohort").onchange = event => active.options.review.setCohort(Number(event.target.value));
   byId("previous").onclick = () => selectYear(active.year - 1);
   byId("next").onclick = () => selectYear(active.year + 1);
   byId("color").onclick = () => { active.modelView=false; selectYear(active.year); };
@@ -101,12 +116,46 @@ function setup() {
   });
 }
 
+function reviewControls(review) {
+  dialog.classList.toggle("lot-review", Boolean(review));
+  byId("heading").textContent = review ? "Switcher parcel review" : "Parcel history";
+  byId("close").setAttribute("aria-label", review ? "Close review and view the block group" : "Close parcel history");
+  byId("close").title = review ? "View this block group on the map" : "Close parcel history";
+  byId("review-controls").hidden = !review;
+  byId("review-map").hidden = !review;
+  byId("review-dates").hidden = !review;
+  if (!review) return;
+  const {plot, cohort, cohorts, scope, index, total} = review;
+  byId("review-scope").value = scope;
+  byId("review-cohort").replaceChildren(new Option("All cohorts", "0"),
+    ...cohorts.map(y => new Option(y === 2011 ? "2011 (baseline)" : String(y), String(y))));
+  byId("review-cohort").value = String(cohort);
+  const previous = byId("prev-parcel"), next = byId("next-parcel");
+  const focused = document.activeElement;
+  previous.disabled = index === 0;
+  next.disabled = index === total - 1;
+  if (focused === previous && previous.disabled && !next.disabled) next.focus({preventScroll:true});
+  if (focused === next && next.disabled && !previous.disabled) previous.focus({preventScroll:true});
+  byId("review-position").textContent = `Parcel ${number.format(index+1)} of ${number.format(total)}`;
+  const status = plot.baseline ? "2011 baseline group" : plot.cohort+" cohort";
+  byId("review-dates").textContent = [plot.neighborhood, status, "Conversion began "+plot.onset, "Housing in "+plot.housing].filter(Boolean).join(" · ");
+}
+
 export function openInspector(plotId, options = {}) {
   setup();
   const previousFocus = dialog.open ? active?.previousFocus : document.activeElement;
-  active = {id: plotId, options, previousFocus, year: 2025};
-  byId("address").textContent = "Study plot";
-  byId("identification").textContent = options.pin ? "Parcel " + options.pin : "";
+  const modelView = Boolean(options.review && active?.options.review && active.modelView);
+  active = {id: plotId, options, previousFocus, modelView, year: 2025};
+  if (options.review) {
+    // Fetch the chosen photo while its administrative history is in flight.
+    for (const file of modelView ? ["close.jpg"] : ["wide.jpg", "outline.png"]) {
+      const image = new Image();
+      image.src = "v1/plots/" + plotId + "/" + options.initialYear + "/" + file;
+    }
+  }
+  reviewControls(options.review);
+  byId("address").textContent = options.address || "Study plot";
+  byId("identification").textContent = options.review?.plot.pins?.length ? "PIN · " + options.review.plot.pins.join(", ") : options.pin ? "Parcel " + options.pin : "";
   dialog.querySelector(".lot-scroll").scrollTop = 0;
   if (!dialog.open) dialog.showModal();
   loadEvidence(active);
@@ -136,7 +185,7 @@ async function loadEvidence(selection) {
     const years = new Map(data.years.map(row => [Number(row.year), row]));
     Object.assign(selection, {data, years});
     const pins = data.pins?.length ? data.pins : selection.options.pin ? [selection.options.pin] : [];
-    byId("address").textContent = data.address || "Study plot";
+    byId("address").textContent = data.address || selection.options.address || "Study plot";
     byId("identification").textContent = pins.length ? `Parcel ${pins.length === 1 ? "number" : "numbers"} · ${pins.join(", ")}` : `Study plot · ${selection.id}`;
     byId("message").textContent = "";
     byId("content").hidden = false;

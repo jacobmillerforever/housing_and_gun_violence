@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f5e9">
+  <meta name="theme-color" content="#172d40">
   <meta name="description" content="Homes were built on 2,729 previously vacant plots in Chicago from 2010 to 2025. Explore the land, the evidence, and what changed after construction began.">
   <title>Chicago, Lot by Lot · Vacant land, housing, and shootings</title>
   <script>
@@ -16,6 +16,7 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="landing.css">
   <link rel="stylesheet" href="site-nav.css">
+  <script defer src="landing.js"></script>
 </head>
 <body class="landing">
   <a class="skip-story" href="#story">Skip to the study</a>
@@ -32,29 +33,29 @@
   <main id="story" class="folio-page">
     <div class="opening">
       <section class="story" aria-labelledby="headline">
-        <p class="period">From 2010 to 2025</p>
-        <h1 id="headline">Homes went up on <em>2,729</em> formerly vacant plots in Chicago.</h1>
+        <h1 id="headline">From 2010 to 2025, homes were built on 2,729 formerly vacant plots in Chicago.</h1>
         <p class="finding">In 621 Chicago block groups, building on vacant land may have prevented <strong>669 shootings.</strong></p>
         <p class="question">In 2025, <strong>30,058 plots</strong> in the study were vacant. What might change if more of them became homes?</p>
         <div class="story-links">
-          <a class="primary-link" href="paper/">Read the paper <span aria-hidden="true">→</span></a>
-          <a class="map-link" href="atlas.html">Explore the interactive map <span aria-hidden="true">→</span></a>
+          <a href="paper/">Read the paper</a>
+          <a href="atlas.html">Explore the map</a>
+          <a href="atlas.html?review=switchers">Review vacant-to-housing plots</a>
         </div>
       </section>
       <figure class="parcel-plate">
         <figcaption class="plate-heading">
-          <span class="location">Humboldt Park</span>
           <h2>1336 N Hamlin Avenue</h2>
+          <span class="location">Humboldt Park</span>
         </figcaption>
         <fieldset class="parcel-history">
           <legend class="visually-hidden">Choose a year to see this plot change</legend>
-          <input class="year-input" type="radio" id="p2019" name="hamlin-year">
+          <input class="year-input" type="radio" id="p2019" name="hamlin-year" checked>
           <input class="year-input" type="radio" id="p2020" name="hamlin-year">
-          <input class="year-input" type="radio" id="p2021" name="hamlin-year" checked>
-          <div class="photographs">
-            <img class="year-2019" src="assets/hamlin-2019.webp" width="448" height="282" loading="lazy" alt="In 2019, the yellow outline encloses an empty lot between neighboring buildings.">
-            <img class="year-2020" src="assets/hamlin-2020.webp" width="448" height="282" loading="lazy" alt="In 2020, construction is visible inside the same plot outline.">
-            <img class="year-2021" src="assets/hamlin-2021.webp" width="448" height="282" fetchpriority="high" alt="In 2021, the roof of a completed home fills the outlined plot.">
+          <input class="year-input" type="radio" id="p2021" name="hamlin-year">
+          <div class="photographs" role="group" aria-label="Aerial photographs from 2019 through 2021">
+            <img src="assets/hamlin-2019.webp" width="448" height="282" fetchpriority="high" alt="In 2019, the yellow outline encloses an empty lot between neighboring buildings.">
+            <img src="assets/hamlin-2020.webp" width="448" height="282" loading="lazy" alt="In 2020, construction is visible inside the same plot outline.">
+            <img src="assets/hamlin-2021.webp" width="448" height="282" loading="lazy" alt="In 2021, the roof of a completed home fills the outlined plot.">
           </div>
           <div class="timeline">
             <label for="p2019"><span>2019</span>Vacant</label>
@@ -62,22 +63,16 @@
             <label for="p2021"><span>2021</span>Housing</label>
           </div>
           <div class="plate-note">
-            <span>Cook County aerial imagery</span>
-            <a class="year-2019" href="atlas.html?group=170312307003&amp;plot=plot_1f9e397e8aa8c6bd79f4&amp;year=2019">Inspect this plot <span aria-hidden="true">↗</span></a>
-            <a class="year-2020" href="atlas.html?group=170312307003&amp;plot=plot_1f9e397e8aa8c6bd79f4&amp;year=2020">Inspect this plot <span aria-hidden="true">↗</span></a>
-            <a class="year-2021" href="atlas.html?group=170312307003&amp;plot=plot_1f9e397e8aa8c6bd79f4&amp;year=2021">Inspect this plot <span aria-hidden="true">↗</span></a>
+            <button type="button" id="playback" hidden>Pause slideshow</button>
+            <a class="year-2019" href="atlas.html?group=170312307003&amp;plot=plot_1f9e397e8aa8c6bd79f4&amp;year=2019">Inspect this plot</a>
+            <a class="year-2020" href="atlas.html?group=170312307003&amp;plot=plot_1f9e397e8aa8c6bd79f4&amp;year=2020">Inspect this plot</a>
+            <a class="year-2021" href="atlas.html?group=170312307003&amp;plot=plot_1f9e397e8aa8c6bd79f4&amp;year=2021">Inspect this plot</a>
           </div>
+          <small class="source">Cook County aerial imagery</small>
         </fieldset>
       </figure>
     </div>
-    <details class="numbers">
-      <summary>How the numbers were calculated</summary>
-      <div>
-        <p>The study follows 488,506 residential plots from 2010 through 2025. The aerial images and administrative records identify 2,729 distinct plots where housing followed vacancy. In that same set, 30,058 plots were vacant and unused in 2025. <a href="paper/#annual-v12">Land-use histories</a></p>
-        <p>The estimate compares changes in shootings after construction began with changes in block groups where it had yet to begin. Across 5,207 block-group years of follow-up, the estimate corresponds to 669 fewer shooting incidents, with a 95% confidence interval of 76 to 1,261 fewer. Differences in shooting trends before construction remain a source of uncertainty. The effect of developing the remaining plots is an open question. <a href="paper/#citywide-shooting-difference">Results and uncertainty</a></p>
-      </div>
-    </details>
   </main>
-  <footer class="author"><span>Jacob Miller</span><span>Department of Economics, University of Illinois Chicago</span></footer>
+  <footer class="author">Jacob Miller</footer>
 </body>
 </html>
