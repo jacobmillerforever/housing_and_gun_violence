@@ -25,7 +25,6 @@
   padding-inline: clamp(1.1rem, 3vw, 3.5rem);
   color: var(--folio-ink);
   background: var(--folio-paper);
-  border-bottom: 3px double var(--folio-ink);
   font-family: var(--folio-sans);
 }
 
