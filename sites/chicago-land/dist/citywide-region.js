@@ -5,15 +5,26 @@ const cache = new Map(), pending = new Map();
 const parcelQueue = [];
 let activeParcels = 0, cachedPlotCount = 0;
 
+let residentialRequest;
+export function loadResidentialCounts() {
+  if (!residentialRequest) {
+    residentialRequest = zipped("assets/residential-counts.json.gz").catch(error => {
+      residentialRequest = null;
+      throw error;
+    });
+  }
+  return residentialRequest;
+}
+
 async function fetchParcel(path) {
   // Leave connections available for the matching aerial, hits, and inspector.
   if (activeParcels >= 3) await new Promise(resolve => parcelQueue.push(resolve));
   else activeParcels++;
   try {
-    const [file, {decodeParcelMap}] = await Promise.all([
-      zipped(`citywide/${path}.json.gz`), import("./parcel-map.js"),
+    const [file, {decodeParcelMap, residentialParcels}, inventory] = await Promise.all([
+      zipped(`citywide/${path}.json.gz`), import("./parcel-map.js"), loadResidentialCounts(),
     ]);
-    return decodeParcelMap(file);
+    return residentialParcels(decodeParcelMap(file), inventory.supplementalDates);
   }
   finally {
     if (parcelQueue.length) parcelQueue.shift()();
@@ -55,7 +66,7 @@ function areaPath(layer, id) {
 }
 
 let compactGroups;
-export function loadCityOverview(layer) {
+async function rawCityOverview(layer) {
   if (layer !== "groups" && layer !== "wards") throw Error("Unknown map geography.");
   if (layer === "groups") {
     if (!compactGroups) compactGroups = compactCityOverview().catch(() => asset("geography/groups")).catch(error => {
@@ -66,8 +77,25 @@ export function loadCityOverview(layer) {
   return asset(`geography/${layer}`);
 }
 
-export function loadRegionOverview(layer, id) {
-  return asset(`areas/${areaPath(layer, String(id))}`);
+function residentialSummary(area, counts) {
+  return {...area, vacant: counts.vacant[15], converted: counts.firstConversions.reduce((a,b) => a+b, 0),
+    baseline: counts.vacant[0], developed: counts.developedFromBaseline};
+}
+
+export async function loadCityOverview(layer) {
+  const [overview, inventory] = await Promise.all([rawCityOverview(layer), loadResidentialCounts()]);
+  return {city: residentialSummary(overview.city, inventory.city),
+    areas: overview.areas.map(area => residentialSummary(area, inventory[layer][area.id]))};
+}
+
+export async function loadRegionOverview(layer, id) {
+  const [area, inventory] = await Promise.all([asset(`areas/${areaPath(layer, String(id))}`), loadResidentialCounts()]);
+  const counts = inventory[layer][id];
+  let converted = 0;
+  return {...residentialSummary(area, counts), years: area.years.map((row, i) => {
+    converted += counts.firstConversions[i];
+    return {...row, vacant: counts.vacant[i], firstConversions: counts.firstConversions[i], converted};
+  })};
 }
 
 const boundaryIndexes = new Map();

@@ -1,8 +1,10 @@
 """Package the rendered Quarto paper for the map's static site, without re-estimating it."""
 
 import base64
+import gzip
 import hashlib
 import html
+import json
 import re
 import shutil
 import struct
@@ -67,6 +69,17 @@ def build():
     # should open parcel histories on the same host, including a local preview.
     directory = (SOURCE / roster).read_text(encoding="utf-8")
     directory = directory.replace('href="https://afterinfill.com/atlas.html?', 'href="../../atlas.html?')
+    counts = json.loads(gzip.decompress((SITE / "dist/assets/residential-counts.json.gz").read_bytes()))
+    excluded = set(counts["excludedReview"])
+    def directory_link(match):
+        if match["pid"] in excluded:
+            return match["address"]
+        return match[0]
+
+    directory = re.sub(r'<a class="parcel" href="[^"]*?&amp;plot=(?P<pid>plot_[a-f0-9]+)[^"]*">'
+                       r'(?P<address>[^<]*)</a>', directory_link, directory)
+    directory = directory.replace("Each address opens", "Unlinked addresses are railroad sites excluded "
+                                  "from the atlas. Each linked address opens", 1)
     directory = directory.replace("</head>", '<link rel="stylesheet" href="../../site-nav.css">'
                                   '<link rel="icon" href="../../assets/mark.svg?v=paper-white" type="image/svg+xml"></head>', 1)
     directory, count = re.subn(r'<header class="directory-mast">.*?</header>',

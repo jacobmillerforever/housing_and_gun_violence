@@ -40,7 +40,7 @@ function setup() {
         <button type="button" id="lot-close" class="lot-icon-btn" aria-label="Close parcel history" autofocus><span id="lot-review-map" hidden>View block group</span>${icon("M6 6l12 12M18 6 6 18")}</button>
       </div>
       <nav id="lot-review-controls" aria-label="Review switcher parcels" hidden>
-        <label>Plots<select id="lot-review-scope"><option value="first">First conversions in treated groups</option><option value="all">All vacant-to-housing plots</option></select></label>
+        <label>Plots<select id="lot-review-scope"><option value="first">First conversions in treated groups</option><option value="all">Mapped conversions in the paper</option></select></label>
         <label>Cohort<select id="lot-review-cohort"></select></label>
         <div class="lot-review-paging">
           <button type="button" id="lot-prev-parcel">Previous parcel</button>
@@ -90,6 +90,7 @@ function setup() {
           <h3 id="lot-model-title">Model classification</h3>
           <div class="lot-state-title"><i id="lot-state-mark"></i><strong id="lot-state"></strong></div>
           <p id="lot-description"></p>
+          <p id="lot-score-source"></p>
           <span id="lot-announcement" role="status" class="lot-sr-only"></span>
         </section>
         <section class="lot-section" aria-labelledby="lot-record-title">
@@ -197,7 +198,7 @@ export function openInspector(plotId, options = {}) {
   reviewControls(options.review);
   setNavigation(options.review ? "review" : "atlas");
   document.title = options.review ? "After Infill · Parcel review" : mapTitle;
-  byId("address").textContent = options.address || "Study plot";
+  byId("address").textContent = options.address || "Residential plot";
   byId("identification").textContent = options.review?.plot.pins?.length ? "PIN · " + options.review.plot.pins.join(", ") : options.pin ? "Parcel " + options.pin : "";
   dialog.querySelector(".lot-scroll").scrollTop = 0;
   // The full-page review uses the site's main navigation. A single parcel
@@ -245,6 +246,9 @@ async function loadEvidence(selection) {
     byId("identification").textContent = pins.length ? `Parcel ${pins.length === 1 ? "number" : "numbers"} · ${pins.join(", ")}` : `Study plot · ${selection.id}`;
     byId("message").textContent = "";
     byId("content").hidden = false;
+    byId("score-source").textContent = data.paperCohort
+      ? "Score source · V12 annual imagery classifications for the fixed 2010 CMAP cohort."
+      : "Score source · Supplemental V12 imagery classifications for plots qualifying in a later CMAP inventory.";
     byId("treatment").textContent = treatmentText(selection);
     const buttons = [];
     for (let year = 2010; year <= 2025; year++) {
@@ -294,7 +298,11 @@ async function openLabelEditor(selection) {
 }
 
 function treatmentText({data, options}) {
-  if (!data.paperCohort) return "This plot falls outside the fixed 2010 sample used to estimate changes in shootings.";
+  if (!data.paperCohort) {
+    const onset = options.conversionYear;
+    const timing = onset ? ` The first confirmed conversion began in ${onset}.` : "";
+    return "This plot qualified in a later CMAP inventory. It falls outside the paper’s fixed 2010 sample." + timing;
+  }
   const start = Number(options.conversionYear);
   const group = Number(options.firstGroupYear);
   if (options.treatedUnit || (start >= 2012 && start === group)) {

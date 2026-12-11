@@ -27,7 +27,7 @@ async function main() {
         const map=new AtlasMap(document.querySelector('canvas'),{});
         map.loadCityBasemap(true);
         const [data]=await Promise.all([zipped('citywide/geography/groups.json.gz'),map.bg.decode()]);
-        map.areas=data.areas.map(a=>prepareArea({...a,vacant:a.studyVacant}));
+        map.areas=data.areas.map(prepareArea);
         map.resize();map.fit(undefined,true);map.draw();
         const [ox,oy]=xy(0,0),R=6378137;
         function lonlat(x,y) {

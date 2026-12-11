@@ -40,9 +40,9 @@ function cached(key,load){
 function getLayer(key){
   return cached(key,async()=>{
     const value=await loadCityOverview(key);
-    const layer=value.areas.map(a=>{const area=prepareArea(a);area.vacant=a.studyVacant;return area;});
+    const layer=value.areas.map(prepareArea);
     layers.set(key,layer);
-    city={...value.city,vacant:value.city.studyVacant};
+    city=value.city;
     return layer;
   });
 }
@@ -69,7 +69,7 @@ function hover(hit,point,symbol){
     sub.textContent=symbol.count===1?first.fatal+" fatal · "+first.nonfatal+" nonfatal":symbol.labels.join(" / ");
   }else if(hit.row){
     main.textContent=address(hit.row);
-    sub.textContent=states[hit.row[3]]||"Study plot";
+    sub.textContent=states[hit.row[3]]||"Residential plot";
   }else{
     main.textContent=hit.name;
     const count=hit[map.metric];
@@ -274,13 +274,13 @@ async function loadRegionYear(region,year,ticket,{target=null,save=false,replace
     plotsReady=true;map.plots=plotList=plots;originalRows=originals;
     buildPlotList();$("plotSelect").value=map.activePlot||"";
     panel();map.drawSoon();
-    alertMap(plots.length?"":"No plots in this area were assessed by the model.");
+    alertMap(plots.length?"":"No plots in this area qualify for the CMAP residential inventory.");
     if($("search").value)search();
     if(targetOpened)return;
     if(target){
       const p=plots.find(p=>p.row[0]===target);
       if(p){inspect(p,year,save);return;}
-      alertMap("This geography has no matching study plot.");
+      alertMap("This plot is outside the mapped residential inventory or belongs to a different area.");
     }else if(inspectorOpen&&!fromInspector){
       const p=plots.find(p=>p.row[0]===map.activePlot);
       if(p)inspect(p,year,false);
@@ -373,14 +373,12 @@ function panel(){
   $("geographyControl").hidden=detail;$("metrics").hidden=detail;$("studyFilter").hidden=detail||map.layer!=="groups";
   updatePlotControls();$("shootingLayer").hidden=!detail;$("plotListSection").hidden=!detail||!plotsReady;$("rank").hidden=detail;
   $("layersTitle").lastChild.textContent=detail?"Aerial overlays":"Map layers";
-  $("snapshotTitle").textContent=detail?"Study plots":locationArea?"Area snapshot":"Citywide snapshot";
+  $("snapshotTitle").textContent=detail?"Residential plots":locationArea?"Area snapshot":"Citywide snapshot";
   const annual=detail?meta.years.find(row=>row.year===displayedYear):null;
   $("aerialTimeline").hidden=!detail;
   $("snapshotYear").textContent=detail?displayedYear:2025;
-  $("statVacant").textContent=number(detail?annual.studyVacant:a.vacant);
-  const currentStock=!detail || displayedYear===2025 ? a.converted :
-    plotsReady ? plotList.filter(p=>p.row[16]&&p.kinds.includes("converted")).length : null;
-  $("statHousing").textContent=currentStock===null?"…":number(currentStock);
+  $("statVacant").textContent=number(detail?annual.vacant:a.vacant);
+  $("statHousing").textContent=number(detail?annual.converted:a.converted);
   $("ownerNote").hidden=!detail||displayedYear===2025;
   $("attribution").textContent=detail?displayedYear+" · "+(annualImagery?.credit||annualImagery?.source||"Cook County GIS"):"U.S. Census Bureau · City of Chicago";
   $("street").setAttribute("aria-pressed",String(!detail));$("aerial").setAttribute("aria-pressed",String(detail));
@@ -492,22 +490,31 @@ function table(parent,head,rows){
 }
 async function ranking(){
   const body=dialog("Compare wards");
-  para(body,"Of the study plots vacant in 2010, how many were developed for housing by 2025? The table uses today’s ward boundaries throughout. A small starting count can produce a large percentage.");
+  para(body,"Of the mapped residential plots vacant in 2010, how many converted to housing by 2025? The table uses today’s ward boundaries throughout. A small starting count can produce a large percentage.");
   try{const data=await getLayer("wards");const sorted=[...data].sort((a,b)=>(b.developed/(b.baseline||Infinity))-(a.developed/(a.baseline||Infinity))||Number(a.id)-Number(b.id));
     table(body,["Ward","Vacant in 2010","Developed","Share"],sorted.map(a=>{const btn=document.createElement("button");btn.textContent=a.name;btn.onclick=()=>{$("dialog").close();showArea("wards",a);};return [btn,number(a.baseline),number(a.developed),a.baseline?(100*a.developed/a.baseline).toFixed(1)+"%":"—"]; }));
   }catch{para(body,"Ward data could not be loaded.");}
 }
 function groupHistory(){
   const body=dialog(pilot.title+" history");
-  para(body,"The paper follows "+number(meta.study)+" plots in this area. Shooting counts use the published block-level locations.");
+  para(body,"The map follows "+number(meta.inventory)+" qualifying residential plots in this area. Each plot counts once, in the year its first confirmed conversion began. Shooting counts use the published block-level locations.");
   if(pilot.layer==="wards")para(body,"This table uses the ward boundary in effect since May 2023 for all sixteen years.");
-  table(body,["Year","Vacant study plots","New conversions","Shootings","Wrecking permits"],meta.years.map(y=>[y.year,y.studyVacant,y.conversions,y.shootings,y.demolitionPermits]));
+  table(body,["Year","Vacant plots","First conversions","Shootings","Wrecking permits"],meta.years.map(y=>[y.year,y.vacant,y.firstConversions,y.shootings,y.demolitionPermits]));
+}
+function explainCounts(){
+  const body=dialog("Which plots are counted?");
+  para(body,"The paper follows plots that qualified in 2010. The map also includes 10,314 plots that qualified in 2013, 2015, 2020, or 2023. In each inventory, the Chicago Metropolitan Agency for Planning (CMAP) had to classify at least half the plot as residential or vacant residential. The map’s railroad exclusion removes 627 plots from the paper’s sample.");
+  table(body,["Citywide","Map","Paper"],[
+    ["Residential plots","498,193","488,506"],["Vacant in 2025","30,499","30,058"],
+    ["Converted to housing, 2010–2025","4,876","2,729"]]);
+  para(body,"Vacancy is measured in the selected year. Conversions count distinct plots through that year. A conversion starts when housing first appears on unused vacant land, or when construction begins if a later image confirms housing. Of the 4,876 converted plots, 4,836 were still housing in 2025.");
+  const link=document.createElement("a");link.href="paper/#ownership-methods";link.textContent="Read the paper’s inventory definition";body.append(link);
 }
 function dataNotes(){
   const body=dialog("About the data");
   para(body,"This atlas accompanies Jacob Miller’s study of residential construction on vacant land and shooting incidents in Chicago. The paper follows a fixed cohort of 488,506 plots from 2010 through 2025.");
-  para(body,"The city map counts vacant plots and housing on formerly vacant land within that cohort. Shootings are geocoded incidents recorded by the Chicago Police Department. The treated-groups filter shows block groups with a first qualifying conversion from 2012 through 2025.");
-  para(body,"Every plot scored by the model has an inspectable history, including plots that stayed vacant and plots with existing homes. Study counts use the paper’s fixed cohort.");
+  para(body,"The atlas draws its annual land-use histories from the paper’s V12 model scores and a supplemental scoring run for plots that first qualified in a later CMAP inventory. Both runs classify annual aerial images from 2010 through 2025. The map shows the 498,193 plots in the five-inventory residential roster after the railroad exclusion.");
+  para(body,"Shootings are geocoded incidents recorded by the Chicago Police Department. The treated-groups filter shows the paper’s 621 block groups with a first qualifying conversion from 2012 through 2025.");
   para(body,"Ward counts include plots and shooting cases inside the ward boundaries effective May 2023. The atlas applies that boundary to all sixteen years.");
   para(body,"Ownership and forfeited tax certificates describe the 2025 records for vacant land. A certificate can overlap with an ownership category. The county layer includes Cook County and the Cook County Land Bank Authority.");
   const a=document.createElement("a");a.href="paper/index.html#source-sample";a.textContent="Read the paper’s data and methods";body.append(a);
@@ -556,7 +563,7 @@ $("retryNeighbors").onclick=()=>{
   map.boundaries.retry();map.drawSoon();
 };
 $("reset").onclick=()=>detail?map.fit(meta.bounds):overview(map.layer);
-$("sources").onclick=dataNotes;$("rank").onclick=ranking;$("closeDialog").onclick=()=>$("dialog").close();
+$("sources").onclick=dataNotes;$("countInfo").onclick=explainCounts;$("rank").onclick=ranking;$("closeDialog").onclick=()=>$("dialog").close();
 function shootingControlsChanged(){hover(null);syncShootings();updateRoute(map.activePlot,displayedYear,true);}
 $("showShootings").onchange=shootingControlsChanged;
 $("cumulativeShootings").onclick=()=>{cumulativeShootings=!cumulativeShootings;shootingControlsChanged();};

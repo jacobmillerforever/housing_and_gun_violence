@@ -40,7 +40,7 @@
       preloadMapData(mapRoute.get("layer")==="wards"?"citywide/geography/wards.json.gz":"assets/chicago-groups.bin.gz");
       const preview=document.createElement("link");
       preview.rel="preload";preview.as="image";preview.fetchPriority="high";
-      preview.href=matchMedia("(min-width: 761px)").matches?"assets/chicago-initial-wide.webp":"assets/chicago-initial.webp";
+      preview.href=matchMedia("(min-width: 761px)").matches?"assets/chicago-initial-wide.webp?v=cmap":"assets/chicago-initial.webp?v=cmap";
       document.head.append(preview);
     }
   </script>
@@ -75,7 +75,7 @@
       <div class="select-wrap"><i data-icon="grid"></i><select id="geography"><option value="groups">Census block groups</option><option value="wards">City wards</option></select><i data-icon="down"></i></div></div>
       <fieldset id="metrics"><legend>Shade map by</legend>
         <label><input type="radio" name="metric" value="vacant" checked><i data-icon="plot"></i><span>Vacant lots</span><span class="radio"></span></label>
-        <label><input type="radio" name="metric" value="converted"><i data-icon="house"></i><span>Housing on former lots</span><span class="radio"></span></label>
+        <label><input type="radio" name="metric" value="converted"><i data-icon="house"></i><span>Plots converted to housing</span><span class="radio"></span></label>
         <label><input type="radio" name="metric" value="shootings"><i data-icon="pulse"></i><span>Shooting incidents</span><span class="radio"></span></label>
       </fieldset>
       <label class="study-filter" id="studyFilter"><input type="checkbox" id="treatedOnly">Only the paper’s treated groups</label>
@@ -91,11 +91,11 @@
       <div id="plotLayers" hidden><div class="section-title"><div class="field-label">Plot overlays</div><button type="button" class="text-link" id="togglePlots">Hide all</button></div><div id="plotFilters"></div><p id="ownerNote" hidden>Ownership and tax certificate categories are available for 2025.</p></div>
     </section>
     <section class="side-section snapshot">
-      <div class="section-title"><h2 id="snapshotTitle">Citywide snapshot</h2><span class="year-chip" id="snapshotYear">2025</span></div>
-      <div class="stats"><div><strong id="statVacant">30,058</strong><span>Vacant lots</span></div><div><strong id="statHousing">2,698</strong><span>Former lots now housing</span></div></div>
+      <div class="section-title"><div class="snapshot-heading"><h2 id="snapshotTitle">Citywide snapshot</h2><button type="button" id="countInfo" aria-label="Which plots are counted? Compare map and paper totals" aria-haspopup="dialog" aria-controls="dialog"><i data-icon="info"></i></button></div><span class="year-chip" id="snapshotYear">2025</span></div>
+      <div class="stats"><div><strong id="statVacant">30,499</strong><span>Vacant plots</span></div><div><strong id="statHousing">4,876</strong><span>Plots converted to housing since 2010</span></div></div>
       <button type="button" class="text-link" id="rank"><i data-icon="rank"></i>Compare wards</button>
     </section>
-    <section class="side-section area-plots" id="plotListSection" hidden><h2>Inspect a plot</h2><label class="field-label" id="plotSelectLabel" for="plotSelect">All scored plots</label><select id="plotSelect"></select>
+    <section class="side-section area-plots" id="plotListSection" hidden><h2>Inspect a plot</h2><label class="field-label" id="plotSelectLabel" for="plotSelect">Mapped residential plots</label><select id="plotSelect"></select>
       <button type="button" class="text-link" id="findWardPlot" hidden>Find a plot by address or parcel number</button>
       <div id="examples"></div></section>
     <button type="button" class="source-link" id="sources"><i data-icon="info"></i>About the data</button>
@@ -110,8 +110,8 @@
       const initialCity=document.getElementById("initialCity");
       if(openingArea||reviewingSwitchers)initialCity.hidden=true;
       else{
-        initialCity.querySelector("source").srcset="assets/chicago-initial-wide.webp";
-        initialCity.querySelector("img").src="assets/chicago-initial.webp";
+        initialCity.querySelector("source").srcset="assets/chicago-initial-wide.webp?v=cmap";
+        initialCity.querySelector("img").src="assets/chicago-initial.webp?v=cmap";
       }
     </script>
     <div class="map-top">
@@ -133,6 +133,6 @@
   </section></div>
 </main>
 <div id="inspector" hidden></div>
-<dialog id="dialog"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="icon-btn" type="button" id="closeDialog" aria-label="Close dialog"><i data-icon="close"></i></button></div><div id="dialogBody"></div></dialog>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="icon-btn" type="button" id="closeDialog" aria-label="Close dialog"><i data-icon="close"></i></button></div><div id="dialogBody"></div></dialog>
 <script type="module" src="atlas.js"></script>
 </body></html>

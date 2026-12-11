@@ -74,6 +74,10 @@ dialog{border:1px solid var(--line);border-radius:12px;padding:1.4rem 1.65rem;ma
 
 /* Atlas controls and quantitative readouts share the paper's navigation palette. */
 #sidebar {border-color:var(--line);scrollbar-color:var(--line) transparent}
+.snapshot-heading {display:flex;align-items:center;gap:.22rem}
+#countInfo {display:inline-grid;place-items:center;width:28px;height:28px;padding:0;color:var(--soft);border-radius:50%}
+#countInfo .icon {width:.95rem;height:.95rem}
+#countInfo:hover {color:var(--ink);background:var(--pale)}
 .side-intro h1 {font:400 clamp(1.9rem,2.7vw,2.6rem)/1.08 var(--serif);letter-spacing:-.045em}
 .side-intro p {font:1rem/1.46 var(--serif);color:var(--soft)}
 .kicker {font:.82rem/1.4 var(--folio-mono);letter-spacing:0;color:var(--soft)}

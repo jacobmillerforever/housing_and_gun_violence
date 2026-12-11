@@ -13,7 +13,7 @@ DESTINATION = SOURCE.parent / ".firebase-citywide"
 UI = (
     "index.html", "landing.css", "atlas.html", "site-nav.css", "atlas.css", "atlas.js", "cartography.js", "plot-years.js",
     "landing.js", "switcher-review.js", "assets/switchers.json", "paper/replication/Switcher plots.html",
-    "assets/hamlin-2019.webp", "assets/hamlin-2020.webp", "assets/hamlin-2021.webp",
+    "assets/residential-counts.json.gz", "assets/hamlin-2019.webp", "assets/hamlin-2020.webp", "assets/hamlin-2021.webp",
     "shooting-details.js", "shooting-details.css", "inspector.css", "inspector.js",
     "evidence.js", "city-evidence.js", "citywide-region.js", "city-aerial.js",
     "city-overview.js", "assets/mark.svg", "assets/chicago.webp", "assets/chicago-initial.webp",

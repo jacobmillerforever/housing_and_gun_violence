@@ -1,3 +1,5 @@
+import {loadResidentialCounts} from "./citywide-region.js";
+
 let rosterRequest;
 
 function loadRoster() {
@@ -6,7 +8,9 @@ function loadRoster() {
       if (!response.ok) throw Error("Switcher roster unavailable");
       const {version, plots} = await response.json();
       if (version !== 1 || !plots?.length) throw Error("Missing switcher plots");
-      return plots;
+      const inventory = await loadResidentialCounts();
+      const excluded = new Set(inventory.excludedReview);
+      return plots.filter(plot => !excluded.has(plot.id));
     }).catch(error => { rosterRequest = undefined; throw error; });
   }
   return rosterRequest;
