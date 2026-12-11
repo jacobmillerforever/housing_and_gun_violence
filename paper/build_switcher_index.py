@@ -150,7 +150,7 @@ def document(plots):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vacant-to-housing switches by cohort · After Infill</title>
 <style>
-*{{box-sizing:border-box}}body{{margin:0;color:#29453b;background:#fcfbf8;font:16px/1.55 Georgia,serif}}
+*{{box-sizing:border-box}}body{{margin:0;color:#29453b;background:#F6F5F2;font:16px/1.55 Georgia,serif}}
 .directory-brand{{display:block;padding:12px clamp(16px,4vw,48px);border-bottom:3px double #29453b;font:32px/1.1 Georgia,serif;letter-spacing:-.065em;text-decoration:none}}
 main{{max-width:1220px;margin:auto;padding:24px clamp(16px,4vw,48px) 64px}}h1,h2{{line-height:1.2;font-weight:400}}
 h1{{font-size:clamp(26px,4vw,38px)}}h2{{font-size:23px;margin:0}}p{{max-width:83ch;margin:10px 0}}

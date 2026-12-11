@@ -29,7 +29,7 @@
 .lot-inspector :focus-visible { outline: 2px solid var(--lot-green); outline-offset: 2px; }
 .lot-inspector h2, .lot-inspector h3, .lot-inspector p { margin: 0; }
 .lot-inspector h3 { font: 400 1.2rem/1.25 var(--folio-serif); letter-spacing: -.025em; color: var(--lot-ink); }
-.lot-inspector .lot-header { flex-shrink: 0; position: static; display: block; padding: 1rem 1.4rem .95rem; background: var(--folio-tint); border-bottom: 1px solid var(--lot-border); }
+.lot-inspector .lot-header { flex-shrink: 0; position: static; display: block; padding: 1rem 1.4rem .95rem; background: var(--folio-paper); border-bottom: 1px solid var(--lot-border); }
 .lot-header-line { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .lot-header-line > span { font-size: .875rem; font-weight: 600; color: var(--lot-green); }
 .lot-inspector #lot-address { font: 400 clamp(1.45rem, 4vw, 2.1rem)/1.12 var(--folio-serif); margin: .2rem 0 .25rem; letter-spacing: -.035em; text-wrap: pretty; }
