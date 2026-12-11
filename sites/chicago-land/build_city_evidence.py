@@ -17,6 +17,7 @@ import struct
 import duckdb
 
 import build_evidence as ev
+from permit_text import public_permit_description
 
 
 OUTPUT = ev.ROOT / "tmp/atlas-citywide-evidence"
@@ -192,6 +193,10 @@ def public_facet(db, facet, digit, force, matched):
         rows=geographic_permits(db,matched)
     else:
         rows=globals()[facet](db)
+    if facet in ("permits", "map-permits"):
+        rows = ((plot, [(date, number, kind, public_permit_description(description), source, method)
+                        for date, number, kind, description, source, method in permits])
+                for plot, permits in rows)
     count=write_pack(target,rows,digit)
     if facet in ("base","features"):
         assert count == db.execute("select count(*) from wanted").fetchone()[0]

@@ -4,8 +4,8 @@ let bookRequest;
 let bookUrl;
 const recent = new Map();
 
-async function getJSON(url) {
-  const response = await fetch(url);
+async function getJSON(url, options) {
+  const response = await fetch(url, options);
   if (!response.ok) throw Error("Parcel evidence unavailable");
   return response.json();
 }
@@ -86,7 +86,7 @@ export function createCityEvidenceProvider({assetBase, imageBase}) {
     const url = new URL("v1/plots/"+id+".json", images).href;
     if (!recent.has(url)) {
       if (recent.size >= 12) recent.delete(recent.keys().next().value);
-      const request = getJSON(url).catch(error => { if (recent.get(url) === request) recent.delete(url); throw error; });
+      const request = getJSON(url, {cache:"no-cache"}).catch(error => { if (recent.get(url) === request) recent.delete(url); throw error; });
       recent.set(url, request);
     }
     const [data, book] = await Promise.all([recent.get(url), bookRequest]);
