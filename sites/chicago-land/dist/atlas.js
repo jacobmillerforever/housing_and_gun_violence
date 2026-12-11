@@ -30,6 +30,7 @@ let city,meta,locationArea=null,detail=false,generation=0,plotList=[],matches=[]
 let inspectorOpen=false,closingForNavigation=false;
 let shootingData=null, cumulativeShootings=false;
 const map=new AtlasMap($("canvas"),{hover,pick,camera:updateAerialTiles,
+  neighborIntent:()=>inspectorOpen||document.querySelector("dialog[open]")?null:generation,
   boundaryError:index=>{if(detail&&map.boundaries===index)$("retryNeighbors").hidden=false;},
   ready:()=>{$("initialCity").hidden=true;}});
 function cached(key,load){
@@ -213,7 +214,10 @@ async function loadNeighborOutlines(){
     const index=await loadAerialBoundaries(map.layer);
     if(map.group===group){map.boundaries=index;map.drawSoon();}
   }catch{
-    if(map.group===group)$("retryNeighbors").hidden=false;
+    if(map.group===group){
+      map.cancelPendingNeighbor();
+      $("retryNeighbors").hidden=false;
+    }
   }
 }
 async function loadRegionYear(region,year,ticket,{target=null,save=false,replace=false,fromInspector=false}){

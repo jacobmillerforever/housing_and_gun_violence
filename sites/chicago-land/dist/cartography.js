@@ -90,6 +90,7 @@ export class AtlasMap {
   set boundaries(index){
     if(this.boundaryIndex!==index)this.boundaryIndex?.pause();
     this.boundaryIndex=index;
+    if(index)this.resolvePendingNeighbor();
   }
   get boundaries(){return this.boundaryIndex;}
   loadCityBasemap(full=false){
@@ -108,6 +109,7 @@ export class AtlasMap {
     if(this.resizeFit)this.fit(this.resizeFit.bounds,this.resizeFit.home);else this.drawSoon();
   }
   fit(bounds=cityBounds,home=false){
+    this.cancelPendingNeighbor();
     this.resizeFit=home||this.group?{bounds,home}:null;
     if(!this.w)return;
     const b=frame(bounds),mobile=this.w<540;
@@ -120,6 +122,7 @@ export class AtlasMap {
   screen(x,y){return [(x-this.view.x)*this.view.k+this.w/2,(y-this.view.y)*this.view.k+this.h/2];}
   world(x,y){return [(x-this.w/2)/this.view.k+this.view.x,(y-this.h/2)/this.view.k+this.view.y];}
   zoom(factor,x=this.w/2,y=this.h/2){
+    this.cancelPendingNeighbor();
     const [wx,wy]=this.world(x,y);const k=Math.max(.004,Math.min(14,this.view.k*factor));
     if(!this.group && factor>1 && this.bgFrame.w*k*this.dpr>960)this.loadCityBasemap(true);
     this.view={k,x:wx-(x-this.w/2)/k,y:wy-(y-this.h/2)/k};this.resizeFit=null;this.drawSoon();
@@ -150,7 +153,11 @@ export class AtlasMap {
     }
     if(detail && this.boundaries?.layer===this.layer){
       const index=this.boundaries;
-      index.request(viewNW,viewSE,()=>this.drawSoon(),()=>this.actions.boundaryError?.(index));
+      index.request(viewNW,viewSE,()=>{
+        this.drawSoon();this.resolvePendingNeighbor();
+      },()=>{
+        this.actions.boundaryError?.(index);this.resolvePendingNeighbor();
+      },this.pendingNeighbor?.world);
       c.lineWidth=1.25/k;c.strokeStyle="#fff5d4c9";
       for(const a of index.areas){
         if(a.id===this.group.id || a.box.x+a.box.w<viewNW[0] || a.box.x>viewSE[0] ||
@@ -282,8 +289,40 @@ export class AtlasMap {
     }
     c.restore();return found;
   }
+  cancelPendingNeighbor(){
+    if(!this.pendingNeighbor)return;
+    clearTimeout(this.pendingNeighbor.timer);
+    this.pendingNeighbor=null;
+  }
+  deferNeighbor(point,pointerType){
+    const intent=this.actions.neighborIntent?.();
+    if(!this.group || intent==null)return;
+    const world=this.world(...point),c=this.ctx;
+    c.save();c.setTransform(1,0,0,1,0,0);
+    const current=inside(this.group.box,...world) && c.isPointInPath(this.group.path,...world,"evenodd");
+    c.restore();
+    if(current || (this.boundaries && !this.boundaries.pendingAt(world)))return;
+    this.pendingNeighbor={world,point,pointerType,intent,group:this.group,expires:performance.now()+4000,
+      timer:setTimeout(()=>this.cancelPendingNeighbor(),4000)};
+  }
+  resolvePendingNeighbor(){
+    const tap=this.pendingNeighbor;
+    if(!tap || !this.boundaries)return;
+    const [x,y]=this.screen(...tap.world);
+    if(performance.now()>=tap.expires || this.group!==tap.group || this.actions.neighborIntent?.()!==tap.intent ||
+       Math.abs(x-tap.point[0])>.001 || Math.abs(y-tap.point[1])>.001){
+      this.cancelPendingNeighbor();return;
+    }
+    const hit=this.hit(...tap.point),symbol=this.shootingHit(...tap.point,tap.pointerType);
+    if(!hit && !symbol && this.boundaries.pendingAt(tap.world))return;
+    this.cancelPendingNeighbor();
+    if(hit || symbol)this.actions.pick(hit,symbol);
+  }
   events(){
     const el=this.canvas,loc=e=>{const b=el.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top];};
+    // A later gesture or keyboard action supersedes an unresolved map tap.
+    document.addEventListener("pointerdown",()=>this.cancelPendingNeighbor(),true);
+    document.addEventListener("keydown",()=>this.cancelPendingNeighbor(),true);
     el.addEventListener("wheel",e=>{e.preventDefault();this.hover=null;this.zoom(Math.exp(-Math.sign(e.deltaY)*.18),...loc(e));this.actions.hover(null);},{passive:false});
     el.addEventListener("pointerdown",e=>{const p=loc(e);el.setPointerCapture(e.pointerId);this.pointers.set(e.pointerId,p);this.press=p;this.drag=this.pointers.size>1;this.actions.hover(null);if(this.hover?.id)this.drawSoon();this.hover=null;});
     el.addEventListener("pointermove",e=>{const p=loc(e),old=this.pointers.get(e.pointerId);
@@ -299,6 +338,7 @@ export class AtlasMap {
       if(!this.drag&&e.type==="pointerup"){
         const point=loc(e),hit=this.hit(...point),symbol=this.shootingHit(...point,e.pointerType);
         if(hit||symbol)this.actions.pick(hit,symbol);
+        else this.deferNeighbor(point,e.pointerType);
       }
       if(!this.pointers.size){el.classList.remove("drag");this.drag=false;}
     };

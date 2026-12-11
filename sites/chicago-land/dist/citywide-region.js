@@ -99,7 +99,7 @@ function boundaryLayer(layer, bounds) {
         areas.push(...value);
         chunk.state = "ready";
         onChange?.();
-      }).catch(() => {
+      }, () => {
         chunk.state = "failed";
         if (viewport && intersects(chunk)) onError?.();
       }).finally(() => {loading--; pump();});
@@ -109,22 +109,33 @@ function boundaryLayer(layer, bounds) {
     const [left, top, right, bottom] = viewport;
     return c.x <= right && c.y <= bottom && c.x+c.w >= left && c.y+c.h >= top;
   }
-  function queueVisible() {
+  function coversPoint(chunk, [x,y]) {
+    return x>=chunk.x && x<=chunk.x+chunk.w && y>=chunk.y && y<=chunk.y+chunk.h;
+  }
+  function prioritize(point) {
+    if (point) queue.sort((a,b) => Number(coversPoint(b,point))-Number(coversPoint(a,point)));
+  }
+  function queueVisible(point) {
     if (!viewport) return;
     const [left,top,right,bottom] = viewport, x = (left+right)/2, y = (top+bottom)/2;
     const distance = c => Math.hypot(c.x+c.w/2-x,c.y+c.h/2-y);
     queue = chunks.filter(c => c.state==="idle" && intersects(c)).sort((a,b) => distance(a)-distance(b));
+    prioritize(point);
     pump();
   }
   return {
     layer, areas,
-    request(nw, se, change, error) {
+    request(nw, se, change, error, point) {
       onChange = change; onError = error;
       if (viewport && viewport[0]===nw[0] && viewport[1]===nw[1] &&
           viewport[2]===se[0] && viewport[3]===se[1]) return;
       viewport = [...nw,...se];
-      queueVisible();
+      queueVisible(point);
       if (chunks.some(c => c.state==="failed" && intersects(c))) onError?.();
+    },
+    pendingAt(point) {
+      prioritize(point);
+      return chunks.some(c => (c.state==="idle" || c.state==="loading") && coversPoint(c,point));
     },
     pause() {viewport=null; queue=[]; onChange=null; onError=null;},
     retry() {
