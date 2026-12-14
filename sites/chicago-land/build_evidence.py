@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 
+import atlas_inputs as atlas
+
 import duckdb
 import pandas as pd
 from permit_text import public_permit_description
@@ -60,7 +62,7 @@ def history_roster(db, group):
     histories = histories[[str(y) for y in YEARS]].agg("".join,axis=1)
     original = db.execute("""select plot_id,replacement_history from read_parquet(?)
                              join paper_plots using(plot_id) order by plot_id""",
-                          [str(ROOT/"output/site-state-v12/parcel_histories_2010_2025.parquet")]).df().set_index("plot_id")
+                          [str(atlas.file("histories"))]).df().set_index("plot_id")
     assert histories.equals(original.replacement_history) and histories.str.fullmatch("[RNBCAYOV]{16}").all()
     geo_file = HERE/"dist/pilot/plots.json"
     geo = json.loads(geo_file.read_bytes())
@@ -70,7 +72,7 @@ def history_roster(db, group):
     supplemental = db.execute("""select s.plot_id,string_agg(s.predicted_state,'' order by s.year) history
         from read_parquet(?) s join wanted using(plot_id) anti join paper_plots using(plot_id)
         group by s.plot_id having count(*)=16 and count(distinct s.year)=16""",
-        [str(EXHIBIT/"annual_scores/*.parquet")]).df().set_index("plot_id").history
+        [atlas.files("scores")]).df().set_index("plot_id").history
     combined = pd.concat([histories,supplemental]).sort_index()
     assert set(combined.index) == set(all_ids.plot_id) and combined.str.fullmatch("[RNBCAYOV]{16}").all()
     return combined, set(ids)
@@ -79,7 +81,7 @@ def history_roster(db, group):
 def member_addresses(db):
     members = db.execute("""select m.plot_id,m.pin10 from read_parquet(?) m join wanted using(plot_id)
                             order by m.plot_id,m.pin10""",
-                         [str(TRAINING/"parcel_plot_crosswalk.parquet")]).df()
+                         [str(atlas.file("members"))]).df()
     assert not members.pin10.duplicated().any()
     db.register("pilot_members",members)
     # Use the property street address. Every owner and mailing field stays in the local catalog.
@@ -188,19 +190,18 @@ def geometry(db):
 def model_inputs(db):
     fields = ["plot_id", "year", "assessor_class_mode", "building_area_max","assessed_building_value",
               "permit_source_coverage_current", *[f"permit_{k}_count_current" for k in PERMITS]]
-    path = RESEARCH/"homework_v10_full/tabular/shard=*/*.parquet"
     cols = ",".join(fields)
     features = db.execute(f"""select {cols} from read_parquet(?) join paper_plots using(plot_id)
         union all select {cols} from read_parquet(?) join wanted using(plot_id)
         anti join paper_plots using(plot_id)""",
-        [str(path),str(EXHIBIT/"features/*.parquet")]).df().set_index(["plot_id","year"])
+        [atlas.files("tabular"),atlas.files("features")]).df().set_index(["plot_id","year"])
     assert features.index.is_unique
     return features.to_dict("index")
 
 
 def ownership(db):
     rows = db.execute("""select plot_id,map_status,certificate_on_any_member from read_parquet(?)
-        join wanted using(plot_id) where state_2025='V'""", [str(EXHIBIT/"plots_2025.parquet")]).df()
+        join wanted using(plot_id) where state_2025='V'""", [str(atlas.file("inventory"))]).df()
     return rows.set_index("plot_id").to_dict("index")
 
 
@@ -237,7 +238,7 @@ def main(group):
         raise ValueError(f"Build the map for {group} before exporting its evidence.")
     DEST.mkdir(parents=True,exist_ok=True)
     db = duckdb.connect(config={"threads":2,"memory_limit":"512MB"})
-    catalog = (RESEARCH/"plot_year_review_v1/catalog.duckdb").as_posix().replace("'","''")
+    catalog = atlas.file("catalog").as_posix().replace("'","''")
     db.execute(f"attach '{catalog}' as review (read_only)")
     histories, paper_plots = history_roster(db, group)
     pins, address = member_addresses(db)

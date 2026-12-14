@@ -8,6 +8,7 @@ import re
 from tempfile import NamedTemporaryFile
 
 
+PACKET = Path(__file__).resolve().parent / "replication"
 ACCOUNT_FIELDS = (
     "plot_id", "original_pin10", "pin10", "tax_pin", "owner_name_type",
     "is_cha_exempt_owner", "owner_address_name_type", "last_buyer_type",
@@ -57,6 +58,8 @@ def owner_type(value):
 
 
 def export(source_dir, output_dir):
+    if output_dir.resolve().is_relative_to(PACKET.resolve()):
+        raise ValueError("Write ownership extracts outside the frozen replication folder.")
     if source_dir.resolve() == output_dir.resolve():
         raise ValueError("Choose a separate output directory to preserve the source extracts.")
     output_dir.mkdir(parents=True, exist_ok=True)

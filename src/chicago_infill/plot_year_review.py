@@ -300,17 +300,17 @@ class ReviewCatalog:
                  sorted(self.population.excluded_ids) if self.population else [], offset])
         return dict(items=items[:50], has_more=len(items)>50, offset=offset)
 
-    def evidence(self, identity):
-        value = add_class_descriptions(self._evidence(identity))
+    def evidence(self, identity, *, roster_plot=None):
+        value = add_class_descriptions(self._evidence(identity, roster_plot=roster_plot))
         if self.reference_geography:
-            value = self.reference_geography.apply(value)
+            value = self.reference_geography.apply(value, include_roster_footprints=roster_plot is not None)
         if self.commercial:
             value = self.commercial.apply(value)
         if self.tabular:
             value = self.tabular.apply(value)
         return self.population.apply(value) if self.population else value
 
-    def _evidence(self, identity):
+    def _evidence(self, identity, *, roster_plot=None):
         if self.bundle:
             prepared = self.bundle.evidence(identity)
             if prepared is not None:
@@ -319,9 +319,9 @@ class ReviewCatalog:
                 return self.tax_sales.apply(prepared) if self.tax_sales else prepared
         with self.connect() as con:
             plot = rows(con, "SELECT p.*,s.address FROM plots p JOIN search_index s USING(plot_id) WHERE plot_id=?", [identity])
-            if not plot:
+            if not plot and not (roster_plot and roster_plot['plot_id'] == identity and roster_plot['member_pins']):
                 raise ValueError("Unknown plot")
-            plot = plot[0]
+            plot = plot[0] if plot else dict(roster_plot)
             pins = plot["member_pins"]
             placeholders = ",".join("?" for _ in pins)
             # Keep original PIN14/card rows. Summing their areas could double-count tiebacks.
@@ -615,6 +615,29 @@ class DecisionStore:
         return stream.getvalue().encode("utf-8-sig")
 
 
+class LocalReviewHandler(BaseHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+    def send(self, status, content, kind="application/json; charset=utf-8", download=None, cache_control='no-store'):
+        if not isinstance(content, bytes):
+            content = canonical(content).encode()
+        self.send_response(status)
+        for key, value in {"Content-Type":kind, "Content-Length":str(len(content)),
+                "Cache-Control":cache_control, "X-Content-Type-Options":"nosniff",
+                "Content-Security-Policy":"default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; frame-src https://cmap-repos.github.io; frame-ancestors 'none'"}.items():
+            self.send_header(key, value)
+        if download:
+            self.send_header("Content-Disposition", f'attachment; filename="{download}"')
+        self.end_headers()
+        self.wfile.write(content)
+
+    def local_request(self):
+        hosts = {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}
+        return self.headers.get("Host") in hosts and (not self.headers.get("Origin") or
+                self.headers["Origin"] in {"http://"+h for h in hosts})
+
+
 def make_server(catalog, store, port=8769, review_catalog=None, review_store=None, hand_label_archive=None, site_store=None):
     token = secrets.token_urlsafe(32)
     assets = Path(__file__).parent / "plot_review_web"
@@ -691,28 +714,7 @@ def make_server(catalog, store, port=8769, review_catalog=None, review_store=Non
                 cache[key] = value
             return store.with_review_context(cache[key])
 
-    class Handler(BaseHTTPRequestHandler):
-        def log_message(self, *_):
-            pass
-
-        def send(self, status, content, kind="application/json; charset=utf-8", download=None, cache_control='no-store'):
-            if not isinstance(content, bytes):
-                content = canonical(content).encode()
-            self.send_response(status)
-            for key, value in {"Content-Type":kind, "Content-Length":str(len(content)),
-                    "Cache-Control":cache_control, "X-Content-Type-Options":"nosniff",
-                    "Content-Security-Policy":"default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; frame-src https://cmap-repos.github.io; frame-ancestors 'none'"}.items():
-                self.send_header(key, value)
-            if download:
-                self.send_header("Content-Disposition", f'attachment; filename="{download}"')
-            self.end_headers()
-            self.wfile.write(content)
-
-        def local_request(self):
-            hosts = {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}
-            return self.headers.get("Host") in hosts and (not self.headers.get("Origin") or
-                    self.headers["Origin"] in {"http://"+h for h in hosts})
-
+    class Handler(LocalReviewHandler):
         def do_GET(self):
             if not self.local_request():
                 return self.send(403, {"error":"Local access only"})

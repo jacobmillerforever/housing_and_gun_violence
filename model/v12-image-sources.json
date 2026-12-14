@@ -1,0 +1,72 @@
+{
+  "cloud_manifest_sha256": "7e55358471ddd7811a6a96ecd107af352267edeebf6be5a75503c9085ee11c58",
+  "source_tiles_sha256": "feca8cd6f2eac1859f579149015b4aaf903ac490207ec37d105174c0cc630a96",
+  "archive_inputs_sha256": "9c20c7561c619883e3cc058bf923d41b81279bca76d3821b3305133701463795",
+  "rows_per_year": 523200,
+  "annual_sha256": {
+    "2010": {
+      "geometry": "b291a4ea7ee2f3ecd0277c28887bb9138a7a83e1fb357dc542f1135a465524a0",
+      "images": "a157e67d26839a419a2ceba3f24910db34b9cb5b42b86592eae11c28c84164fd"
+    },
+    "2011": {
+      "geometry": "2c2b19267b42e03b0dc22350bcbbcda5bbca1241ab4f3e49e5a862cfadfe8a52",
+      "images": "aa527289f2e6f1e3a9aff6f8be82c4dcfa5dff317304b0614c4de45e8a20ebb3"
+    },
+    "2012": {
+      "geometry": "f7d9a12776549581436144228fe7a954f0545d94740bcbd9bbd2cbf0997240e1",
+      "images": "7c20c6b2f22b32ecbfd87b930fc1d501befd27f2f6b6a3fbe96ff3aab22e7eeb"
+    },
+    "2013": {
+      "geometry": "ac731794d234dcea35e0fa41be954505a1e866a25adf49ab5fc0842e64ab528a",
+      "images": "f6aa7d51534719d48b2759ac4970b8c360d368351f91376396c2099d983731f1"
+    },
+    "2014": {
+      "geometry": "13df8b52b7eebd5b533c695edddbc430c8429b40b07de2df12e1608bfa606aa8",
+      "images": "0e01b512cd536aa808c6383399e10fb9ae280c228236c3240444b812b2c0ea05"
+    },
+    "2015": {
+      "geometry": "04956273a69120b9ffe80cbfe19e1e576d254a4681796f57dfc10b1b84ed6291",
+      "images": "928c1d5f05f58b2857c89618c310f04cad6b3d7b5a9249242d83b19a00ea83be"
+    },
+    "2016": {
+      "geometry": "64a96a06933a46df6c457e37752ec831d8601e7ba1d2d49f405956bcae387ff4",
+      "images": "c18cf2eba89b901dbe89c9653e9296eb6d6aaa0f4e972ee9c9952bee5b3eeca5"
+    },
+    "2017": {
+      "geometry": "503b4bb0dd537637cc7b9394ffea9bbaecbbb7d768161dc8bf0d5e3bc9a26032",
+      "images": "c86aa2aedc90b569ea00a2d31ea8ceced9875647fd3269a8a9667687f1929fe4"
+    },
+    "2018": {
+      "geometry": "b4ee39a353c2e4239ba98e173208054239df69cfeb2abc22068689130e960c89",
+      "images": "74ba94bc1374986319dc2564321070e09b49d0b990db74fc8d2ff4d28dafb43a"
+    },
+    "2019": {
+      "geometry": "245af5fc12327610694f1ac81b46c14c3c7720629733f940a46a282e93f11b4f",
+      "images": "6e1baf9e3a2e10cbd74ca5f836eb7b5d0dff16bf1627449fc769c29adcf6cdca"
+    },
+    "2020": {
+      "geometry": "292bdf36510f05775e0977881df177dbd934b8f3c9155f68fc370e6aa4538a9f",
+      "images": "60c9e770953b925b173dc63b49e3ade702f8ccc9d0dac155c9eff16b8f2b4919"
+    },
+    "2021": {
+      "geometry": "b15f6ef65876172e850be890bb22431a998b7dfbbf4cf334a7bb65b53902ed1f",
+      "images": "c43697e6da12cea594a43285bb221d503bdc949de275ccd34dbe18d020d2a49a"
+    },
+    "2022": {
+      "geometry": "f26778f0f50a61c647e0db6a2da351e329039d3f5c7ae95d3b578cf512bde2a6",
+      "images": "8dc2cc29ab5d190c9c20d1b475fd8311fc66a7208d7ec4e3505c46a8f023c97e"
+    },
+    "2023": {
+      "geometry": "305a120950978693b80ade098a2e8533de02fb293a9161a3b2a30ab0e9ff9943",
+      "images": "0f31bf874567be3795c3a087a1e1e05fd0cd13a582c172e4a110f3dc04e2448d"
+    },
+    "2024": {
+      "geometry": "8dd2faab85dec76c0fceae0cebc6b34880dd77aeb30b4246682d11c2b085945b",
+      "images": "ddb998bae243dad8188caf0eae731be6fc666f828316a102bc7c007ab97c3748"
+    },
+    "2025": {
+      "geometry": "770ff17b38baa5a10cde0b168a71f3b70de8a8e73da4999c488892c4751fb20c",
+      "images": "3cfe1d00065aceceb0e8d313ce40e975e383f549373ef7f987f5dfac59118b5f"
+    }
+  }
+}

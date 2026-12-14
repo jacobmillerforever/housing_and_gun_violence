@@ -9,6 +9,8 @@ import json
 from pathlib import Path
 import re
 
+import atlas_inputs as atlas
+
 import duckdb
 import numpy as np
 import pandas as pd
@@ -40,18 +42,18 @@ def compact(path, obj):
 
 def addresses(db, selected):
     db.register("selected_ids", pd.DataFrame({"plot_id": list(selected)}))
-    paths = sorted(str(p) for p in (ROOT/"data/interim/addresses").glob("*/2025/*.parquet"))
+    paths = atlas.files("addresses")
     records = db.execute("""
         SELECT DISTINCT m.plot_id, upper(trim(a.prop_address_full))
         FROM selected_ids JOIN read_parquet(?) m USING(plot_id)
         JOIN read_parquet(?) a USING(pin10)
         WHERE nullif(trim(a.prop_address_full), '') IS NOT NULL ORDER BY 1,2
-        """, [str(SAMPLE/"parcel_plot_crosswalk.parquet"), paths]).fetchall()
+        """, [str(atlas.file("members")), paths]).fetchall()
     aliases = defaultdict(list)
     for plot_id, address in records:
         aliases[plot_id].append(address)
     # The assembled research catalog also has historical property addresses.
-    with duckdb.connect(str(RESEARCH/"plot_year_review_v1/catalog.duckdb"), read_only=True) as review:
+    with duckdb.connect(str(atlas.file("catalog")), read_only=True) as review:
         review.register("selected_ids", pd.DataFrame({"plot_id": list(selected)}))
         for plot_id, address in review.execute("""
                 SELECT plot_id,address FROM selected_ids JOIN search_index USING(plot_id)
@@ -93,7 +95,7 @@ def extract_plots(db, group, boundary):
     keep = shapely.covers(boundary, pts) | nearby.plot_id.isin(fixed.plot_id)
     nearby = nearby[keep].set_index("plot_id")
     db.register("nearby_ids", pd.DataFrame({"plot_id": nearby.index}))
-    study_path = str(ROOT/"output/site-state-v12/parcel_histories_2010_2025.parquet")
+    study_path = str(atlas.file("histories"))
     histories = dict(db.execute("""
         SELECT plot_id,replacement_history FROM read_parquet(?) JOIN fixed_ids USING(plot_id)
         """, [study_path]).fetchall())
@@ -102,7 +104,7 @@ def extract_plots(db, group, boundary):
         SELECT a.plot_id, string_agg(predicted_state,'' ORDER BY year),count(*),count(DISTINCT year)
         FROM read_parquet(?) a JOIN nearby_ids USING(plot_id) ANTI JOIN read_parquet(?) f USING(plot_id)
         GROUP BY a.plot_id
-        """, [str(SUPPLEMENT/"annual_scores/*.parquet"), study_path]).fetchall()
+        """, [atlas.files("scores"), study_path]).fetchall()
     for plot_id, history, n, nyears in supplemental:
         assert n == nyears == 16
         histories[plot_id] = history
@@ -119,11 +121,11 @@ def extract_plots(db, group, boundary):
     members = dict(db.execute("""
         SELECT plot_id,list(pin10 ORDER BY pin10) FROM selected_ids
         JOIN read_parquet(?) USING(plot_id) GROUP BY plot_id""",
-        [str(SAMPLE/"parcel_plot_crosswalk.parquet")]).fetchall())
+        [str(atlas.file("members"))]).fetchall())
     owners = db.execute("""
         SELECT plot_id,state_2025, map_status, certificate_on_any_member
         FROM selected_ids JOIN read_parquet(?) USING(plot_id)
-        """, [str(SUPPLEMENT/"plots_2025.parquet")]).fetchdf().set_index("plot_id")
+        """, [str(atlas.file("inventory"))]).fetchdf().set_index("plot_id")
     for plot_id, value in owners.state_2025.items():
         assert histories[plot_id][-1] == value
     selected["inventory"] = selected.index.isin(owners.index)
@@ -148,12 +150,11 @@ def permit_records(db, boundary, aliases, episodes):
     prior_links = db.execute("""
         SELECT distinct plot_id, number FROM read_parquet(?) JOIN selected_ids USING(plot_id)
         WHERE number IS NOT NULL""",
-        [str(RESEARCH/"vacancy_tabular_v1/events/permit_events.parquet")]).fetchall()
+        [str(atlas.file("events"))]).fetchall()
     by_number = defaultdict(set)
     for plot_id, number in prior_links:
         by_number[str(number).upper().lstrip("B")].add(plot_id)
-    snapshot = ROOT/"data/interim/city_permits/2026-09-21T1652530420770000-1c9873"
-    files = [str(p) for p in snapshot.glob("*/*.parquet") if p.parent.name in set(map(str,YEARS))]
+    files = atlas.files("permits")
     west,south,east,north = projected(boundary,TO_WORLD).bounds
     permits = db.execute("""
         SELECT DISTINCT permit_,cast(issue_date AS DATE) issued,
@@ -196,13 +197,13 @@ def export(group, out):
         raise ValueError("Unknown study block group: " + group)
     boundary = shapely.from_wkb(bg.geometry_wkb_3435.iloc[0])
     plots, aliases, members = extract_plots(db,group,boundary)
-    ep = pd.read_csv(STUDY/"parcel_episodes.csv",dtype={"block_group_geoid":str})
+    ep = pd.read_csv(atlas.file("episodes"),dtype={"block_group_geoid":str})
     ep = ep[ep.block_group_geoid.eq(group)]
     episodes = ep.groupby("plot_id").construction_onset.min().astype(int).to_dict()
     assert set(episodes) <= set(plots[plots.study].index)
     demo, permits = permit_records(db,boundary,aliases,episodes)
     db.close()
-    original = pd.read_parquet(STUDY/"treatment_panel.parquet", filters=[("block_group_geoid","=",group)]).set_index("year")
+    original = pd.read_parquet(atlas.file("panel"), filters=[("block_group_geoid","=",group)]).set_index("year")
     assert set(original.index) == set(YEARS)
     rows, years = [], []
     origin = np.round([plots.lon.min(),plots.lat.min()],6)

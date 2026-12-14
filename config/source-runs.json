@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "sources": {
+    "acs": {
+      "run": "2026-09-21T1844425479020000",
+      "sha256": "aaeb2b448bab20623b78894f6d05965c50404e7e798d23b01d5c22ca43d41265"
+    },
+    "addresses": {
+      "run": "2026-09-21T1653015092360000-d8ae89",
+      "sha256": "cc21b1d09f31685dd54de77bf72323603d518145a8d66dfd5206e83b93f1eb40"
+    },
+    "assessor_permits": {
+      "run": "2026-09-21T1736188892830000-f8e170",
+      "sha256": "f7c12703b7e0c2164461d8324bcbf5e54ee0d037097167bfb4e06113331ed389"
+    },
+    "assessor_township_map": {
+      "run": "2026-09-21T1746311144480000",
+      "sha256": "ff3de5b2e747b54884aaee8b78949835210bca42726afe0761d72997454e258d"
+    },
+    "calls_for_service": {
+      "run": "2026-09-21T1935345059560000",
+      "sha256": "74e5a9eb06a316f50bf1febcbaa810a64d2477ee9fe2bf26c0b182fd706a9dc0"
+    },
+    "cclba_index": {
+      "run": "2026-09-21T1746196500050000",
+      "sha256": "435fb06ea55755c2d4d14e207cf29aaaa0010e41c41b0114c7fac0e916c4b714"
+    },
+    "cclba_transactions_example": {
+      "run": "2026-09-21T1746288723830000",
+      "sha256": "1b3a656bf583792324fddf03c6411ff8ab6e6b2e683d6ab7ad82c7ded5164311"
+    },
+    "census_tracts_2010": {
+      "run": "2026-09-21T1801492975380000",
+      "sha256": "edd7fa3f1769deb19eff3e0b9c67143880077d0ac96912e67a640bf8b8b435e2"
+    },
+    "census_tracts_2020": {
+      "run": "2026-09-21T1802080869840000",
+      "sha256": "19deec123eccec92808d695d8a2ba181e0aa8fca60a4656969892600009c073b"
+    },
+    "characteristics": {
+      "run": "2026-09-21T1702010539080000-323f8b",
+      "sha256": "cc0b11fdbc9800b6d3896b449104fac255390712c3536572aebc09765f71b238"
+    },
+    "characteristics_geo_supplement_000": {
+      "run": "2026-09-21T1758577142300000-62866d",
+      "sha256": "44748e9174c26d05a6bff14d9449bfd70183e5a4338df571ed469478944d4a93"
+    },
+    "chicago_boundary": {
+      "run": "2026-09-21T1742082155150000-1f7917",
+      "sha256": "41278ad7de85e8b003bc098a365141f6a7f8cdbb65db694035e7a1ff1310d2f7"
+    },
+    "city_land": {
+      "run": "2026-09-21T1652530420770000-7d8a8e",
+      "sha256": "400f8e39def4ac2fcc3828b69f5c4da0191d2502537f2177dad4583060a3237c"
+    },
+    "city_permits": {
+      "run": "2026-09-21T1652530420770000-1c9873",
+      "sha256": "d8c6603cd977e6343f99e60b129912fbd5e5a66d868a9513b6a6bd9330995703"
+    },
+    "cmap_2010": {
+      "run": "2026-09-21T1750070643130000",
+      "sha256": "10c6e42157e0af1d064028b25834fa40c560ed9ad4a9d2479954d183d7503e12"
+    },
+    "cmap_2020": {
+      "run": "2026-09-21T1750070643130000",
+      "sha256": "5cefd001d080c8107e96e20af3341dc0d00ce59c73ce18f94cf90ba4cecc1d3c"
+    },
+    "crime_arrests": {
+      "run": "2026-09-21T1935345059560000",
+      "sha256": "fddbb5473ed2a637bbde14f7996f6a167e21083897630a2d012c3167e55e1782"
+    },
+    "crimes": {
+      "run": "2026-09-21T1935345059560000",
+      "sha256": "d6ce1c3f2e94182d131ef079e7426778144e3fd77052fbd97d58cf17a2a606e8"
+    },
+    "doh_workbook": {
+      "run": "2026-09-21T1746184990670000",
+      "sha256": "644988310ae05b14c11c7196c295c1d1fa73490409c731d81e84165be18da475"
+    },
+    "evans_release": {
+      "run": "2026-09-21T1746292318810000",
+      "sha256": "5b0f4a3b94c90f11e25c36391f8dadf2c125d0a5900a1fc5ca5115f7f6bba3aa"
+    },
+    "exempt": {
+      "run": "2026-09-21T1742101478000000-9da6d8",
+      "sha256": "f8de60bfae79bd274699cb407764e4e811fd53a3ccc5166fd206e74cea192dac"
+    },
+    "exempt_geo_supplement_000": {
+      "run": "2026-09-21T1759041407210000-cd3e46",
+      "sha256": "a54fd5b63f569a0dece978fa346a932c2d40cef8a1a4b8d5ed86030454cac32b"
+    },
+    "footprints": {
+      "run": "2026-09-21T1742082183400000-5fde7d",
+      "sha256": "9682f13e3b63598a8748b40d63477471ef756921771324c59e4817d065a3751c"
+    },
+    "geometry_2010": {
+      "run": "2026-09-21T1743016351760000-c95412",
+      "sha256": "1abb579fedb2b6afae2f4a7604b0ed52c58b96afd0c30b286a8c753aa8ee2ef2"
+    },
+    "geometry_2014": {
+      "run": "2026-09-21T1904579468370000",
+      "sha256": "ccb210f5ba5284f32b7e7ec101ae2021022927538e24bc3618b395274c7c1439"
+    },
+    "geometry_2015": {
+      "run": "2026-09-21T1904579468370000",
+      "sha256": "f5b9194b19e0d6a5902dd8ad4c5a8ba566530654f629838e02c085ace81c2949"
+    },
+    "geometry_2019": {
+      "run": "2026-09-21T1744200892120000-8d9415",
+      "sha256": "8d4eb0e05d7830904e921755f9f5e89feda239eb1ceca8b3b8607ad58efaa43b"
+    },
+    "geometry_2020": {
+      "run": "2026-09-21T1744451042360000-830285",
+      "sha256": "926bcad4e462f440a3164faebcef37654d7593ade1e56871253e6b4ebf5f9629"
+    },
+    "geometry_2021": {
+      "run": "2026-09-21T1745072396530000-572855",
+      "sha256": "54abd063690a1cb881b75ef2dea0ad70fddf6f34a4f6c2874e28a6027ad5d085"
+    },
+    "missing_middle_guide": {
+      "run": "2026-09-21T1746296834790000",
+      "sha256": "8b7479fe638d8b8ebab0c7b6f842f35c0a5f8c625d4ee83bb39ad9f79e44d0f3"
+    },
+    "sales": {
+      "run": "2026-09-21T1735109311080000-f8ab6f",
+      "sha256": "352351114af5f59d226f859143edca359d5195bc11e391b0d40453e22a1b8a81"
+    },
+    "sales_geo_supplement_000": {
+      "run": "2026-09-21T1759026311690000-b856eb",
+      "sha256": "d1f9bf118b0ae57b5059555d413d9331bd6d46fd10f0a548e0f31580d6fbbeee"
+    },
+    "scavenger": {
+      "run": "2026-09-21T1742298403600000-84e138",
+      "sha256": "ea663027537ab88e4619545f88f7d4977591a1837c64ed6da5887f43b3d9dff9"
+    },
+    "shooting_homicide_victims": {
+      "run": "2026-09-21T1935345059560000",
+      "sha256": "181ce15a51e088f52f82d870ab64d8a536e51f3efaa351b24534e68415ea8e7c"
+    },
+    "shotspotter_alerts": {
+      "run": "2026-09-21T1935345059560000",
+      "sha256": "5eb27c17d22a0b414b0c9b6c2f016bdbeb89d96a05e8381aa61b65c7bf803893"
+    },
+    "tif_expenditures": {
+      "run": "2026-09-21T1742519377390000-0d9ef5",
+      "sha256": "b37597b69ba46eb3d4faef199f09e6e5d5bf6ba2d7c381cfd3ed3ba3da88d22f"
+    },
+    "tif_projects": {
+      "run": "2026-09-21T1742476413380000-4eb6ff",
+      "sha256": "e889276c6413f18e623c1dfd475de1c89cbcfdce43639698e203b5ff4d5b5291"
+    },
+    "tif_report_index": {
+      "run": "2026-09-21T1746301930700000",
+      "sha256": "d6b6dcca6176de44625ff4bfa74f69e2ab33ccf19e18175cf10f8df04cbc6e3c"
+    },
+    "trace_addresses": {
+      "run": "2026-09-21T1703263823760000-e7ea0c",
+      "sha256": "f2a34e7a6e84c68bea1db27c3762fd3e5bf2766acfb028f1760e4b858cfcae18"
+    },
+    "trace_assessor_permits": {
+      "run": "2026-09-21T1703316479760000-411319",
+      "sha256": "4f64a97392ae42054d73639f85d953769ae366847a4f5a00feadb8d2b2a1086f"
+    },
+    "trace_characteristics": {
+      "run": "2026-09-21T1703287413690000-7aa820",
+      "sha256": "fcb8b0c9c6532e3e489d8a27aca77ca91ea2d05b7de762cffb31af74dd706c9f"
+    },
+    "trace_city_land": {
+      "run": "2026-09-21T1703234559690000-4452c6",
+      "sha256": "c4aef967e7dc6640f3fd20faf0c13caa3c6d0487a4f07891bdb67cb57850bcf0"
+    },
+    "trace_city_permits": {
+      "run": "2026-09-21T1703234559690000-7acc60",
+      "sha256": "52857fa2b5d97f150cd79a8bbf35cfafef1055dce516aa92d10389b9fbb94be3"
+    },
+    "trace_sales": {
+      "run": "2026-09-21T1703311475400000-902710",
+      "sha256": "2aabf77eeb6742444abb65e1d268a8661e1c10ddf48fae334131fba31a92223d"
+    },
+    "trace_universe": {
+      "run": "2026-09-21T1703260268190000-2b0f9a",
+      "sha256": "4357b595b3759167c136febe526aeb28e2b9ac87a084f2e823f4238104a8b986"
+    },
+    "trace_values": {
+      "run": "2026-09-21T1703288004980000-b73e5b",
+      "sha256": "499dcf9393eeb47bedcb9a16e7f2b2707b40233837585efbd5f161adf963714f"
+    },
+    "universe": {
+      "run": "2026-09-21T1652530420770000-0cdb29",
+      "sha256": "93987a23634a0c3c391e134cc2e42482434d6990e25de073492f14b6784ca6a6"
+    },
+    "values": {
+      "run": "2026-09-21T1732544643200000-b0c4eb",
+      "sha256": "3094b9d9b5dbcf00a50fd4914643c4abe94689f5c6888f3554019890b7a53dd2"
+    },
+    "values_geo_supplement_000": {
+      "run": "2026-09-21T1759001513300000-24b357",
+      "sha256": "b40fead942384842eb56f0e6c4eddedc2455391e6e68c7e36d11c8bcb184d72e"
+    },
+    "violations": {
+      "run": "2026-09-21T1742082155150000-59b423",
+      "sha256": "22e211f94584a2692b31635a02c810e3e85c1d157c98d04d1ca9f68485cfc37d"
+    }
+  },
+  "crime": {
+    "run": "2026-09-21T1935345059560000",
+    "sha256": "6a9e6fd8719c02aeea3a60e8a8c9cb00b950ec1710be9a992ebc7279c0497fe9"
+  }
+}

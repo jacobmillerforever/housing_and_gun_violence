@@ -2,27 +2,18 @@
 
 Work from the repository root, where `model/` and `paper/` sit side by side. Git records changes to the study, and `dist/` holds generated downloads. [Day-to-day research workflow](research-workflow.md)
 
-## First push to GitHub
+## Identify the publication
 
-1. Create an empty repository in the GitHub account or organization that should own it. Choose its visibility and leave the README, license, and .gitignore options unchecked. [Create a repository](https://github.com/new)
-2. Copy the HTTPS or SSH URL from the new repository. In PowerShell at the study root, substitute that URL below. Git may open a sign-in prompt.
-3. Push the tagged paper edition when you want the reader to have a permanent link to that version.
+The [public repository](https://github.com/jacobmillerforever/housing_and_gun_violence) already has an origin. Check the [project manifest](../MANIFEST.md). On the research computer, compare the intended revision with the snapshot recorded in `metadata/workspace/index.html`. The original paper tag and subsequent updates on main are distinct revisions. Use the recorded commit behind the packet you intend to distribute.
 
-```sh
-git remote add origin https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git
-git remote -v
-git push -u origin main
-git push origin paper-2010-2025-v12
-```
-
-Use `git remote add` once. After that, push later commits with `git push`. Branches under `explore/` stay local until you choose to push them. [GitHub's guide to publishing existing code](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
+The GitHub repository, local submission ZIP, source download, Firebase Hosting release and Cloud Run service have separate publication histories. Building a ZIP affects only local files. Before publishing, inspect its file list and compare the packet hashes. Keep private review data and inventories out of the public bundle.
 
 ## Publish a paper edition
 
-Link your website to the PDF at `paper/replication/Paper.pdf` or host the browser edition starting at `paper/paper.html`, retaining the relative paths under `paper/`. To provide a download, build the tagged edition from the repository root.
+Link your website to the PDF at `paper/replication/Paper.pdf` or host the browser edition starting at `paper/paper.html`, retaining the relative paths under `paper/`. To inspect the original tag without replacing the current download, give it its own output path.
 
 ```sh
-python scripts/package_release.py public --ref paper-2010-2025-v12
+python scripts/package_release.py public --ref paper-2010-2025-v12 --output runs/original-tag/public.zip
 ```
 
 The default output is `dist/chicago-construction-2010-2025.zip`. The builder reads the specified Git revision and verifies its frozen paper inputs. A run without `--ref` uses the last commit on the current branch. A new tracked module or exhibit enters the next release with its commit. The archive's generated file inventory allows an extracted download to be repacked without Git.

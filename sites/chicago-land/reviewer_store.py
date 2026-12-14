@@ -11,6 +11,8 @@ from pathlib import Path
 
 
 STATES = ('R', 'N', 'B', 'C', 'A', 'Y', 'O', 'V')
+BATCH_SIZE = 8
+YEARS = range(2010, 2026)
 SNAPSHOT_COLUMNS = ('plot_id', 'year', 'state', 'model_state', 'note', 'version', 'published_at')
 ROOT = Path(__file__).resolve().parents[2]
 PRIVATE = ROOT / 'data/private/reviewer-labels'
@@ -31,21 +33,18 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec='microseconds')
 
 
-def review_years(switchers, histories):
+def review_years(plots, histories):
     """Use the actual parcel's onset and the original annual panel to anchor every edit."""
-    with switchers.open(encoding='utf-8') as handle:
-        onset = {row['id']: row['onset'] for row in json.load(handle)['plots']}
+    years = {p['id']: YEARS if p['first'] else (p['onset'] - 1, p['onset']) for p in plots}
     valid = {}
     with histories.open(encoding='utf-8', newline='') as handle:
         for row in csv.DictReader(handle):
-            year = onset.get(row['plot_id'])
-            if year is not None:
-                for selected in (year - 1, year):
-                    state = row[str(selected)]
-                    if state not in STATES:
-                        raise ValueError(f"Unexpected panel label for {row['plot_id']} in {selected}")
-                    valid[row['plot_id'], selected] = state
-    if len(valid) != len(onset) * 2:
+            for selected in years.get(row['plot_id'], ()):
+                state = row[str(selected)]
+                if state not in STATES:
+                    raise ValueError(f"Unexpected panel label for {row['plot_id']} in {selected}")
+                valid[row['plot_id'], selected] = state
+    if len(valid) != sum(map(len, years.values())):
         raise ValueError('Incomplete parcel histories for the reviewer index')
     return valid
 
@@ -60,12 +59,13 @@ def materialize_model(snapshot, output):
 
 
 class DraftStore:
-    def __init__(self, directory, valid, materialize=materialize_model):
+    def __init__(self, directory, valid, materialize=materialize_model, *, roster=()):
         self.directory = Path(directory)
         self.directory.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.db = self.directory / 'review.sqlite3'
         self.valid = valid
         self.plots = {plot for plot, year in valid}
+        self.first = {p['id']: p for p in roster if p['first']}
         self.materialize = materialize
         with closing(self.connect()) as db, db:
             db.executescript('''
@@ -77,6 +77,8 @@ class DraftStore:
                 CREATE TABLE IF NOT EXISTS published (
                     plot_id TEXT NOT NULL, year INTEGER NOT NULL, version INTEGER NOT NULL,
                     published_at TEXT NOT NULL, PRIMARY KEY(plot_id, year));
+                CREATE TABLE IF NOT EXISTS deferred (plot_id TEXT PRIMARY KEY);
+                CREATE TABLE IF NOT EXISTS review_notes (plot_id TEXT PRIMARY KEY, note TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS releases (
                     release_id TEXT PRIMARY KEY, selection_key TEXT UNIQUE NOT NULL, published_at TEXT NOT NULL,
                     selected_count INTEGER NOT NULL, held_count INTEGER NOT NULL);
@@ -105,9 +107,76 @@ class DraftStore:
         with closing(self.connect()) as db:
             return {'labels': self._rows(db, plot), **({'plot_id': plot} if plot is not None else {})}
 
-    def save(self, plot, labels):
+    def batch(self):
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN')
+            saved = {(r['plot_id'], r['year']): r['state'] for r in db.execute(HEADS)}
+            deferred = {r[0] for r in db.execute('SELECT plot_id FROM deferred')}
+        plots = []
+        for pid, plot in self.first.items():
+            years = (plot['onset'] - 1, plot['onset'])
+            plots.append({**plot, 'model': [self.valid[pid, y] for y in years],
+                          'human': [saved.get((pid, y)) for y in years], 'deferred': pid in deferred})
+        return {'plots': plots, 'pageSize': BATCH_SIZE}
+
+    def defer(self, plot, deferred, note=None):
+        if not isinstance(plot, str) or plot not in self.first or type(deferred) is not bool:
+            raise EditorError('Choose a first-year plot to include or set aside.')
+        with closing(self.connect()) as db, db:
+            if deferred:
+                db.execute('INSERT OR IGNORE INTO deferred VALUES (?)', (plot,))
+            else:
+                db.execute('DELETE FROM deferred WHERE plot_id=?', (plot,))
+            if note is not None:
+                db.execute('INSERT OR REPLACE INTO review_notes VALUES (?, ?)', (plot, note))
+        return {'deferred': deferred}
+
+    def annual(self, plot):
+        if plot not in self.first:
+            raise EditorError('Choose a first-year switcher plot.', 404)
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN')
+            note = db.execute('SELECT note FROM review_notes WHERE plot_id=?', (plot,)).fetchone()
+            return {'plot': self.first[plot], 'note': note[0] if note else '',
+                    'model': [self.valid[plot, y] for y in YEARS], 'labels': self._rows(db, plot)}
+
+    def approve(self, page, items):
+        if type(page) is not int or not 0 <= page * BATCH_SIZE < len(self.first):
+            raise EditorError('Choose a batch from the first-year roster.')
+        ids = list(self.first)[page * BATCH_SIZE:(page + 1) * BATCH_SIZE]
+        if not isinstance(items, list) or not 1 <= len(items) <= 2 * len(ids):
+            raise EditorError('Choose comparison years on this page.')
+        seen = set()
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN IMMEDIATE')
+            for item in items:
+                if not isinstance(item, dict):
+                    raise EditorError('Invalid comparison year.')
+                plot, year, state = item.get('plot_id'), item.get('year'), item.get('state')
+                if plot not in ids or type(year) is not int or (plot, year) in seen:
+                    raise EditorError('Choose unique comparison years on this page.')
+                onset = self.first[plot]['onset']
+                if year not in (onset - 1, onset) or self.valid[plot, year] != state:
+                    raise EditorError('The displayed model label differs from the paper history.', 409)
+                seen.add((plot, year))
+                if db.execute('SELECT 1 FROM deferred WHERE plot_id=?', (plot,)).fetchone():
+                    raise EditorError('A plot was set aside. Reload this batch before approving.', 409)
+                head = db.execute('SELECT state FROM revisions WHERE plot_id=? AND year=? ORDER BY version DESC LIMIT 1',
+                                  (plot, year)).fetchone()
+                if head:
+                    if head['state'] != state:
+                        raise EditorError('A label was corrected. Reload this batch before approving.', 409)
+                    continue
+                db.execute('INSERT INTO revisions VALUES (?, ?, 1, ?, ?, ?, ?)',
+                           (plot, year, state, state, '', now()))
+        return {'plots': len({plot for plot, _ in seen}), 'years': len(seen)}
+
+    def save(self, plot, labels, *, full_history=False):
         self.check_plot(plot)
-        if not isinstance(labels, list) or not 1 <= len(labels) <= 2:
+        if full_history:
+            if plot not in self.first or not isinstance(labels, list) or len(labels) != len(YEARS):
+                raise EditorError('Review all sixteen years for this first-year plot.')
+        elif not isinstance(labels, list) or not 1 <= len(labels) <= 2:
             raise EditorError('Select one or both comparison years.')
         seen = set()
         with closing(self.connect()) as db, db:
@@ -119,6 +188,8 @@ class DraftStore:
                 note = item.get('note', '')
                 if type(year) is not int or (plot, year) not in self.valid or year in seen:
                     raise EditorError('Select unique parcel comparison years.')
+                if not full_history and plot in self.first and year not in (self.first[plot]['onset'] - 1, self.first[plot]['onset']):
+                    raise EditorError('Select one of the two comparison years.')
                 if state not in STATES or not isinstance(note, str) or len(note) > 2000:
                     raise EditorError('Choose a supported site state and a note under 2,001 characters.')
                 if type(version) is not int or not 0 <= version < 2**63:
@@ -132,6 +203,8 @@ class DraftStore:
                     raise EditorError('A newer draft exists. Reload this parcel before saving.', 409)
                 db.execute('INSERT INTO revisions VALUES (?, ?, ?, ?, ?, ?, ?)',
                            (plot, year, version + 1, state, self.valid[plot, year], note, now()))
+            if full_history:
+                db.execute('DELETE FROM deferred WHERE plot_id=?', (plot,))
             return {'plot_id': plot, 'labels': self._rows(db, plot)}
 
     def publish(self, items):

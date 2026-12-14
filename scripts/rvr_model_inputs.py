@@ -43,7 +43,7 @@ def take_rows(stream,archive,key,ix):
     return np.stack(vals)
 
 
-def fetch(wanted=None,destination=DATA,byte_limit=2**30,request_limit=5000):
+def fetch(wanted=None,destination=DATA,byte_limit=2**30,request_limit=5000,cloud=None):
     from cmap_training_release import GCSZip
     from context_local_cloud import LocalCloud
     files=destination/'tensors'
@@ -51,7 +51,7 @@ def fetch(wanted=None,destination=DATA,byte_limit=2**30,request_limit=5000):
     inputs=json.loads((RESEARCH/'site_state_v7_full_panel_v1/full_inputs.json').read_text())
     s=pd.read_parquet(QUEUE/'split_manifest.parquet') if wanted is None else wanted[['plot_id']].copy()
     s['shard']=s.plot_id.map(lambda p:int(hashlib.md5(p.encode()).hexdigest()[:8],16)%128)
-    cloud=LocalCloud(inputs['hidden_bucket'])
+    cloud=cloud or LocalCloud(inputs['hidden_bucket'])
     request=cloud.session.request
     guard=threading.Lock()
     ledger_path=destination/'cloud_read_meter.json'

@@ -2,9 +2,9 @@
 
 For current work, edit the manuscript and run the [paper workflow](README.md) from the active repository. The [replication notebook](replication/Replication.ipynb) reconstructs the published analysis using the accompanying tables and images.
 
-The commands below document the original exhibit builders. Their scripts and manuscript sources are preserved locally under `archive/legacy-workspace/`. To revisit one on the author's Windows machine, first run `Set-Location archive/legacy-workspace` from the active repository. Relative file names below refer to that historical workspace. Its `data/`, `output/`, source metadata and Python environment are shared with the active checkout. Some older builders depend on the original machine's file paths or cloud access. Edits to the archived `paper/` affect its own manuscript copy. Builders that write to `output/` change the shared local results. Review the resulting differences and promote the relevant code, inputs and exhibits into the active workflow.
+The commands below record how earlier exhibits were produced. Treat them as historical evidence only. Do not execute these commands in the archived workspace. Its Windows junctions lead to live data, results and tools. Earlier source is in `archive/legacy-workspace/`. For a former output path, consult the local move journal at `archive/project-history/moves.csv` on the research computer. Use the [project manifest](../MANIFEST.md) for maintained entry points.
 
-## Refresh the underlying data or estimates
+## Original data and estimate commands
 
 The population fetch caches 2020 Census block counts and internal points for Cook and DuPage counties. The introduction builder uses them to allocate the annual estimates in `output/data/chicago_block_group_population_and_housing_2010_2025.csv` to community areas. The other commands rebuild the V12 animation and descriptive exhibits. Review the prose against `exhibits/introduction-results.json` after changing inputs.
 

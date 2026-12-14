@@ -19,7 +19,7 @@ function button(text, action) {
   return node;
 }
 
-async function api(path, payload, csrfToken) {
+export async function api(path, payload, csrfToken) {
   const options = {cache:"no-store", credentials:"same-origin", redirect:"error"};
   if (payload !== undefined) Object.assign(options, {
     method:"POST", headers:{"Content-Type":"application/json", "X-Editor-CSRF":csrfToken},
@@ -35,7 +35,7 @@ async function api(path, payload, csrfToken) {
   return response.json();
 }
 
-function session() {
+export function session() {
   if (!sessionRequest) sessionRequest = api("session").then(result => {
     if (!result.editor || !result.csrfToken) throw new Error("Owner session required");
     return result;
@@ -223,7 +223,7 @@ export async function attachEditor({plot, onset, states, status, frames, dialog,
   await load();
 }
 
-async function showPublication(host, csrfToken, states, current, refreshLabels, receipt = "") {
+export async function showPublication(host, csrfToken, states, current, refreshLabels, receipt = "") {
   // A save can refresh this panel while an earlier count request is still in flight.
   const panel = element("div");
   host.replaceChildren(panel);

@@ -5,6 +5,8 @@ import gzip
 import json
 from pathlib import Path
 
+import atlas_inputs as atlas
+
 import numpy as np
 import pandas as pd
 import shapefile
@@ -31,10 +33,10 @@ def write(path, obj):
 
 @lru_cache(maxsize=1)
 def geography():
-    city_file = next((ROOT / 'data/raw/chicago_boundary').glob('*/sample.json'))
+    city_file = atlas.file("boundary")
     city = shapely.make_valid(shape(json.loads(city_file.read_bytes())[0]['the_geom']))
     shapely.prepare(city)
-    source = ROOT / 'data/raw/census_block_groups_2020/tl_2020_17_bg.zip'
+    source = atlas.file("groups")
     groups, clipped = {}, {}
     with shapefile.Reader(str(source)) as census:
         for row in census.iterShapeRecords(bbox=city.bounds):

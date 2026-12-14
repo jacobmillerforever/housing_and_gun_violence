@@ -6,6 +6,8 @@ import gzip
 import json
 from pathlib import Path
 
+import atlas_inputs as atlas
+
 import numpy as np
 import pandas as pd
 from pyproj import Transformer
@@ -61,8 +63,8 @@ def administrative_geographies():
 
 
 def plot_data(geo):
-    panel = pd.read_parquet(ROOT / "output/site-state-v12/parcel_histories_2010_2025.parquet").set_index("plot_id")
-    roster = pd.read_parquet(ROOT / "output/vacancy-2025-five-inventories/plots_2025.parquet",
+    panel = pd.read_parquet(atlas.file("histories")).set_index("plot_id")
+    roster = pd.read_parquet(atlas.file("inventory"),
                              columns=["state_2025", "map_status", "certificate_on_any_member"])
     plots = panel.join(roster, how="outer", validate="one_to_one")
     plots["study"] = plots.replacement_history.notna()
@@ -79,7 +81,7 @@ def plot_data(geo):
     plots["certificateAny"] = plots.certificate
 
     # Use the exact construction episodes and the original assignments from the paper.
-    episodes = pd.read_csv(ROOT / "output/citywide-shooting-report-v12/parcel_episodes.csv")
+    episodes = pd.read_csv(atlas.file("episodes"))
     plots["onset"] = episodes.groupby("plot_id").construction_onset.min().reindex(plots.index).fillna(0).astype(int)
     any_conversion = plots.onset.gt(0)
     plots["everConverted"] = any_conversion
@@ -123,7 +125,7 @@ def incidents(geo):
     points = projected(shapely.points(cases.longitude, cases.latitude), TO_LOCAL)
     for key, col in [("wards", "ward"), ("communities", "community")]:
         cases[col] = assign(points, geo[key])
-    official = pd.read_parquet(ROOT / "output/citywide-shooting-report-v12/treatment_panel.parquet")
+    official = pd.read_parquet(atlas.file("panel"))
     expected = official[official.year.eq(2025)].set_index("block_group_geoid").shootings
     observed = cases.group.value_counts().reindex(expected.index, fill_value=0)
     assert observed.eq(expected).all()

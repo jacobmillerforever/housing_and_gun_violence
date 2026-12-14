@@ -18,6 +18,39 @@ def digest(path):
         return hashlib.file_digest(source, "sha256").hexdigest()
 
 
+def plot_ids(path):
+    """Read one unique plot ID per row, including plots without a block group."""
+    ids = set()
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream)
+        header = next(reader, [])
+        if header.count("plot_id") != 1:
+            raise ValueError(f"Missing or ambiguous plot_id column in {path}")
+        index = header.index("plot_id")
+        for row in reader:
+            if len(row) != len(header) or not row[index] or row[index] in ids:
+                raise ValueError(f"Missing, duplicate or malformed plot row in {path} at line {reader.line_num}")
+            ids.add(row[index])
+    if not ids:
+        raise ValueError(f"No plots in {path}")
+    return ids
+
+
+def paper_roster():
+    """Only the published geography defines the fixed CMAP 2010 population."""
+    name = "data/plot_geography.csv"
+    release = json.loads((PAPER / "release.json").read_bytes())
+    if digest(PACKET / name) != release["files"][name]:
+        raise ValueError("The CMAP 2010 geography differs from the published release.")
+    return plot_ids(PACKET / name)
+
+
+def require_paper_roster(actual, expected, source):
+    if actual != expected:
+        raise ValueError(f"{source} must contain the exact CMAP 2010 paper roster. "
+                         f"Missing {len(expected - actual)} plots, extra {len(actual - expected)} plots.")
+
+
 def verify_packet():
     release = json.loads((PAPER / "release.json").read_text(encoding="utf-8"))
     errors = []
@@ -34,9 +67,6 @@ def verify_packet():
 
 
 def replay(output, release, data_dir=None, histories=None):
-    import nbformat
-    from nbclient import NotebookClient
-
     if output.resolve().is_relative_to(PACKET):
         raise ValueError("Choose an output path outside the frozen replication folder.")
     data_dir = (data_dir or PACKET / "data").resolve()
@@ -46,6 +76,16 @@ def replay(output, release, data_dir=None, histories=None):
     years = range(release["first_year"], release["last_year"] + 1)
     if columns != ["plot_id", *map(str, years)]:
         raise ValueError("The published notebook expects 2010–2025. Use update.py estimate for another window.")
+    # Two alternative files can agree with each other and still include later entrants.
+    roster = paper_roster()
+    geography = data_dir / "plot_geography.csv"
+    if geography != PACKET / "data/plot_geography.csv":
+        require_paper_roster(plot_ids(geography), roster, geography)
+    require_paper_roster(plot_ids(histories), roster, histories)
+    del roster
+    import nbformat
+    from nbclient import NotebookClient
+
     selected = {}
     for name, expected in release["files"].items():
         if name.startswith("data/"):

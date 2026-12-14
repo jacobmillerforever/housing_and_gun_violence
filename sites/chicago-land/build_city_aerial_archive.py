@@ -6,6 +6,8 @@ from pathlib import Path
 import sys
 from tempfile import NamedTemporaryFile
 
+import atlas_inputs as atlas
+
 import pyarrow.parquet as pq
 import shapely
 from PIL import Image
@@ -45,18 +47,13 @@ def main():
     parser.add_argument("--years",nargs="+",type=int,choices=MOSAIC_YEARS,default=MOSAIC_YEARS)
     parser.add_argument("--workers",type=int,default=10)
     args = parser.parse_args()
-    sys.path.append(str(ROOT/"model"))
+    sys.path.insert(0, str(ROOT / "model"))
     from imagery import drive_session
     from context_local_cloud import LocalCloud
-    import chicago_infill
-    legacy=ROOT/"archive/legacy-workspace"
-    sys.path.append(str(legacy/"scripts"))
-    chicago_infill.__path__.append(str(legacy/"src/chicago_infill"))
-    directory=ROOT/"data/interim/research/cmap_training_sample_v1"
-    cfg=read(directory/"cloud_job/data/config.json")
+    cfg=read(atlas.file("cloud"))
     cloud=LocalCloud(cfg["output_bucket"])
     keys=city_keys()
-    index={row["key"]:row for row in pq.read_table(directory/"images/source_tiles.parquet").to_pylist()}
+    index={row["key"]:row for row in pq.read_table(atlas.file("tiles")).to_pylist()}
     listing=WORK/"source-index.json"
     objects=read(listing) if listing.exists() else {}
     missing=[y for y in args.years if str(y) not in objects]

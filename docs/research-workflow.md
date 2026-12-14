@@ -1,5 +1,9 @@
 # Working on the study
 
+Start with the [project manifest](../MANIFEST.md) before changing branches, datasets or releases. Check the private inventory for unpublished work. Keep the current source selection, live labels, published inputs and website deployment independent. Follow the manifest's promotion procedure for new provider vintages.
+
+For site-state work, follow [the V13 data guide](../model/v13.md). Branches share ignored local data. The checked-in source lock identifies the approved input edition, and the private manifest identifies the exact label snapshot. Use the archive only to explain earlier methods.
+
 Use `main` for the version of the model and paper you would hand to a reader. A Git branch lets you pursue a question in the same checkout, with the same data, and return to the paper whenever you want. A Git tag names the exact commit behind a paper edition.
 
 In the author's checkout, `archive/legacy-workspace/` holds the earlier experiments and their original scripts. The local archive guide is `archive/README.md`. Existing data and saved outputs are shared across branches, so give each new run its own output directory. The archive and bulk data need their own backup alongside the Git repository.

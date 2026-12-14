@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import re
 
+import atlas_inputs as atlas
+
 import pandas as pd
 import shapely
 from shapely.geometry import shape
@@ -13,9 +15,6 @@ from build_pilot import compact
 
 
 PILOT = Path(__file__).resolve().parent / "dist/pilot"
-STREETS = ROOT / "data/raw/shooting_geography_references/2026-09-22"
-VICTIM_EXPORT = (ROOT / "data/raw/shooting_homicide_victims/2026-09-21T1935345059560000" /
-                 "Violence_Reduction_-_Victims_of_Homicides_and_Non-Fatal_Shootings_20260910.csv")
 
 
 def pilot_cases(group, years):
@@ -38,7 +37,7 @@ def selected_cases(years, select):
     # The published panel assigns each case to one group. Count all of its
     # gunshot victims, including rows with missing or different coordinates.
     cohort = ordered.loc[ordered.case_number.isin(cases.index), ["case_number", "victim_id"]]
-    raw = pd.read_csv(VICTIM_EXPORT, usecols=["CASE_NUMBER", "UNIQUE_ID", "VICTIMIZATION_PRIMARY", "GUNSHOT_INJURY_I"],
+    raw = pd.read_csv(atlas.file("victims"), usecols=["CASE_NUMBER", "UNIQUE_ID", "VICTIMIZATION_PRIMARY", "GUNSHOT_INJURY_I"],
                       dtype=str)
     injuries = raw.loc[raw.CASE_NUMBER.isin(cases.index) & raw.GUNSHOT_INJURY_I.eq("YES")].rename(
         columns={"CASE_NUMBER": "case_number", "UNIQUE_ID": "victim_id"})
@@ -65,9 +64,7 @@ def street_markers(blocks, group):
         number, street = block.split(" ", 1)
         wanted[street][int(number)] = block
     parts = defaultdict(list)
-    for path in sorted(STREETS.glob("streets_[0-9]*.json")):
-        if path.name.endswith(".request.json"):
-            continue
+    for path in map(Path, atlas.files("streets")):
         for row in json.loads(path.read_bytes()):
             street = " ".join(row.get(key, "") for key in ("pre_dir", "street_nam", "street_typ")).strip()
             if street not in wanted or not row.get("the_geom"):

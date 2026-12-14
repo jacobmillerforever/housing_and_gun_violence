@@ -14,6 +14,10 @@ FILE_LIST = "config/publication-files.txt"
 MODEL = ROOT / "model/release"
 
 
+def imagery_lock():
+    return json.loads((ROOT / "model/v12-image-sources.json").read_bytes())
+
+
 def safe_name(value):
     name = PurePosixPath(value)
     if (not name.parts or name.is_absolute() or ".." in name.parts or ":" in value
@@ -100,11 +104,15 @@ def companion_files(workspace):
     probes = research / "cmap_training_sample_v1/temporal_training/cmap-temporal-l4-20261029/inference_probes"
     files.append(("encoder.pt", probes / (encoder["sha256"] + "_model.pt"), encoder["sha256"]))
     imagery = research / "cmap_training_sample_v1"
+    lock = imagery_lock()
     files.extend([
-        ("imagery/manifest.json", imagery / "cloud_release/manifest.json", None),
-        ("imagery/source_tiles.parquet", imagery / "images/source_tiles.parquet", None),
+        ("imagery/manifest.json", imagery / "cloud_release/manifest.json", lock["cloud_manifest_sha256"]),
+        ("imagery/source_tiles.parquet", imagery / "images/source_tiles.parquet", lock["source_tiles_sha256"]),
     ])
-    original = json.loads((research / "site_state_v7_full_panel_v1/full_inputs.json").read_bytes())
+    pointers = (research / "site_state_v7_full_panel_v1/full_inputs.json").read_bytes()
+    if hashlib.sha256(pointers).hexdigest() != lock["archive_inputs_sha256"]:
+        raise ValueError("The archived tensor locations differ from the V12 source lock.")
+    original = json.loads(pointers)
     if original["panel_identity"] != released["panel_identity"]:
         raise ValueError("Archive refers to a different source panel")
     for published, archived in zip([encoder, *released["tensor_parts"]],
@@ -120,14 +128,19 @@ def companion_files(workspace):
 
 def image_index_files(workspace, year):
     """Annual crop geometry and image identities for readers starting from tiles."""
+    lock = imagery_lock()
+    if str(year) not in lock["annual_sha256"]:
+        raise ValueError(f"Year {year} is outside the archived V12 imagery release.")
     source = workspace / "data/interim/research/cmap_training_sample_v1"
-    receipt = json.loads((source / f"images/committed_{year}.json").read_bytes())
-    if int(receipt["year"]) != year:
-        raise ValueError("The archived image receipt identifies a different year")
-    return [
-        (f"annual/plots_{year}.parquet", source / f"annual/plots_{year}.parquet", None),
-        (f"images/committed_{year}.parquet", source / f"images/committed_{year}.parquet", receipt["sha256"]),
-    ]
+    files = []
+    for kind, stem in (("geometry", f"annual/plots_{year}"), ("images", f"images/committed_{year}")):
+        receipt = json.loads((source / f"{stem}.json").read_bytes())
+        expected = lock["annual_sha256"][str(year)][kind]
+        if (receipt["year"] != year or receipt["rows"] != lock["rows_per_year"]
+                or receipt["sha256"] != expected):
+            raise ValueError(f"The {kind} receipt for {year} differs from the V12 source lock.")
+        files.append((f"{stem}.parquet", source / f"{stem}.parquet", expected))
+    return files
 
 
 def add_file(archive, name, source, expected):
@@ -140,7 +153,7 @@ def add_file(archive, name, source, expected):
         while block := reader.read(1024 * 1024):
             checksum.update(block)
             writer.write(block)
-    if expected and checksum.hexdigest() != expected:
+    if expected is not None and checksum.hexdigest() != expected:
         raise ValueError(f"Frozen input differs from its release receipt: {name}")
 
 

@@ -12,6 +12,8 @@ import sys
 from tempfile import NamedTemporaryFile
 import zipfile
 
+import atlas_inputs as atlas
+
 import numpy as np
 import pyarrow.parquet as pq
 import shapely
@@ -147,17 +149,12 @@ def main():
     parser.add_argument("--workers",type=int,default=8)
     parser.add_argument("--only",choices=["drive","gcs","both"],default="both")
     args=parser.parse_args()
-    sys.path.append(str(ROOT/"model"))
+    sys.path.insert(0, str(ROOT / "model"))
     from imagery import drive_session
     from context_local_cloud import LocalCloud
-    import chicago_infill
-    legacy=ROOT/"archive/legacy-workspace"
-    sys.path.append(str(legacy/"scripts"))
-    chicago_infill.__path__.append(str(legacy/"src/chicago_infill"))
-    directory=ROOT/"data/interim/research/cmap_training_sample_v1"
-    config=read(directory/"cloud_job/data/config.json")
+    config=read(atlas.file("cloud"))
     bucket=config["output_bucket"]
-    index={row["key"]:row for row in pq.read_table(directory/"images/source_tiles.parquet").to_pylist()}
+    index={row["key"]:row for row in pq.read_table(atlas.file("tiles")).to_pylist()}
     keys=ward_keys()
     objects=read(args.cloud_index) if args.cloud_index.exists() else {}
     discover=[y for y in args.years if args.refresh_cloud_index or str(y) not in objects]

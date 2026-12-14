@@ -1,0 +1,64 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--folio-ink); font: 1rem/1.45 var(--folio-sans); }
+main { max-width: 1500px; margin: auto; padding: 1.25rem clamp(.8rem, 3vw, 3rem) 2rem; }
+.brand { font: 1.65rem/1 var(--folio-serif); letter-spacing: -.06em; }
+h1 { margin: 1.2rem 0 .4rem; font: 400 clamp(1.8rem, 4vw, 2.65rem)/1.1 var(--folio-serif); }
+header p { max-width: 90ch; margin: .4rem 0 1rem; }
+#status:empty { margin: 0; }
+nav, .save-bar, .controls { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .9rem; }
+nav { padding: .8rem 0; border-block: 1px solid var(--folio-rule); }
+#progress { margin-left: auto; font-variant-numeric: tabular-nums; }
+button, select { background: white; border: 1px solid var(--folio-rule); border-radius: 3px; padding: .45rem .65rem; color: inherit; font: inherit; }
+button:enabled, select:enabled, summary { cursor: pointer; }
+button:disabled, select:disabled { opacity: .55; }
+a { color: var(--folio-link); text-underline-offset: .15em; }
+#cards, #years { display: grid; gap: .65rem; margin: .7rem 0; }
+#cards article { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); gap: 1rem; }
+article { min-width: 0; padding: .8rem; border: 1px solid var(--folio-rule); border-radius: 3px; scroll-margin-block: 1rem 5rem; }
+article[data-deferred=true] { border-style: dashed; background: var(--folio-tint); }
+h2 { margin: 0; font: 400 1.22rem/1.3 var(--folio-serif); }
+.location { margin: .2rem 0 .7rem; color: var(--folio-muted); font-size: .84rem; }
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 15.5rem)); align-items: start; gap: .65rem; }
+figure { margin: 0; }
+.frame { position: relative; aspect-ratio: 1; background: var(--folio-tint); }
+.frame img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+figcaption { font-size: .84rem; }
+figcaption strong, figcaption span { display: block; }
+.human { color: var(--folio-link); font-weight: 600; }
+.controls { margin-top: .75rem; font-size: .9rem; }
+.controls label { cursor: pointer; }
+.controls a { font-size: .85rem; }
+.plot-info .controls { align-items: start; flex-direction: column; }
+.label-toolbar { position: sticky; top: 0; z-index: 2; background: var(--folio-paper); padding: .4rem 0; border-bottom: 1px solid var(--folio-rule); }
+.label-toolbar > strong { display: block; font-size: .9rem; }
+.state-keys { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .25rem; }
+.state-keys button { display: inline-flex; gap: .35rem; align-items: center; padding: .2rem .45rem; font-size: .83rem; }
+.state-keys button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--folio-link); background: var(--folio-tint); }
+.state-keys kbd { font: bold .85rem var(--folio-mono, monospace); }
+.key-target { outline: 3px solid var(--folio-link); outline-offset: 2px; }
+.save-bar { position: sticky; bottom: 0; z-index: 1; justify-content: space-between; padding: .55rem; background: var(--folio-paper); border-block: 1px solid var(--folio-rule); }
+#approve, #save-history { color: white; background: var(--folio-link); border-color: var(--folio-link); font-weight: 600; }
+#annual { max-width: 62rem; }
+#years article { display: grid; grid-template-columns: minmax(0, 2fr) minmax(10rem, 1fr); gap: .65rem 1rem; align-items: center; }
+#years figure { display: grid; grid-template-columns: minmax(0, 15.5rem) minmax(5rem, 1fr); align-items: center; gap: .6rem; }
+#years figure > button { grid-column: 1; grid-row: 2; }
+#years figcaption { grid-column: 2; grid-row: 1; }
+#years figcaption strong { font: 400 1.35rem var(--folio-serif); }
+#years label { display: grid; margin-top: .5rem; gap: .2rem; font-size: .86rem; }
+#years select { min-width: 0; width: 100%; }
+#note { border-left: 3px solid var(--folio-link); padding: .5rem .8rem; background: var(--folio-tint); }
+#publication { margin-block: 1rem; }
+#publication ul { max-height: 10rem; overflow: auto; overflow-wrap: anywhere; }
+#publication button + button { margin-left: .5rem; }
+@media (max-width: 550px) {
+  #progress { margin-left: 0; }
+  #cards article { grid-template-columns: 1fr; gap: .5rem; }
+  .plot-info .controls { flex-direction: row; gap: .45rem; margin-top: .25rem; }
+  .photos { column-gap: .35rem; }
+  .photos:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #years article { grid-template-columns: 1fr; }
+  .state-keys { gap: .15rem; }
+  .state-keys button { font-size: .75rem; padding: .15rem .3rem; }
+  .save-bar { font-size: .9rem; }
+}

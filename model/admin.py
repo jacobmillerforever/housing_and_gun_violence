@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import yaml
-from chicago_infill.download import download_socrata
+from chicago_infill.download import Socrata, download_socrata
 from chicago_infill.local_drive import DriveSetupError, locked_state
 from chicago_infill.local_env import load_local_env
 
@@ -26,7 +26,35 @@ def coverage(receipt, year):
     rows = partition.get("rows", 0)
     print(f"{receipt['source']}: {year} rows={rows:,}, "
           f"extract={receipt['status']}, run={receipt.get('run', 'unavailable')}")
-    return receipt["status"] == "complete_for_scope" and rows > 0
+    return (receipt["status"] == "complete_for_scope" and rows > 0
+            and partition.get("status", "complete_for_scope") == "complete_for_scope")
+
+
+def saved_receipt(edition, source, year):
+    """Follow the downloader's exact year and query checkpoint, never filename order."""
+    plan = Socrata(edition, source, start=year, end=year)
+    folder = edition / "metadata/manifests" / source["name"]
+    pinned = plan.checkpoint.is_file()
+    if pinned:
+        pointer = json.loads(plan.checkpoint.read_bytes())
+        path = (edition / pointer["manifest"]).resolve()
+    else:
+        # An older standalone receipt is unambiguous only if it is the sole candidate.
+        candidates = list(folder.glob("*.json"))
+        if not candidates:
+            return None
+        if len(candidates) != 1:
+            raise ValueError("Several runs exist. Restore the matching edition checkpoint.")
+        path = candidates[0].resolve()
+    if path.parent != folder.resolve() or path.suffix != ".json":
+        raise ValueError("The selected receipt must belong to this source and edition.")
+    receipt = json.loads(path.read_bytes())
+    if (receipt["source"] != source["name"] or receipt.get("source_id", source["id"]) != source["id"]
+            or receipt.get("run", path.stem) != path.stem
+            or receipt.get("scope", plan.scope) != plan.scope
+            or (pinned and ("scope" not in receipt or "run" not in receipt))):
+        raise ValueError("Receipt source, request scope or run ID differs from this edition.")
+    return receipt
 
 
 def main(argv=None):
@@ -64,12 +92,16 @@ def main(argv=None):
             except DriveSetupError as exc:
                 parser.exit(1, f"{exc}\n")
         else:
-            paths = sorted((edition / "metadata/manifests" / name).glob("*.json"))
-            if not paths:
+            try:
+                receipt = saved_receipt(edition, sources[name], args.year)
+            except (OSError, KeyError, TypeError, ValueError) as exc:
+                print(f"{name}: {exc}")
+                complete = False
+                continue
+            if receipt is None:
                 print(f"{name}: awaiting collection")
                 complete = False
                 continue
-            receipt = json.loads(paths[-1].read_bytes())
         if not coverage(receipt, args.year):
             complete = False
     return 0 if complete else 1

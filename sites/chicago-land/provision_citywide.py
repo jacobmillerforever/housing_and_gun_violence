@@ -18,7 +18,7 @@ BUCKET = PROJECT + "-atlas-prod"
 def cloud_cli():
     """Use the research checkout's SDK when available, or gcloud from PATH."""
     local_sdk = ROOT / "tmp/gcloud-sdk/google-cloud-sdk/bin/gcloud.cmd"
-    local_config = ROOT / "archive/legacy-workspace/data/local/gcloud"
+    local_config = ROOT / "data/local/gcloud"
     env = os.environ.copy()
     if local_sdk.is_file() and local_config.is_dir():
         if "CLOUDSDK_CONFIG" not in env:

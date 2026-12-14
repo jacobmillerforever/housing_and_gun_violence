@@ -105,16 +105,16 @@ def model_specs(root):
              path="output/vacancy-tabular-v1/plot_year_vacancy_scores.parquet", column="p_vacant_tabular", receipt="output/vacancy-tabular-v1/READY.json", scope="Original binary tabular panel"),
         dict(id="initial_site", label="Initial site-state model", subtitle="First eight-state classifier", kind="state",
              note="The original October 20 eight-state model, before image embeddings and the CMAP-transfer experiment.",
-             path="output/site-state-tabular-v1/plot_year_site_state_scores.parquet", column="predicted_state", receipt="output/site-state-tabular-v1/READY.json", scope="Original site-state panel"),
+             path="archive/project-history/output/site-state-tabular-v1/plot_year_site_state_scores.parquet", column="predicted_state", receipt="archive/project-history/output/site-state-tabular-v1/READY.json", scope="Original site-state panel"),
         dict(id="image_features", label="Richer image features", subtitle="Site states + image embeddings", kind="state",
              note="The initial site-state model extended with reduced features from the original image network.",
-             path="output/site-state-embeddings-v1/plot_year_site_state_scores.parquet", column="predicted_state", receipt="output/site-state-embeddings-v1/READY.json", scope="Original embeddings panel"),
+             path="archive/project-history/output/site-state-embeddings-v1/plot_year_site_state_scores.parquet", column="predicted_state", receipt="archive/project-history/output/site-state-embeddings-v1/READY.json", scope="Original embeddings panel"),
         dict(id="cmap_model", label="CMAP land-use model", subtitle="CMAP as the predicted outcome", kind="cmap",
              note="Raw model_cmap_target predictions in CMAP's native land-use categories. Never substitutes observed inventory labels from the combined final panel, and never equates residential land use with a visible house.",
              path="output/cmap-temporal-review-v1/annual_panel.parquet", column="model_cmap_target",
              receipt="data/interim/research/cmap_training_sample_v1/temporal_training/cmap-temporal-l4-20261029/COMPLETE_VERIFIED.json", scope="CMAP-defined study panel"),
     ]
-    shared = "output/site-state-cmap-full-panel-v1"
+    shared = "archive/project-history/output/site-state-cmap-full-panel-v1"
     for key, label, note in [
         ("baseline", "Old features · v1", "Original administrative and image features, retrained for the matched CMAP-transfer experiment; not the initial site-state fit."),
         ("addition", "CMAP features added · v1", "Old features plus 192 CMAP-trained image features."),
@@ -125,25 +125,25 @@ def model_specs(root):
                           scope="Full panel; original eligibility"))
     specs.append(dict(id="v2", label="More reviewed labels · v2", subtitle="CMAP replacement refit", kind="state",
         note="Replacement branch refitted with additional reviewed labels; saved selected side-yard penalty is zero.",
-        path="output/site-state-replacement-full-v2/parcel_treatment_histories.parquet", column="replacement_history",
-        receipt="output/site-state-replacement-full-v2/FULL_PANEL_COMPLETE.json", model_key="replacement", scope="Full panel; original eligibility"))
+        path="archive/project-history/output/site-state-replacement-full-v2/parcel_treatment_histories.parquet", column="replacement_history",
+        receipt="archive/project-history/output/site-state-replacement-full-v2/FULL_PANEL_COMPLETE.json", model_key="replacement", scope="Full panel; original eligibility"))
     specs.append(dict(id="close_v3", label="Close-image features · v3", subtitle="512 close-image features", kind="state", note="Replacement model with close-crop features (512 dimensions).",
-        path="output/site-state-close-full-v3/parcel_treatment_histories.parquet", column="replacement_history",
-        receipt="output/site-state-close-full-v3/FULL_PANEL_COMPLETE.json", model_key="replacement",
+        path="archive/project-history/output/site-state-close-full-v3/parcel_treatment_histories.parquet", column="replacement_history",
+        receipt="archive/project-history/output/site-state-close-full-v3/FULL_PANEL_COMPLETE.json", model_key="replacement",
         scope="Full panel; original eligibility"))
     names = {4:("Sequence penalties · v4", "Tested temporal consistency"),
              5:("Calibration revision · v5", "Training-only calibration"),
              6:("Expanded labels · v6", "More reviewed histories"),
              7:("Current approach · v7", "Targeted history review")}
     for version in range(4, 8):
-        folder = f"output/site-state-temporal-v{version}"
+        folder = f"archive/project-history/output/site-state-temporal-v{version}"
         full = (root / folder / "full_panel/parcel_treatment_histories.parquet").exists()
         specs.append(dict(id=f"v{version}", label=names[version][0], subtitle=names[version][1], kind="state", current=version==7,
             note="Saved refit predictions; decoder penalties are recorded below. Zero penalties mean no temporal smoothing.",
             path=folder+("/full_panel/parcel_treatment_histories.parquet" if full else "/refit_combined_labeled_plot_histories.parquet"),
             column="replacement_history" if full else "predicted_state", receipt=folder+"/MODEL_LOCKED.json",
             choices=folder+"/ALL_CHOICES_LOCKED.json", scope="Full panel" if full else "Labeled-parcel histories only; may include training parcels"))
-    for model_id, folder in [("v10", "output/homework-v10"), ("v12", "output/site-state-v12")]:
+    for model_id, folder in [("v10", "archive/project-history/output/homework-v10"), ("v12", "output/site-state-v12")]:
         specs.append(dict(id=model_id, label=f"Site-state model · {model_id.upper()}",
             subtitle="Annual physical land use", kind="state", scope="Fixed 2010 residential cohort",
             note="Frozen, citywide plot history used for the block-group analysis.",
@@ -176,26 +176,47 @@ def model_specs(root):
 
 class HistoryStudio:
     def __init__(self, root, *, cloud_factory=None, export_directory=None):
-        self.root = Path(root).resolve()
-        self.export_directory = (Path(export_directory).resolve() if export_directory is not None
-                                 else self.root / "output/parcel-history-studio")
+        self._setup(root, cloud_factory, export_directory, Path(root) / "data/cache/treated_review_images")
         self.catalog_path = self.root / "data/interim/research/plot_year_review_v1/catalog.duckdb"
         self.research = self.root / "data/interim/research"
         self.specs = model_specs(self.root)
-        self.codebook = read_json(self.root/"config/cmap_review_codebook_v1.json")["codes"]
-        self.cache = ReviewImageCache(self.root / "data/cache/treated_review_images", cloud_factory=cloud_factory)
-        self.lock = threading.RLock()
-        self.histories = OrderedDict()
-        self.image_rows = OrderedDict()
-        self.jobs = {}
-        self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="history-export")
         self.evidence_index = {}
-        for manifest in sorted(self.research.glob("*/EVIDENCE_READY.json")):
+        archived = self.root / "archive/project-history/data/interim/research"
+        # Preserve the historical precedence of evidence for plots reviewed more than once.
+        for directory in (
+            archived / "any_gain_extra_review100_v1",
+            self.research / "assessor_class390_review50",
+            archived / "cmap_transition_review_v1",
+            archived / "hard_case_review200_v1",
+            archived / "replacement_review_v2",
+            self.research / "rvr_label_review100_v1",
+            archived / "temporal_review_v5_balanced100",
+            archived / "temporal_review_v5_pool",
+            archived / "temporal_review_v5_with_older_buildings",
+            self.research / "treated_more100_batch1",
+            self.research / "v11_conversion_cluster_review",
+            archived / "v7_holdout_review200_v1",
+        ):
+            manifest = directory / "EVIDENCE_READY.json"
+            if not manifest.is_file():
+                continue
             info = read_json(manifest)
             for plot, entry in info.get("parcels", {}).items():
                 self.evidence_index[plot] = (manifest.parent, entry)
         self.geography = None
         self.raw_catalog = None
+
+    def _setup(self, root, cloud_factory, export_directory, cache_directory, codebook=None):
+        self.root = Path(root).resolve()
+        self.export_directory = (Path(export_directory).resolve() if export_directory is not None
+                                 else self.root / "output/parcel-history-studio")
+        self.codebook = read_json(codebook or self.root/"config/cmap_review_codebook_v1.json")["codes"]
+        self.cache = ReviewImageCache(cache_directory, cloud_factory=cloud_factory)
+        self.lock = threading.RLock()
+        self.histories = OrderedDict()
+        self.image_rows = OrderedDict()
+        self.jobs = {}
+        self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="history-export")
         self.token = secrets.token_hex(24)
 
     @contextmanager
@@ -280,37 +301,46 @@ class HistoryStudio:
                            "status": "recorded" if records else "parcel_not_in_saved_output"})
         return result
 
-    def images(self, plot):
-        with self.lock:
-            if plot in self.image_rows:
-                return self.image_rows[plot]
+    def image_records(self, plot):
         sources = [self.research/f"cmap_training_sample_v1/images/committed_{y}.parquet" for y in YEARS]
-        sources.append(self.root/"output/site-state-cmap-full-panel-v1/extension_verified_images.parquet")
-        result = {}
+        sources.append(self.root/"archive/project-history/output/site-state-cmap-full-panel-v1/extension_verified_images.parquet")
         for path in sources:
             if not path.exists():
                 continue
             for record in pq.read_table(path, filters=[("plot_id", "==", plot)]).to_pylist():
-                year = int(record["year"])
-                for view in ("close", "wide"):
-                    if not record.get(view+"_available"):
-                        continue
-                    item = dict(bucket=record[view+"_bucket"], object=record[view+"_archive_object"],
-                        generation=str(record[view+"_generation"]), member=record[view+"_member"],
-                        sha256=record[view+"_image_sha256"], manifest=str(path.relative_to(self.root)),
-                        geometry_year=record.get("geometry_year"), geometry_basis=record.get("image_geometry_basis"))
-                    key = (year, view)
-                    if key in result and result[key]["sha256"] != item["sha256"]:
-                        raise ValueError("Conflicting saved imagery for this parcel-year")
-                    result[key] = item
-                    if record.get(view+"_mask_sha256") and record.get(view+"_mask_member"):
-                        result[(year, view+"_mask")] = {**item, "member": record[view+"_mask_member"],
-                                                         "sha256": record[view+"_mask_sha256"]}
+                yield path, record
+
+    def images(self, plot):
+        with self.lock:
+            if plot in self.image_rows:
+                return self.image_rows[plot]
+        result = {}
+        for path, record in self.image_records(plot):
+            year = int(record["year"])
+            for view in ("close", "wide"):
+                if not record.get(view+"_available"):
+                    continue
+                item = dict(bucket=record[view+"_bucket"], object=record[view+"_archive_object"],
+                    generation=str(record[view+"_generation"]), member=record[view+"_member"],
+                    sha256=record[view+"_image_sha256"], manifest=str(path.relative_to(self.root)),
+                    geometry_year=record.get("geometry_year"), geometry_basis=record.get("image_geometry_basis"))
+                key = (year, view)
+                if key in result and result[key]["sha256"] != item["sha256"]:
+                    raise ValueError("Conflicting saved imagery for this parcel-year")
+                result[key] = item
+                if record.get(view+"_mask_sha256") and record.get(view+"_mask_member"):
+                    result[(year, view+"_mask")] = {**item, "member": record[view+"_mask_member"],
+                                                     "sha256": record[view+"_mask_sha256"]}
         with self.lock:
             self.image_rows[plot] = result
             while len(self.image_rows)>12:
                 self.image_rows.popitem(last=False)
         return result
+
+    def observations(self, plot):
+        source = self.research/"site_state_temporal_v6/full_cmap_observations.parquet"
+        records = pq.read_table(source, filters=[("plot_id", "==", plot)]).to_pylist() if source.exists() else []
+        return source, {int(r["year"]): r for r in records}
 
     def history(self, plot):
         with self.lock:
@@ -330,20 +360,23 @@ class HistoryStudio:
         identity["address"] = identity.get("address") or "Address not recorded"
         pins = identity.get("member_pins", [])
         identity["member_pins"] = pins.split(" | ") if isinstance(pins, str) else list(pins)
-        source = self.research/"site_state_temporal_v6/full_cmap_observations.parquet"
-        observations = {int(r["year"]): r for r in pq.read_table(source, filters=[("plot_id", "==", plot)]).to_pylist()} if source.exists() else {}
+        source, observations = self.observations(plot)
         images = self.images(plot)
         annual = {int(r["year"]): r for r in evidence["years"]}
         timeline = []
         for year in YEARS:
             item = compact_records(annual.get(year, {"year": year}))
+            for key in ("human_label", "physical_site_assessor"):
+                if key in annual.get(year, {}):
+                    item[key] = annual[year][key]
+            item["classes"].extend(item.get("physical_site_assessor", {}).get("classes", []))
             observation = observations.get(year)
             item["cmap"] = cmap_observation(observation, year, self.codebook)
             item["images"] = {v: {**r, "url": f"/api/image?id={plot}&year={year}&view={v}"}
                               for (y, v), r in images.items() if y == year}
             timeline.append(item)
         result = dict(plot=identity, years=timeline, models=self.models(plot), states=STATES, colors=COLORS,
-            methodology=METHOD, source_versions=evidence.get("source_versions", {}),
+            methodology=evidence.get("methodology", METHOD), source_versions=evidence.get("source_versions", {}),
             cmap_source=str(source.relative_to(self.root)),
             outside_window_permits={"city": evidence.get("undated_permits", []),
                                     "assessor": evidence.get("undated_assessor_permits", [])},
@@ -406,6 +439,10 @@ class HistoryStudio:
         try:
             job.update(status="building", message="Loading the parcel history")
             history = self.history(options["plot_id"])
+            if "site_state" in history.get("source_versions", {}):
+                # Human decisions and evaluation assignments stay in the private viewer.
+                history = dict(history, years=[{k:v for k,v in row.items() if k != "human_label"}
+                                                for row in history["years"]])
             frames, missing = [], []
             for index, annual in enumerate(history["years"]):
                 job["message"] = f"Rendering {annual['year']}"
@@ -496,7 +533,8 @@ def model_cell(model, index):
 
 def draw_model_history(draw, history, index, options, y0=810):
     models = [m for m in history["models"] if m["id"] in options["models"]]
-    draw.text((38, y0), "HOW THE APPROACH CHANGED", font=font(16, True), fill="#56716a")
+    current = "site_state" in history.get("source_versions", {})
+    draw.text((38, y0), "V13 SITE STATES" if current else "HISTORICAL MODELS", font=font(16, True), fill="#56716a")
     start_x, cell = 350, 47
     for i, year in enumerate(YEARS):
         draw.text((start_x+i*cell+10, y0), str(year)[2:], font=font(17, i==index), fill="#243c3d")
@@ -516,7 +554,9 @@ def draw_model_history(draw, history, index, options, y0=810):
             draw.text((xx+(42-draw.textlength(label,font=f))/2, y+(34-size)/2-2), label, font=f, fill="#555f5b" if label=="?" else "white")
         wrapped(draw, model_cell(model, index)[1], (1122, y), 275, 16, lines=2)
     end = y0+38+len(models)*48
-    wrapped(draw, "Binary rows show vacancy % (50% cutoff); not vacant does not mean housing. CMAP codes are predicted land use, not observed inventory.", (38, end), 1360, 16, lines=2)
+    scope = ("V13 uses five CMAP inventories. The vacancy row shows residential vacancy only (4110). Human decisions stay in the private viewer."
+             if current else "Historical methods only. Binary rows show vacancy probability. The CMAP model predicts land use.")
+    wrapped(draw, scope, (38, end), 1360, 16, lines=2)
     wrapped(draw, "Site states: R Housing · N Nonresidential · B Building/use unknown · C Construction/demolition · A Accessory · Y Side yard · O Active open land · V Unused vacant · ? Unscored", (38, end+43), 1360, 15, lines=2)
     return end+87
 
@@ -549,7 +589,7 @@ def render_frame(history, index, options, image_bytes=None, image_issue=None):
     classes = list(dict.fromkeys(c["code"]+" · "+c["description"] for c in annual["classes"]))
     for y, label, text, foot in [
         (202, "ASSESSOR CLASS", "; ".join(classes) or "No same-year class recorded", "Tax classification ≠ physical condition. All classes stay distinct."),
-        (362, "CMAP VACANCY", cmap_text(annual["cmap"]),
+        (362, "CMAP RESIDENTIAL VACANCY" if "site_state" in history.get("source_versions", {}) else "CMAP VACANCY", cmap_text(annual["cmap"]),
          "Missing join ≠ non-vacant. See source details for coverage." if annual["cmap"].get("status") in ("no_spatial_match", "incomplete_spatial_match")
          else "Observed inventory only. Gaps are never carried forward."),
     ]:
@@ -569,7 +609,7 @@ def render_frame(history, index, options, image_bytes=None, image_issue=None):
     y = draw_model_history(draw, history, index, options)
     if options.get("note"):
         wrapped(draw, "PRESENTER NOTE   "+options["note"], (38, y), 1360, 19, lines=2)
-    wrapped(draw, "Saved predictions, not ground truth. Training samples and eligibility differ. Source details and full permits accompany the HTML / JSON export.", (38, height-33), 1360, 15, lines=1)
+    wrapped(draw, "Source details and full permits accompany the HTML and JSON export.", (38, height-33), 1360, 15, lines=1)
     return canvas
 
 
@@ -627,8 +667,10 @@ def make_studio_server(studio, port=8772):
                 if url.path in ("/", "/app.js", "/style.css"):
                     name, mime = {"/":("index.html", "text/html"), "/app.js":("app.js", "text/javascript"), "/style.css":("style.css", "text/css")}[url.path]
                     return self.send(200, (assets/name).read_bytes(), mime+"; charset=utf-8")
-                if url.path == "/health": return self.send(200, dict(app="parcel-history-studio-v1", root=str(studio.root)))
-                if url.path == "/api/state": return self.send(200, dict(years=YEARS, models=studio.specs, states=STATES, colors=COLORS, token=studio.token))
+                if hasattr(studio, "check_release"):
+                    studio.check_release()
+                if url.path == "/health": return self.send(200, dict(app="parcel-history-studio-v1", root=str(studio.root), release=getattr(studio, "identity", "historical")))
+                if url.path == "/api/state": return self.send(200, dict(years=YEARS, models=studio.specs, states=STATES, colors=COLORS, token=studio.token, release=getattr(studio, "identity", "historical")))
                 if url.path == "/api/search": return self.send(200, studio.search(arg("q"), int(arg("offset", "0"))))
                 if url.path == "/api/history": return self.send(200, studio.history(arg("id")))
                 if url.path == "/api/image":
@@ -653,6 +695,8 @@ def make_studio_server(studio, port=8772):
                 return self.send(403, {"error":"Reload this local page before exporting"})
             if urlsplit(self.path).path != "/api/export": return self.send(404, {"error":"Not found"})
             try:
+                if hasattr(studio, "check_release"):
+                    studio.check_release()
                 size = int(self.headers.get("Content-Length", "0"))
                 if not 0<size<=8192: raise ValueError("Invalid export request size")
                 return self.send(202, studio.start_export(json.loads(self.rfile.read(size))))

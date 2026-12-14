@@ -1,5 +1,7 @@
 # Reproduce the V12 land-use model
 
+**For current labeling, data preparation and parcel inspection, start with [V13](v13.md).** This guide documents V12 for the published paper. Its inputs and switches are specific to that release.
+
 V12 assigns an annual physical use to each of 488,506 Chicago plots in the fixed 2010 residential cohort. The paper uses these histories to date construction after vacancy. To run the paper directly from released histories, start with the [paper replication guide](../paper/README.md).
 
 ## Follow one plot
@@ -86,4 +88,4 @@ Parcel History Studio searches by address, PIN, or plot ID. It displays close an
 python model/viewer.py --open
 ```
 
-The author's checkout reads the local catalog in `data/interim/research/plot_year_review_v1/` and the historical scores in `output/`. Pass `--workspace PATH` to use another prepared workspace with its catalog, administrative records, source manifests, reference geography, model outputs, and image indexes. The catalog records the locations of its source files. Prepare it in the intended workspace. The viewer opens on V12 and writes your exports to `runs/parcel-viewer/` in the active repository. Studio reads the verified image cache and can fetch missing published crops with permission to read the GCS objects. The [Fillmore Street viewer](example/fillmore-history.html) runs offline in a clean clone.
+The launcher defaults to the private [V13 data](v13.md) and shows only scores tied to that snapshot. Use `python model/viewer.py --historical --open` to inspect earlier methods. Pass `--workspace PATH` for another prepared workspace. The [Fillmore Street example](example/fillmore-history.html) remains an offline V12 demonstration.

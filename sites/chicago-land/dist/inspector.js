@@ -1,4 +1,4 @@
-const states = {
+export const states = {
   R: ["Housing", "A completed dwelling stands on the plot.", "#347465"],
   V: ["Vacant and unused", "The plot has no standing building or identifiable active use.", "#b38b44"],
   C: ["Construction or demolition", "A principal building is going up or coming down.", "#b3664d"],
@@ -48,6 +48,7 @@ function setup() {
           <span id="lot-review-position" role="status"></span>
         </div>
         <a class="lot-review-directory" href="paper/replication/Switcher%20plots.html">Plot list by cohort</a>
+        <a id="lot-batch" hidden>Batch review</a>
       </nav>
       <h2 id="lot-address">Study plot</h2>
       <div id="lot-identification" class="lot-secondary"></div>
@@ -158,6 +159,8 @@ function reviewControls(review) {
   byId("review-controls").hidden = !review;
   byId("review-map").hidden = !review;
   byId("review-dates").hidden = !review;
+  byId("batch").hidden = !review?.editor;
+  if (review?.editor) byId("batch").href = "batch-review.html?at=" + encodeURIComponent(review.plot.id);
   byId("before").hidden = byId("onset-heading").hidden = byId("onset-state").hidden = !review;
   byId("observation").hidden = true;
   if (!review) return;

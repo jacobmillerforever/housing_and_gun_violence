@@ -171,6 +171,9 @@ class SiteStateStore(DecisionStore):
                 (payload.get('session',''), identity))]
             if code is not None and not any(e['year']==year and e['kind']=='model_image' for e in exposures):
                 raise ValueError('Load this image in this labeling session before saving')
+            prediction = row.get('visible_prediction')
+            if code is not None and prediction and not any(e['year']==year and e['kind']=='outline_image' for e in exposures):
+                raise ValueError('Wait for the parcel outline to load before labeling')
             if code is not None and self.manifest.get('pass_id','').startswith('paired-review-'):
                 provided={e['kind'] for e in exposures if e['year']==year}
                 if not {'model_prediction','administrative_context','surroundings_image'} <= provided:
@@ -185,9 +188,9 @@ class SiteStateStore(DecisionStore):
                 **derived, notes=notes, reviewer=reviewer, reviewed_at_utc=now(), annotation_purpose=self.purpose,
                 label_origin=('assistant_site_state_review' if self.manifest.get('reviewer_kind')=='assistant' else 'human_site_state_review'),
                 reviewer_kind=self.manifest.get('reviewer_kind','human'),
-                model_assisted=bool(self.manifest.get('model_scores_shown') or
+                model_assisted=bool(prediction or self.manifest.get('model_scores_shown') or
                                     any(e['kind']=='model_prediction' for e in exposures)),
-                machine_predictions_sha256=self.manifest.get('machine_predictions_sha256'),
+                machine_predictions_sha256=prediction['histories_sha256'] if prediction else self.manifest.get('machine_predictions_sha256'),
                 independent_image_only_validation=False,
                 annotation_target='displayed_image', rubric_version=self.rubric['rubric_version'],
                 rubric_sha256=self.manifest['artifacts']['rubric.json'], pass_id=self.manifest['pass_id'],
@@ -303,7 +306,14 @@ class SiteStateService:
         if path in ('/','/site-state','/site-state.js','/site-state.css','/site-state-evidence.js'):
             name='site-state.html' if path in ('/','/site-state') else path[1:]
             mime='text/html' if name.endswith('.html') else 'text/css' if name.endswith('.css') else 'text/javascript'
-            return handler.send(200,(self.assets/name).read_bytes(),mime+'; charset=utf-8')
+            content = (self.assets/name).read_bytes()
+            if name == 'site-state.html' and self.store.manifest.get('queue_title'):
+                title = html.escape(self.store.manifest['queue_title'])
+                content = content.replace(b'Same 600 plots', f'{title} ({len(self.store.roster)})'.encode())
+                content = re.sub(rb'<nav class="section-nav".*?</nav>', b'', content, count=1, flags=re.S)
+                content = re.sub(rb'<a href="/api/label-archive-download[^"]*">[^<]*</a>', b'', content)
+                content = content.replace(b' Original labels remain archived.', b'')
+            return handler.send(200,content,mime+'; charset=utf-8')
         if path=='/api/site-state/state':
             return handler.send(200,dict(token=token, pass_id=self.store.manifest['pass_id'],
                 rubric={**self.store.rubric,'labels':[{**label,'instruction':self.store.instructions.get(label['code'],'')}
@@ -318,10 +328,15 @@ class SiteStateService:
         if path=='/api/site-state/plot':
             identity=query.get('id',[''])[0]; value=self.evidence(identity)
             plot={k:value['plot'].get(k) for k in ('plot_id','address','member_pins','member_count','grouping_status','population','geography')}
+            plot['assessor_record_years'] = [row['year'] for row in value['years'] if row.get('universe') or row.get('values')]
             years=[]
             for row in value['years']:
                 annual=row.get('annual') or {}
                 public={k:row.get(k) for k in ('year','image_status','image_sha256')}
+                if row.get('visible_prediction'):
+                    prediction = row['visible_prediction']
+                    public['prediction'] = dict(version=prediction['version'], code=prediction['code'],
+                                                label=self.store.labels[prediction['code']]['label'])
                 public['annual']={k:annual.get(k) for k in ('image_id','imagery_acquisition_date','imagery_date_precision')}
                 public['image_url']='/api/site-state/image?'+urlencode(dict(id=annual.get('image_id'))) if row.get('image_status')=='available' else None
                 years.append(public)
@@ -331,6 +346,8 @@ class SiteStateService:
             row=next((r for r in value['years'] if r['year']==year),None)
             if row is None: raise ValueError('Unknown year')
             public={k:row.get(k) for k in ADMIN_FIELDS}
+            if 'physical_site_assessor' in row:
+                public['physical_site_assessor'] = row['physical_site_assessor']
             context=dict(year=public, ownership=value.get('ownership'),assessor_class_dictionary=value.get('assessor_class_dictionary'),
                          source_versions=value.get('source_versions'))
             checksum=self.store.record_exposure(query.get('session',[''])[0],identity,year,'administrative_context',context)
@@ -340,8 +357,10 @@ class SiteStateService:
             row=self.catalog.bundle.images.get(image_id)
             if row is None or row['plot_id'] not in self.store.ids: raise ValueError('Unknown image')
             content,mime=self.catalog.bundle.image(image_id,view)
-            self.store.record_exposure(query.get('session',[''])[0],row['plot_id'],int(row['year']),view+'_image',
-                                       dict(image_id=image_id,view=view,sha256=hashlib.sha256(content).hexdigest()))
+            exposure = dict(image_id=image_id,view=view,sha256=hashlib.sha256(content).hexdigest())
+            if view == 'outline' and row.get('visible_prediction'):
+                exposure.update(mask_sha256=row['mask_sha256'], prediction=row['visible_prediction'])
+            self.store.record_exposure(query.get('session',[''])[0],row['plot_id'],int(row['year']),view+'_image',exposure)
             return handler.send(200,content,mime)
         return handler.send(404,dict(error='Unknown site-state endpoint'))
 

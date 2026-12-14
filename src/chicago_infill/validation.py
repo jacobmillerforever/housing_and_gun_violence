@@ -2,11 +2,13 @@ import json
 import pyarrow.parquet as pq
 import pyarrow as pa
 from .metadata import atomic_json,digest,now
+from .source_runs import active_runs
 
 def validate(root):
     results=[];ok=True
-    for path in (root/'metadata/manifests').glob('*/*.json'):
-        m=json.loads(path.read_text(encoding='utf8'))
+    selected, crime = active_runs(root)
+    for name,m in selected.items():
+        path=root/'metadata/manifests'/name/(m['run']+'.json')
         issues=[];files=[]
         for p in m.get('partitions',{}).values():
             for page in p.get('pages',[]):
@@ -67,7 +69,15 @@ def validate(root):
             if d.get('sha256') and digest(path)!=d['sha256']:issues.append('derivative checksum mismatch')
         ok=ok and not issues;research.append({'path':d['path'],'expected_rows':d['rows'],'issues':issues})
     from .crime import validate_crime
-    crime_result=validate_crime(root)
+    # The standalone crime validator reads this alias. Never validate a different
+    # batch from the one used to construct the inspection views.
+    if crime is None:
+        crime_result={'passed':True,'status':'not_selected','issues':[]}
+    elif (not (root/'metadata/crime/latest.json').is_file()
+          or json.loads((root/'metadata/crime/latest.json').read_bytes()) != crime):
+        raise ValueError('Crime validation alias differs from the selected source run')
+    else:
+        crime_result=validate_crime(root)
     ok=ok and crime_result['passed']
     atomic_json(root/'metadata/validation.json',{'at':now(),'passed':ok,'results':results,'research_derivatives':research,'crime':crime_result})
     research_count=len({r['path'] for r in research})

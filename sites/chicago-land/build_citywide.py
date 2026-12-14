@@ -8,6 +8,8 @@ import argparse
 import json
 import re
 
+import atlas_inputs as atlas
+
 import duckdb
 import numpy as np
 import pandas as pd
@@ -49,7 +51,7 @@ def shooting_release():
     outside=cases.group.eq('')
     cases.loc[outside,'group']=spatial_groups(cases.loc[outside,'longitude'], cases.loc[outside,'latitude'])
     cases['ward']=spatial_wards(cases.longitude,cases.latitude)
-    official=pd.read_parquet(STUDY/'treatment_panel.parquet').set_index(['block_group_geoid','year']).shootings
+    official=pd.read_parquet(atlas.file("panel")).set_index(['block_group_geoid','year']).shootings
     actual=cases.groupby(['group','year']).size().reindex(official.index,fill_value=0)
     if not np.array_equal(official.values,actual.values):
         raise ValueError('Assigned shooting counts diverge from the fixed paper panel')
@@ -70,8 +72,7 @@ def shooting_release():
 
 
 def permits(db):
-    folder=ROOT/'data/interim/city_permits/2026-09-21T1652530420770000-1c9873'
-    files=[str(p) for p in folder.glob('*/*.parquet') if p.parent.name in set(map(str,YEARS))]
+    files=atlas.files("permits")
     permits=db.execute("""select distinct permit_ as number,cast(try_cast(issue_date as date) as varchar) as date,
         concat_ws(' ',street_number,street_direction,street_name) as address,work_description as description,
         case when regexp_matches(upper(permit_type),'WRECK|DEMOLITION') then 'demolition' else 'construction' end as kind,
@@ -85,18 +86,18 @@ def permits(db):
 
 
 def attributes(db,assignments,events,onsets):
-    fixed_path=ROOT/'output/site-state-v12/parcel_histories_2010_2025.parquet'
+    fixed_path=atlas.file("histories")
     fixed=dict(db.execute('select plot_id,replacement_history from read_parquet(?)',[str(fixed_path)]).fetchall())
     additional=dict(db.execute("""select a.plot_id,string_agg(a.predicted_state,'' order by a.year)
         from read_parquet(?) a anti join read_parquet(?) f using(plot_id) group by a.plot_id
         having count(*)=16 and count(distinct year)=16 and min(year)=2010 and max(year)=2025""",
-        [str(SUPPLEMENT/'annual_scores/*.parquet'),str(fixed_path)]).fetchall())
+        [atlas.files("scores"),str(fixed_path)]).fetchall())
     histories={**fixed,**{pid:history for pid,history in additional.items() if pid in assignments}}
     if histories.keys()!=assignments.keys() or len(fixed)!=488506 or any(
             len(h)!=16 or not set(h).issubset(STATESCODES) for h in histories.values()):
         raise ValueError('Incomplete or ambiguous plot histories')
     print('Reconciled all annual score histories.',flush=True)
-    members=str(SAMPLE/'parcel_plot_crosswalk.parquet')
+    members=str(atlas.file("members"))
     pins=dict(db.execute('select plot_id,list(pin10 order by pin10) from read_parquet(?) group by plot_id',[members]).fetchall())
     event_keys={address_key(a) for a in events.address}
     by_address=defaultdict(set)
@@ -109,18 +110,18 @@ def attributes(db,assignments,events,onsets):
             key=address_key(addr)
             if key in event_keys:
                 by_address[key].add(pid)
-    addrfiles=[str(p) for p in (ROOT/'data/interim/addresses').glob('*/2025/*.parquet')]
+    addrfiles=atlas.files("addresses")
     db.execute("""select distinct plot_id,upper(trim(prop_address_full)) a from read_parquet(?)
         join read_parquet(?) using(pin10) where nullif(trim(prop_address_full),'') is not null order by 1,2""",[members,addrfiles])
     while rows:=db.fetchmany(25000):
         consider(rows)
-    with duckdb.connect(str(RESEARCH/'plot_year_review_v1/catalog.duckdb'),read_only=True) as catalog:
+    with duckdb.connect(str(atlas.file("catalog")),read_only=True) as catalog:
         catalog.execute("select plot_id,address from search_index where trim(address)<>'' order by plot_id")
         while rows:=catalog.fetchmany(25000):
             consider(rows)
     nums=defaultdict(set)
     db.execute('select distinct plot_id,number from read_parquet(?) where number is not null',
-        [str(RESEARCH/'vacancy_tabular_v1/events/permit_events.parquet')])
+        [str(atlas.file("events"))])
     while rows:=db.fetchmany(25000):
         for pid,num in rows:
             if pid in assignments:
@@ -183,7 +184,7 @@ def build():
     ward_records={r['id']:r for r in read(OUT/'wards.json.gz')['areas']}
     area_stats={'groups':{gid:annual_summary() for gid in groups.index},
                 'wards':{w:annual_summary() for w in wards}}
-    episodes=pd.read_csv(STUDY/'parcel_episodes.csv',dtype={'block_group_geoid':str})
+    episodes=pd.read_csv(atlas.file("episodes"),dtype={'block_group_geoid':str})
     onsets=episodes.groupby('plot_id').construction_onset.min().to_dict()
     arrivals=episodes.groupby('plot_id').housing_arrival.min().to_dict()
     if len(episodes)!=2730 or len(onsets)!=2729:

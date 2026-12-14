@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>16-year parcel review · After Infill</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="site-nav.css">
+  <link rel="stylesheet" href="batch-review.css">
+  <script type="module" src="annual-review.js"></script>
+</head>
+<body>
+  <main>
+    <a id="back" href="batch-review.html">Back to batch review</a>
+    <h1 id="address">16-year parcel review</h1>
+    <p id="status" role="status">Opening parcel history…</p>
+    <section id="annual" hidden>
+      <p id="note" hidden></p>
+      <p>Press 1–8 to label the highlighted year and advance. Use ↑ ↓ to revisit a year. Enter saves all 16 years and opens the next set-aside plot.</p>
+      <nav aria-label="Parcel evidence">
+        <label>Photos <select id="view"><option value="aerial">Aerial + plot outline</option><option value="close">Model close-up</option></select></label>
+        <a id="records">Parcel history and records</a>
+      </nav>
+      <div id="label-keys" class="label-toolbar" aria-label="Site-state shortcuts"></div>
+      <div id="years"></div>
+      <div class="save-bar">
+        <span id="message" role="status"></span>
+        <a id="next-held" hidden>Next set-aside plot</a>
+        <button id="save-history" type="button" disabled>Save 16-year review</button>
+      </div>
+    </section>
+    <button id="reload" type="button" hidden>Reload saved labels</button>
+  </main>
+</body>
+</html>

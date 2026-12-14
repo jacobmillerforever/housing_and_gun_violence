@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import sys
 
+import atlas_inputs as atlas
+
 import duckdb
 import numpy as np
 import pandas as pd
@@ -20,11 +22,9 @@ TO_METERS = Transformer.from_crs(4326, 3857, always_xy=True)
 
 def configure_archive_reader():
     """Use the study's existing private cloud login, or ADC on a fresh checkout."""
-    import chicago_infill
-    legacy = ev.ROOT / "archive/legacy-workspace"
-    if (legacy / "scripts/stage_full_parcel_run.py").is_file() and str(legacy / "scripts") not in sys.path:
-        sys.path.append(str(legacy / "scripts"))
-        chicago_infill.__path__.append(str(legacy / "src/chicago_infill"))
+    scripts = str(ev.ROOT / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
 
 
 def read(name):
@@ -63,7 +63,7 @@ def main():
     db = duckdb.connect(config={"threads": 3, "memory_limit": "700MB"})
     db.register("wanted", roster)
     db.register("paper_plots", fixed)
-    catalog = (ev.RESEARCH / "plot_year_review_v1/catalog.duckdb").as_posix().replace("'", "''")
+    catalog = atlas.file("catalog").as_posix().replace("'", "''")
     db.execute(f"attach '{catalog}' as review (read_only)")
     pins, addresses = ev.member_addresses(db)
     permits = ev.permit_records(db, read("plot-permits.json.gz"))

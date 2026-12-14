@@ -1,0 +1,163 @@
+{
+  "edition": "citywide-2010-2025-v1",
+  "inputs": {
+    "histories": {
+      "folder": "output/site-state-v12",
+      "files": [
+        "parcel_histories_2010_2025.parquet"
+      ],
+      "sha256": "065951a84d3dd377508f2d85c510b8c46f8fcb3d578867cad1bb106183e23c3a"
+    },
+    "inventory": {
+      "folder": "output/vacancy-2025-five-inventories",
+      "files": [
+        "plots_2025.parquet"
+      ],
+      "sha256": "fc801d38eb028a610c6f0d410f8b23b84b6232c3ca4ed39e1602b5e7f3e91f10"
+    },
+    "panel": {
+      "folder": "output/citywide-shooting-report-v12",
+      "files": [
+        "treatment_panel.parquet"
+      ],
+      "sha256": "8aa13911f65ee5c9362e9c8a0d15e237ff13d8310bd9aec3ef0b09a967f457fe"
+    },
+    "episodes": {
+      "folder": "output/citywide-shooting-report-v12",
+      "files": [
+        "parcel_episodes.csv"
+      ],
+      "sha256": "fa2408aaba2a040c1cf3e86b1b2b8b4e83e7072dc1d93ce8d7a2c5d68da9ecc8"
+    },
+    "catalog": {
+      "folder": "data/interim/research/plot_year_review_v1",
+      "files": [
+        "catalog.duckdb"
+      ],
+      "sha256": "bd5870f152de6f3452e696fe339d7c666e7d24a70dff969451061c34c6b89cac"
+    },
+    "events": {
+      "folder": "data/interim/research/vacancy_tabular_v1/events",
+      "files": [
+        "permit_events.parquet"
+      ],
+      "sha256": "fe63a0366cd0ef916cb94c9b8e6fda0be98d0f089ac631884c83c40231893018"
+    },
+    "members": {
+      "folder": "data/interim/research/cmap_training_sample_v1",
+      "files": [
+        "parcel_plot_crosswalk.parquet"
+      ],
+      "sha256": "42ef786034f995d8f31586b26f0f0aebacb9dfe5fbc35069a465927517a5eb2a"
+    },
+    "boundary": {
+      "folder": "data/raw/chicago_boundary/2026-09-21T1742082155150000-1f7917",
+      "files": [
+        "sample.json"
+      ],
+      "sha256": "8137c6658589f36db219931d77b7fe47171ad365958346e3a2c2978c76dcc0d6"
+    },
+    "groups": {
+      "folder": "data/raw/census_block_groups_2020",
+      "files": [
+        "tl_2020_17_bg.zip"
+      ],
+      "sha256": "ce2da7c89ad0d4d09c0ca06f73c754e4d682361cae87dbdd9e903b30072a69ca"
+    },
+    "addresses": {
+      "folder": "data/interim/addresses/2026-09-21T1653015092360000-d8ae89/2025",
+      "files": [
+        "export-after-000000000.parquet"
+      ],
+      "sha256": "61b7ce08b7b5e548b83a20f0ed5d07a19f1efc4b0d7a40cf04b6b9dbf0d9c075"
+    },
+    "tiles": {
+      "folder": "data/interim/research/cmap_training_sample_v1/images",
+      "files": [
+        "source_tiles.parquet"
+      ],
+      "sha256": "dd6666e69f15777ca27208270dc883e1c72f0d1e8be1c7bcb5630ee11e59d81e"
+    },
+    "cloud": {
+      "folder": "data/interim/research/cmap_training_sample_v1/cloud_job/data",
+      "files": [
+        "config.json"
+      ],
+      "sha256": "13467c66237e100ea7159f63796b3befa1e2e8ec9c42dadbc1da195e2e49807e"
+    },
+    "victims": {
+      "folder": "data/raw/shooting_homicide_victims/2026-09-21T1935345059560000",
+      "files": [
+        "Violence_Reduction_-_Victims_of_Homicides_and_Non-Fatal_Shootings_20260910.csv"
+      ],
+      "sha256": "416f2d5765d898dafcddec67d2a3448f60751292d1653053628f0f30e87aa8c4"
+    },
+    "streets": {
+      "folder": "data/raw/shooting_geography_references/2026-09-22",
+      "files": [
+        "streets_000000.json",
+        "streets_020000.json",
+        "streets_040000.json"
+      ],
+      "sha256": "801a1d2339ccecf87441f5f1d4eca6ac7e896e9734618119870fd602f7ea76e0"
+    },
+    "permits": {
+      "folder": "data/interim/city_permits/2026-09-21T1652530420770000-1c9873",
+      "files": [
+        "2010/page-000000.parquet",
+        "2010/page-000001.parquet",
+        "2011/page-000000.parquet",
+        "2011/page-000001.parquet",
+        "2012/page-000000.parquet",
+        "2012/page-000001.parquet",
+        "2013/page-000000.parquet",
+        "2013/page-000001.parquet",
+        "2014/page-000000.parquet",
+        "2014/page-000001.parquet",
+        "2015/page-000000.parquet",
+        "2015/page-000001.parquet",
+        "2016/page-000000.parquet",
+        "2016/page-000001.parquet",
+        "2017/page-000000.parquet",
+        "2017/page-000001.parquet",
+        "2018/page-000000.parquet",
+        "2018/page-000001.parquet",
+        "2019/export-after-000000000.parquet",
+        "2020/export-after-000000000.parquet",
+        "2021/export-after-000000000.parquet",
+        "2022/export-after-000000000.parquet",
+        "2023/export-after-000000000.parquet",
+        "2024/export-after-000000000.parquet",
+        "2025/export-after-000000000.parquet"
+      ],
+      "sha256": "5a819686c34bc033ee8c39a5ef21c089aae3e8b70b3db98f68159dd517a8cb25"
+    },
+    "features": {
+      "folder": "output/vacancy-2025-five-inventories/features",
+      "files": [
+        "extra_00000.parquet",
+        "extra_00700.parquet",
+        "extra_01400.parquet",
+        "extra_02100.parquet",
+        "extra_02800.parquet",
+        "extra_03500.parquet",
+        "reused.parquet"
+      ],
+      "sha256": "cc37868dc8034eec093398e62b896c26fdc3c5b57640937bb2262c59c2a71509"
+    },
+    "scores": {
+      "folder": "output/vacancy-2025-five-inventories/annual_scores",
+      "pattern": "part_{:03}.parquet",
+      "start": 0,
+      "stop": 128,
+      "sha256": "88d1e55766b3f24a6efc18b24381ca8deca1e07699b881edb58727ef4d37083a"
+    },
+    "annual": {
+      "folder": "data/interim/research/cmap_training_sample_v1/annual",
+      "pattern": "plots_{}.parquet",
+      "start": 2010,
+      "stop": 2026,
+      "sha256": "351741f289178be0eb551ccf4e5715fd1eaeda66280ff1dfdba29875a30bd7f6"
+    }
+  }
+}

@@ -5,16 +5,12 @@ import yaml
 from datetime import date
 from .derive import parse_year
 from .metadata import atomic_json,now
+from .source_runs import active_runs, LOCK
 
 def manifests(root,include_smoke=False):
-    chosen={}
-    for path in sorted((root/'metadata/manifests').glob('*/*.json')):
-        m=json.loads(path.read_text(encoding='utf8'))
-        if m.get('scope',{}).get('smoke') and not include_smoke:continue
-        name=m['source']
-        # Latest retrieval run only; refreshed runs never get unioned silently.
-        if name not in chosen or m['started_at']>chosen[name]['started_at']:chosen[name]=m
-    return chosen
+    if include_smoke:
+        raise ValueError("Smoke downloads are listed by status only")
+    return active_runs(root)[0]
 
 def parquet_files(root,m):
     files=[]
@@ -33,7 +29,7 @@ def connection(root):
     con.execute("SET preserve_insertion_order=false")
     temp=root/'data/interim/.duckdb_tmp';temp.mkdir(parents=True,exist_ok=True)
     con.execute('SET temp_directory='+sqlstr(temp.as_posix()))
-    all_manifests=manifests(root)
+    all_manifests, local = active_runs(root)
     for name,m in all_manifests.items():
         files=parquet_files(root,m)
         if '_geo_supplement_' not in name:
@@ -48,20 +44,27 @@ def connection(root):
                 municipal_other="upper(coalesce(cook_municipality_name,'')) NOT IN ('','CHICAGO','CITY OF CHICAGO')"
                 extra=f", (({census_city} AND {municipal_other}) OR ({municipal_city} AND {census_other}) OR (triad_name='City' AND ({census_other} OR {municipal_other})) OR (coalesce(triad_name,'') NOT IN ('','City') AND ({census_city} OR {municipal_city}))) AS _geography_conflict"
             con.execute(f'CREATE VIEW "{name}" AS SELECT *{extra} FROM read_parquet({files!r},union_by_name=true,hive_partitioning=false)')
-    crime_manifest=root/'metadata/crime/latest.json'
-    if crime_manifest.exists():
-        local=json.loads(crime_manifest.read_text(encoding='utf8'))
-        if local.get('status')=='complete_for_supplied_files':
-            for derivative in local['derivatives']:
-                path=root/derivative['path']
-                if path.exists():
-                    view=derivative['name'].replace('"','""')
-                    con.execute(f'CREATE VIEW "{view}" AS SELECT * FROM read_parquet({sqlstr(path.as_posix())})')
+    if local:
+        for derivative in local['derivatives']:
+            path=root/derivative['path']
+            if not path.is_file() or path.stat().st_size != derivative['bytes']:
+                raise ValueError(f"Missing or changed crime derivative at {path}")
+            view=derivative['name'].replace('"','""')
+            con.execute(f'CREATE VIEW "{view}" AS SELECT * FROM read_parquet({sqlstr(path.as_posix())})')
     return con
 
 def status(root):
     cfg=yaml.safe_load((root/'config/sources.yaml').read_text(encoding='utf8'))
-    existing=manifests(root)
+    # Unselected attempts remain visible, including at a new acquisition root.
+    # No attempt is promoted by a refresh, smoke download or status check.
+    existing=manifests(root) if (root/LOCK).exists() else {}
+    unselected=[]
+    for path in sorted((root/'metadata/manifests').glob('*/*.json')):
+        if existing.get(path.parent.name,{}).get('run') == path.stem:
+            continue
+        item=json.loads(path.read_bytes())
+        unselected.append(dict(source=item['source'], run=item['run'], status=item['status'],
+                               smoke=bool(item.get('scope',{}).get('smoke'))))
     records=[]
     for s in cfg['sources']:
         m=existing.get(s['name'],{})
@@ -83,12 +86,19 @@ def status(root):
         if name in registered:continue
         raw=root/m['raw_dir'];files=parquet_files(root,m);parts=m.get('partitions',{})
         records.append({'dataset':name,'kind':'targeted_socrata','status':m['status'],'rows':m.get('rows',0),'raw_bytes':sum(p.stat().st_size for p in raw.rglob('*') if p.is_file()),'parquet_bytes':sum(Path(p).stat().st_size for p in files),'path':m['raw_dir'],'geography':m.get('raw_geography'),'completed_partitions':[y for y,p in parts.items() if p['status']=='complete_for_scope'],'nonempty_partitions':[y for y,p in parts.items() if p['rows']>0],'error':m.get('error'),'elapsed_seconds':m.get('elapsed_seconds_this_process',0)})
-    atomic_json(root/'metadata/download_status.json',{'at':now(),'sources':records})
+    atomic_json(root/'metadata/download_status.json',{'at':now(),'sources':records,'unselected':unselected})
     lines=['# Download status','',f'Generated {now()}. Counts describe stored source rows, including county raw where stated. The longitudinal requested scope is recorded per manifest (initially 2006–2025); nonempty partitions below show actual observed coverage. A zero with blocked/not_attempted is not a verified zero-row extract.','', '| Dataset | Status | Rows | Raw bytes | Parquet bytes | Nonempty partitions | Raw scope | Path |','|---|---|---:|---:|---:|---|---|---|']
     for r in records:
         row_label=f"{r['rows']:,}" if r['kind'] not in ('pdf','index','manual') else 'n/a'
         if r['kind']=='xlsx':row_label+=' cells'
         lines.append(f"| {r['dataset']} | {r['status']} | {row_label} | {r['raw_bytes']:,} | {r['parquet_bytes']:,} | {', '.join(r['nonempty_partitions'])} | {r['geography']} | {r['path']} |")
+    if unselected:
+        lines+=['','## Unselected retrievals','',
+                'These attempts are excluded from inspection. The active runs are listed in `config/source-runs.json`.','']
+        for item in unselected:
+            description = 'smoke' if item['smoke'] else item['status']
+            lines.append(f"- {item['source']} `{item['run']}` ({description})")
+        print(f"{len(unselected)} unselected retrievals listed in metadata/download_status.json")
     lines+=['','## Access and execution limitations','']
     lines += [f"- {r['dataset']}: {r['error']}" for r in records if r['error']]
     lines+=['','Resume compatible unfinished core runs: `uv run infill download --profile core`. Supplementary: `uv run infill download --profile supplementary`. Changed revisions require explicit `--refresh` (new raw run).','',f"Stored bytes in listed extracts: {sum(r['raw_bytes']+r['parquet_bytes'] for r in records):,}. Dependencies, smoke/probe files and derived analysis outputs add storage. No paid data or services used."]
@@ -207,7 +217,7 @@ def inspect(root,source_names=None):
             dest=derived/(name+'_chicago.parquet')
             con.execute(f"COPY (SELECT t.*, CASE WHEN {evidence} THEN 'source_situs_or_municipality' ELSE 'historical_universe_pin' END AS _chicago_selection FROM \"{name}\" t WHERE {evidence} OR EXISTS (SELECT 1 FROM historical_chicago_pins u WHERE u.pin=t._pin14)) TO {sqlstr(dest.as_posix())} (FORMAT PARQUET,COMPRESSION ZSTD)")
             results[name]['chicago_derivative_rows']=con.execute('SELECT count(*) FROM read_parquet('+sqlstr(dest.as_posix())+')').fetchone()[0]
-            results[name]['derivative_eligibility_complete']=manifests(root)['universe']['status']=='complete_for_scope'
+            results[name]['derivative_eligibility_complete']=source_manifests['universe']['status']=='complete_for_scope'
             print(f"Derived {name}: {results[name]['chicago_derivative_rows']:,} Chicago rows",flush=True)
         # Situs/municipality evidence and historical eligibility are retained separately.
         for name,field in [('addresses','prop_address_city_name'),('assessor_permits','municipality')]:

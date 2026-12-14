@@ -68,8 +68,9 @@ class OwnerEditor:
         for public in {site, website / 'dist', website / '.firebase-citywide/dist', website / '.firebase-release/dist'}:
             if directory.is_relative_to(public.resolve()):
                 raise ValueError('Choose a private directory outside all website distributions.')
-        allowed = review_years(site / 'assets/switchers.json', ROOT / 'paper/replication/data/plot_histories.csv')
-        editor = cls(DraftStore(directory, allowed), port)
+        roster = json.loads((site / 'assets/switchers.json').read_bytes())['plots']
+        allowed = review_years(roster, ROOT / 'paper/replication/data/plot_histories.csv')
+        editor = cls(DraftStore(directory, allowed, roster=roster), port)
         editor.write_launcher()
         return editor
 
@@ -122,7 +123,7 @@ class OwnerEditor:
   const status = document.getElementById('status');
   try {
     const response = await fetch('/__editor/unlock', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({key})});
-    if (response.ok) location.replace('/atlas.html?review=switchers&edit=1');
+    if (response.ok) location.replace('/batch-review.html');
     else status.textContent = 'Open the private label editor launcher on this computer to sign in.';
   } catch { status.textContent = 'The local reviewer is unavailable. Reopen the private launcher.'; }
 })();</script></html>'''.replace('NONCE', nonce)
@@ -169,8 +170,21 @@ class OwnerEditor:
             if not signed_in or (post and not matches(handler.headers.get('X-Editor-CSRF'), self.csrf)):
                 raise EditorError('Open the private launcher to edit labels.', 403)
             plot = re.fullmatch(r'/__editor/plots/(plot_[a-z0-9]{20})', path)
+            annual = re.fullmatch(r'/__editor/annual/(plot_[a-z0-9]{20})', path)
             if not post and path == '/__editor/drafts':
                 result = self.store.load()
+            elif not post and path == '/__editor/batch':
+                result = self.store.batch()
+            elif post and path == '/__editor/defer':
+                data = self.read_json(handler, 512)
+                result = self.store.defer(data.get('plot_id'), data.get('deferred'))
+            elif post and path == '/__editor/approve':
+                data = self.read_json(handler, 4096)
+                result = self.store.approve(data.get('page'), data.get('items'))
+            elif annual and not post:
+                result = self.store.annual(annual[1])
+            elif annual and post:
+                result = self.store.save(annual[1], self.read_json(handler, 262144).get('labels'), full_history=True)
             elif not post and plot:
                 result = self.store.load(plot[1])
             elif post and plot:

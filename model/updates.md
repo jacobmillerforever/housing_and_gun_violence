@@ -14,6 +14,8 @@ python model/admin.py check --year 2026 --edition first-release --source univers
 
 Omit `--source` to collect or check all seven annual feeds. Each edition has its own `runs/<year>/<edition>/` directory. The downloader records the source schema, retrieval times, revision, page counts and file hashes. Run the same fetch again to resume. Use another edition label for a revised source, including a feed that previously returned zero rows. `check` reports the row count for the requested year and exits with an error for missing, partial or empty feeds. A successful extraction reflects the publisher's coverage on the collection date. Verify coverage through year end before extending the paper's follow-up period.
 
+The check follows the downloader’s checkpoint for the exact year and source configuration. A standalone receipt from an older edition is accepted only if it is the sole receipt for that source. If multiple receipts exist without the matching checkpoint, restore the checkpoint or use a separate edition.
+
 ## Fit, score, and revise the paper
 
 1. Add the dated Cook County ImageServer service or the corresponding shared image archive. Check coverage, year, parcel geometry, and both crop views on the sample before building the citywide inputs. [Imagery workflow](imagery.md)

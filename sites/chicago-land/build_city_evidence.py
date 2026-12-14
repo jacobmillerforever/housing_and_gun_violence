@@ -14,6 +14,8 @@ from pathlib import Path
 import re
 import struct
 
+import atlas_inputs as atlas
+
 import duckdb
 
 import build_evidence as ev
@@ -41,10 +43,10 @@ def db_for_build():
     db = duckdb.connect(config={"threads": 3, "memory_limit": "850MB",
                                "temp_directory": str(OUTPUT / "spill"), "max_temp_directory_size":"400MB",
                                "preserve_insertion_order":"false"})
-    db.execute(f"attach {sqlpath(ev.RESEARCH/'plot_year_review_v1/catalog.duckdb')} as review (read_only)")
-    fixed = sqlpath(ev.ROOT / "output/site-state-v12/parcel_histories_2010_2025.parquet")
-    extra = sqlpath(ev.EXHIBIT / "annual_scores/*.parquet")
-    inventory = sqlpath(ev.EXHIBIT / "plots_2025.parquet")
+    db.execute(f"attach {sqlpath(atlas.file('catalog'))} as review (read_only)")
+    fixed = sqlpath(atlas.file("histories"))
+    extra = atlas.sql_list("scores")
+    inventory = sqlpath(atlas.file("inventory"))
     db.execute(f"""create temp table roster as
         select plot_id,replacement_history as history,true as fixed from {fixed}
         union all select e.plot_id,string_agg(e.predicted_state,'' order by e.year),false
@@ -59,7 +61,7 @@ def set_digit(db, digit):
     assert digit in HEX and len(digit)==1
     db.execute(f"""create or replace temp table wanted as select * from roster where
                 plot_id >= 'plot_{digit}' and plot_id < 'plot_{digit}g'""")
-    members = sqlpath(ev.TRAINING / "parcel_plot_crosswalk.parquet")
+    members = sqlpath(atlas.file("members"))
     db.execute(f"create or replace temp table members as select m.plot_id,m.pin10 from {members} m semi join wanted using(plot_id)")
 
 
@@ -97,7 +99,7 @@ def query_groups(db, query):
 
 
 def base(db):
-    inventory = sqlpath(ev.EXHIBIT / "plots_2025.parquet")
+    inventory = sqlpath(atlas.file("inventory"))
     # Only property street addresses may enter the exhibit.
     query=f"""with addr as (
         select m.plot_id,arg_min(a.prop_address_full,struct_pack(y:=-try_cast(a.year as int),p:=m.pin10,a:=a.prop_address_full)) addr,
@@ -117,8 +119,8 @@ def features(db):
     fields = ["assessor_class_mode", "round(building_area_max)::bigint", "round(assessed_building_value)::bigint",
               "permit_source_coverage_current::smallint", *[f"permit_{k}_count_current::int" for k in ev.PERMITS]]
     columns = ",".join(fields)
-    main = sqlpath(ev.RESEARCH/"homework_v10_full/tabular/shard=*/*.parquet")
-    extra = sqlpath(ev.EXHIBIT/"features/*.parquet")
+    main = atlas.sql_list("tabular")
+    extra = atlas.sql_list("features")
     query=f"""select * from (select f.plot_id,f.year,{columns} from read_parquet({main}) f join wanted w using(plot_id)
         where w.fixed union all select e.plot_id,e.year,{columns} from read_parquet({extra}) e
         join wanted w using(plot_id) where not w.fixed) order by plot_id,year"""
@@ -129,7 +131,7 @@ def features(db):
 
 
 def geometry(db):
-    annual = sqlpath(ev.TRAINING/"annual/plots_*.parquet")
+    annual = atlas.sql_list("annual")
     query=f"""select a.plot_id,a.year,a.geometry_year::int,a.image_geometry_basis from read_parquet({annual}) a
         semi join wanted using(plot_id) order by plot_id,year"""
     for plot, rows in query_groups(db,query):

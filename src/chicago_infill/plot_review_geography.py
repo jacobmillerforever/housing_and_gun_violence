@@ -51,14 +51,38 @@ class PlotReferenceGeography:
             geometries=[shapely.make_valid(transform(project,shape(r['the_geom']))) for r in records]
             self.layers.append((layer,records,geometries))
 
+    @lru_cache(maxsize=1)
+    def roster_footprints(self):
+        directory = self.root/'data/interim/research/cmap_training_sample_v1'
+        receipt = directory/'REFERENCE_FOOTPRINTS_READY.json'
+        if not receipt.is_file():
+            return None
+        path = directory/'reference_footprints.parquet'
+        checksum = json.loads(receipt.read_bytes())['sha256']
+        if digest(path) != checksum:
+            raise ValueError('Review roster reference footprints changed')
+        return path, checksum
+
     @lru_cache(maxsize=1024)
-    def lookup(self,plot_id):
+    def lookup(self,plot_id,*,include_roster_footprints=False):
+        footprint_source = None
         with duckdb.connect(config={'threads':1,'memory_limit':'512MB'}) as con:
             row=con.execute('SELECT geometry_wkb,reference_geometry_year FROM read_parquet(?) WHERE plot_id=?',
                             [str(self.inventory),plot_id]).fetchone()
+            if include_roster_footprints and not (row and row[0]):
+                supplemental = self.roster_footprints()
+                if supplemental:
+                    path, checksum = supplemental
+                    row = con.execute(
+                        'SELECT geometry_wkb, CAST(geometry_year AS INTEGER) FROM read_parquet(?) WHERE plot_id=?',
+                        [str(path), plot_id]).fetchone()
+                    if row and row[0]:
+                        footprint_source = dict(path=path.relative_to(self.root).as_posix(), sha256=checksum)
         geometry=shapely.make_valid(shapely.from_wkb(row[0])) if row and row[0] else None
         result=dict(reference_geometry_year=row[1] if row else None,
                     retrieved_at_utc=self.manifest['retrieved_at_utc'],manifest_sha256=self.checksum,layers=[])
+        if footprint_source:
+            result['reference_footprint_source'] = footprint_source
         for layer,records,geometries in self.layers:
             matches=boundary_overlaps(geometry,geometries,records,layer['code_field'],layer['label_field'])
             if self.officials:
@@ -73,8 +97,8 @@ class PlotReferenceGeography:
             result['officials_manifest_sha256']=self.officials_checksum
         return result
 
-    def apply(self,evidence):
-        evidence['plot']['geography']=self.lookup(evidence['plot']['plot_id'])
+    def apply(self,evidence,*,include_roster_footprints=False):
+        evidence['plot']['geography']=self.lookup(evidence['plot']['plot_id'],include_roster_footprints=include_roster_footprints)
         evidence.setdefault('source_versions',{})['reference_geography']=[dict(
             manifest=str(self.directory/'manifest.json'),sha256=self.checksum,method=self.manifest['method'])]
         if self.officials:

@@ -1,5 +1,9 @@
 # Residential Construction on Vacant Land and Shooting Incidents in Chicago
 
+**[Project manifest](MANIFEST.md)** covers the paper, parcel viewer, site, source data, private storage and archive. On the research computer, open the local inventory at `metadata/workspace/index.html` to compare files with the recorded GitHub revision.
+
+**Current site-state research uses [V13](model/v13.md).** The private viewer, labels and model inputs share one verified edition covering 498,836 plots. The replication instructions below remain tied to the published V12 paper and its 488,506 CMAP 2010 plots.
+
 **Jacob Miller · Department of Economics, University of Illinois Chicago · 2026 master's thesis**
 
 [Read the paper (PDF)](paper/replication/Paper.pdf) · [Read in a browser](paper/paper.html) · [Open the replication notebook](paper/replication/Replication.ipynb)

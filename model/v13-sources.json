@@ -1,0 +1,50 @@
+{
+  "version": "V13",
+  "population": {
+    "plots": 498836,
+    "plot_years": 7981376,
+    "paper_plots": 488506,
+    "additional_plots": 10330,
+    "codes": [
+      "1111",
+      "1112",
+      "1130",
+      "1140",
+      "1151",
+      "4110"
+    ],
+    "vintages": [
+      2010,
+      2013,
+      2015,
+      2020,
+      2023
+    ],
+    "unavailable_vintages": [
+      2018
+    ],
+    "by_vintage": {
+      "2010": 488506,
+      "2013": 488653,
+      "2015": 488989,
+      "2020": 490536,
+      "2023": 483314
+    },
+    "first_qualifying_vintage": {
+      "2010": 488506,
+      "2013": 1815,
+      "2015": 1687,
+      "2020": 4533,
+      "2023": 2295
+    },
+    "policy": "At least 50% combined residential or residential-vacant area in any observed inventory on dated geometry without a geometry hold, at least 99% known coverage and at most 100.1% total overlap. Paper membership uses 2010 alone."
+  },
+  "rubric_sha256": "5f10969e43c0f398cdb2a4430cd4d0b6daa4e57f01ea33fbd25a14e398088c03",
+  "source_sha256": {
+    "registry": "90d7a6fe5529f42abcc56ca44b09a4cfe65c7c4207b9ecd60998187091ba4651",
+    "review_design": "512d7396b98c6bd6f0a4bc3169939a943e49d0b461d097b78bd13637b0d774b3",
+    "aerials": "34f35cb48fcc178b650a2504441cd877a4d4c9c099b21a9929aa048ffb8c9f45",
+    "records": "26af57c447a0a1e4d0f4a158e0f8bd57c9fcc8358c39857b4928dba62c2227b0",
+    "predictors": "cbc3c34646435c04381f813d881687a39e71fce27374410cdd99f304e5d58fb5"
+  }
+}

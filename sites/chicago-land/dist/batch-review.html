@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Switcher batch review · After Infill</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="site-nav.css">
+  <link rel="stylesheet" href="batch-review.css">
+  <script type="module" src="batch-review.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="brand">After Infill</span>
+      <h1>Switcher batch review</h1>
+      <p>Press 1–8 to save the highlighted year and advance. ↑ ↓ moves between years. S sets the plot aside for 16-year review. Enter approves the remaining comparisons and continues.</p>
+    </header>
+    <p id="status" role="status">Opening the private reviewer…</p>
+    <button id="reload" type="button" hidden>Reload batch</button>
+    <section id="work" hidden>
+      <nav aria-label="Batch navigation">
+        <button id="previous" type="button">Previous</button>
+        <label>Plots <select id="page"></select></label>
+        <button id="next" type="button">Next</button>
+        <select id="deferred" aria-label="Review all 16 years of a plot set aside"></select>
+        <label>Photos <select id="view"><option value="aerial">Aerial + plot outline</option><option value="close">Model close-up</option></select></label>
+        <span id="progress"></span>
+      </nav>
+      <div id="label-keys" class="label-toolbar" aria-label="Site-state shortcuts"></div>
+      <div id="cards"></div>
+      <div class="save-bar">
+        <span id="selection" role="status"></span>
+        <button id="approve" type="button" disabled>Approve page</button>
+      </div>
+      <div id="publication"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -12,13 +12,21 @@ The landing page’s **Review vacant-to-housing plots** link opens the 858 plots
 
 ## Review and publish human labels on the research computer
 
-Double-click [Open private reviewer](Open%20private%20reviewer.cmd). It opens the same parcel reviewer with an **Edit** button under each dated image. Keep its server window open while working. The research computer’s existing Google Cloud login supplies the private imagery. A local launcher under your Windows account grants access to the label editor.
+Double-click [Open private reviewer](Open%20private%20reviewer.cmd). The batch view shows the 858 treatment-defining plots in the paper’s directory order, eight at a time. Compare the labeled photos, check **Set aside** for any exceptions, then choose **Approve … & continue**. This saves each included plot’s pending before and onset labels as private drafts. A later housing photo provides context. The page selector keeps the same plot numbers throughout review. Reopening the launcher starts at the first page with pending labels. The **Set aside** menu returns to exceptions.
+
+The highlighted photo takes the original site-state keys. Use **1** for housing, **2** for a nonresidential building, **3** for a building of unknown use, **4** for construction or demolition, **5** for an accessory structure, **6** for a side yard, **7** for other active open land, and **8** for vacant and unused. A number saves that batch year as a private draft and moves to the next comparison. Use **↑** and **↓** to move between years and **S** to set the current plot aside. **Enter** runs the batch approval or continuation button.
+
+Choose an address in **Set aside** to see the 16 annual photos from 2010 through 2025 and any saved parcel note. Use the same number keys to select each year’s state and scroll to the next year. **Enter** saves the full history, clears the hold and opens the next set-aside plot. **Save 16-year review** saves and stays on the parcel. **Back to batch review** returns to its original page.
+
+Use **View history / edit labels** on a batch card for administrative records and the individual before-and-onset editor. **Batch review** returns to its page. Keep the local server running while working. The research computer’s Google Cloud login supplies the imagery.
 
 1. Choose **Edit** under either year or both. Select the land use you see in that year. Selecting the same state as the model records a human confirmation. You can add a note about the evidence.
 2. Choose **Save & next parcel** to save the selected years together and advance. **Save draft** keeps the current parcel open. Reopening a parcel shows its saved human labels alongside the original model classifications.
 3. Open **Publish drafts**, review the pending parcel-years, and confirm. Each publication creates a private model-data release under `data/private/reviewer-labels/releases/`. The CSV records the human label, the displayed model label, the note and the revision. The `model/` subfolder contains the cumulative human-labeled dataset, its train, validation and test assignments, and the receipt. A later correction creates a new revision.
 
-The private database and release files stay on this computer. Back up `data/private/reviewer-labels/` with your research data while the local editor is closed. Held-out plots retain their assigned roles. The receipt counts separately any reviews excluded by the model’s existing geographic or imagery rules. Model fitting uses a release only when you select it for a new run. [Model guide](../../model/README.md)
+Keep backups of the labels and releases in private storage. Use the SQLite online backup API for a consistent snapshot of `data/private/reviewer-labels/review.sqlite3`. Never copy the live database files directly or share the generated `Open label editor.html` launcher. Back up completed releases under `data/private/reviewer-labels/releases/` separately.
+
+Held-out plots retain their assigned roles. The receipt counts separately any reviews excluded by the model’s existing geographic or imagery rules. Model fitting uses a release only when you select it for a new run. [Model guide](../../model/README.md)
 
 ## Start from a clean checkout
 
@@ -52,7 +60,15 @@ python build_aerial_boundaries.py
 python build_area_previews.py
 ```
 
-The aerial builder reads the necessary byte ranges of each archived year with the active Google Cloud login. To re-create the original source archives themselves, the research build also needs the raw Cook County archive, the project's date-specific research tables, and its historical collection environment. The author checkout has these under `data/`, `output/`, and `archive/legacy-workspace/`.
+The aerial builder reads byte ranges for the selected years through the active Google Cloud login. The research checkout uses `data/local/gcloud` with the local SDK in `tmp/gcloud-sdk`. The maintained image readers are in `scripts/` and `model/`.
+
+## Verify the research inputs to the published atlas
+
+The website retains the published V12 histories and the separate 2025 vacancy inventory. V13 has its own [research release](../../model/v13.md). Updating V13 leaves the paper and public atlas unchanged. The website’s `dist/` directory includes authored JavaScript, HTML and styles alongside the generated map layers. Preserve it when organizing generated research files.
+
+On the research computer, run `python sites/chicago-land/atlas_inputs.py` from the repository root before rebuilding from local research tables. This read-only check covers the groups in [atlas-inputs.json](atlas-inputs.json) and the administrative shards listed in [the V12 table manifest](../../model/release/tables.json). The table readers select these files explicitly. An extra download in another folder cannot enter the list. The local DuckDB catalog also relies on the original date-specific county files it references.
+
+For each group, the checksum covers one UTF-8 line per file in the listed order. Each line contains its repository-relative path with forward slashes, a space, the lowercase SHA-256 of its bytes and a newline. A pattern expands over the integers from `start` through `stop - 1`. A changed input calls for restoring that edition or preparing a separately named release and reviewing the new file list and checksums. Preserve the publication’s website routes and public data until the replacement passes the existing parity checks.
 
 ## Serving the atlas
 

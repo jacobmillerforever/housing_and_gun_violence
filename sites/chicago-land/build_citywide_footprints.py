@@ -7,6 +7,8 @@ import json
 import tempfile
 import zlib
 
+import atlas_inputs as atlas
+
 import numpy as np
 import pyarrow.parquet as pq
 import shapely
@@ -18,7 +20,7 @@ from build_pilot import SAMPLE, YEARS
 
 def source_batches():
     columns = ['plot_id','geometry_wkb','geometry_year','image_geometry_basis','geometry_sha256']
-    readers = [pq.ParquetFile(SAMPLE / f'annual/plots_{year}.parquet') for year in YEARS]
+    readers = [pq.ParquetFile(path) for path in atlas.files("annual")]
     return zip(*(reader.iter_batches(batch_size=1200,columns=columns,use_threads=False)
                  for reader in readers), strict=True)
 

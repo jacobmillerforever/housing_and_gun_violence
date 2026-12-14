@@ -4,6 +4,8 @@ import gzip
 import hashlib
 import json
 
+import atlas_inputs as atlas
+
 import duckdb
 import numpy as np
 import pandas as pd
@@ -45,14 +47,14 @@ def plot_attributes(db, ids):
     db.register("wanted", pd.DataFrame({"plot_id": ids}))
     fixed = dict(db.execute("""
         SELECT plot_id,replacement_history FROM read_parquet(?) JOIN wanted USING(plot_id)
-        """, [str(ROOT / "output/site-state-v12/parcel_histories_2010_2025.parquet")]).fetchall())
+        """, [str(atlas.file("histories"))]).fetchall())
     db.register("fixed", pd.DataFrame({"plot_id": list(fixed)}))
     additional = db.execute("""
         SELECT plot_id,string_agg(predicted_state,'' ORDER BY year),count(*),count(DISTINCT year),
                min(year),max(year)
         FROM read_parquet(?) JOIN wanted USING(plot_id) ANTI JOIN fixed USING(plot_id)
         GROUP BY plot_id
-        """, [str(SUPPLEMENT / "annual_scores/*.parquet")]).fetchall()
+        """, [atlas.files("scores")]).fetchall()
     histories = fixed.copy()
     for pid, history, n, ny, first, last in additional:
         if (n, ny, first, last) != (16, 16, 2010, 2025):
@@ -64,7 +66,7 @@ def plot_attributes(db, ids):
     members = dict(db.execute("""
         SELECT plot_id,list(pin10 ORDER BY pin10) FROM read_parquet(?) JOIN wanted USING(plot_id)
         GROUP BY plot_id
-        """, [str(SAMPLE / "parcel_plot_crosswalk.parquet")]).fetchall())
+        """, [str(atlas.file("members"))]).fetchall())
     return fixed, histories, aliases, members
 
 
@@ -138,7 +140,7 @@ def main():
     boundary = shape(raw["the_geom"])
     with duckdb.connect(config={"threads": 2, "memory_limit":"520MB"}) as db:
         fixed, histories, aliases, members = plot_attributes(db, ids)
-        episodes = pd.read_csv(STUDY / "parcel_episodes.csv", dtype={"block_group_geoid":str})
+        episodes = pd.read_csv(atlas.file("episodes"), dtype={"block_group_geoid":str})
         episodes = episodes[episodes.plot_id.isin(ids)]
         onsets = episodes.groupby("plot_id").construction_onset.min().astype(int).to_dict()
         arrivals = episodes.groupby("plot_id").housing_arrival.min().astype(int).to_dict()
