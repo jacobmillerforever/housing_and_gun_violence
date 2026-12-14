@@ -1,4 +1,5 @@
 """Serve just the selected V13 data and any matching predictions."""
+from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 import re
@@ -9,6 +10,7 @@ import pyarrow.parquet as pq
 from .assessor_class_descriptions import describe_class
 from .parcel_history_studio import HistoryStudio, YEARS, read_json
 from .plot_year_review import assemble_timeline, digest, rows, source_year
+from .portable_catalog import bind_v13
 
 
 def release_identity(release):
@@ -51,6 +53,12 @@ class V13Studio(HistoryStudio):
                 note="Predictions for this release are separate from human reviews.",
                 path=Path(scores).resolve().relative_to(self.root).as_posix(), column="predicted_state",
                 prediction_file_sha256=digest(scores)))
+
+    @contextmanager
+    def connect(self):
+        with super().connect() as db:
+            bind_v13(db, self.release)
+            yield db
 
     def check_release(self):
         if self.identity != release_identity(self.release):
@@ -143,6 +151,7 @@ class V13Studio(HistoryStudio):
         timeline = assemble_timeline(YEARS, annual, chars, universe, [], [], city, assessor)
         by_year = {r["year"]: r for r in timeline}
         with duckdb.connect(str(self.inputs / "physical_assessor.duckdb"), read_only=True) as db:
+            bind_v13(db, self.release, physical=True)
             for info in rows(db, "SELECT * FROM site_year WHERE plot_id=?", [plot]):
                 by_year[info["year"]]["physical_site_assessor"] = info
             # Show successor accounts only for accepted physical matches, with their own identifying PIN.

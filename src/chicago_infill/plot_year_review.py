@@ -20,6 +20,7 @@ import pyarrow.parquet as pq
 import shapely
 
 from .inspection import manifests, parquet_files, sqlstr
+from .portable_catalog import bind_views, review_paths
 from .assessor_class_descriptions import add_class_descriptions
 
 VERSION = "plot-year-review-v2"
@@ -192,8 +193,10 @@ class ReviewCatalog:
         self.path = Path(path).resolve()
         if not self.path.is_file():
             raise ValueError("Prepare the plot review catalog first")
+        self._relocated = {}
         with self.connect() as con:
             self.metadata = json.loads(con.execute("SELECT payload FROM metadata").fetchone()[0])
+            self._relocated = review_paths(con, self.path, self.metadata)
         self.metadata["cmap_years"] = [year for year in (2010,2015,2020,2023)
                                        if (self.path.parent / f"cmap_vacant_{year}.parquet").exists()]
         self._cmap_layers = {}
@@ -281,6 +284,8 @@ class ReviewCatalog:
     def connect(self):
         con = duckdb.connect(str(self.path), read_only=True, config={"threads": 2, "memory_limit": "768MB"})
         try:
+            if self._relocated:
+                bind_views(con, Path(self.metadata["source_root"]), self._relocated)
             yield con
         finally:
             con.close()
