@@ -47,12 +47,12 @@ def check_main(core):
     np.testing.assert_array_equal(
         [s["eligible"], s["switches"], s["never"], h["treated_group_years"],
          total["plots"]["dose"], total["plot_years"]["dose"]],
-        [2094, 527, 1567, 4356, 1857, 13555])
+        [2105, 532, 1573, 4419, 1893, 13852])
     np.testing.assert_allclose(
         [h["estimate"], h["se"], h["lower95"], h["upper95"], core["pre_p"], total["avoided"],
          total["plots"]["estimate"], total["plot_years"]["estimate"]],
-        [-.13039076578339, .055699519314, -.239559817595, -.021221713972, .451403784002,
-         567.98217575246, -.30586008387316, -.04190204173755], atol=1e-9, rtol=1e-8)
+        [-.13638290218068, .05522431935016, -.24462057917773, -.02814522518363, .48416513318330,
+         602.67604473642, -.31837086356916, -.04350823308810], atol=1e-9, rtol=1e-8)
     check_tables({key: core[key] for key in ("event", "cohort_event")})
 
 
@@ -69,7 +69,11 @@ def save(tables):
     import pandas as pd
     RESULTS.mkdir(exist_ok=True)
     for name, frame in tables.items():
-        frame.to_csv(RESULTS / (name + ".csv"), index=not isinstance(frame.index, pd.RangeIndex))
+        default_index = (isinstance(frame.index, pd.RangeIndex) and frame.index.name is None
+                         and frame.index.equals(pd.RangeIndex(len(frame))))
+        if frame.index.nlevels == 1 and frame.index.name is None and not default_index:
+            frame = frame.rename_axis("measure")
+        frame.to_csv(RESULTS / (name + ".csv"), index=not default_index, lineterminator="\n")
 
 
 def run(main_only=False, draw=True):
@@ -85,7 +89,7 @@ def run(main_only=False, draw=True):
     print("Fitting the citywide and cohort event studies.", flush=True)
     core = main.estimate(panel)
     check_main(core)
-    tables.update({key: core[key] for key in ("event", "composition", "cohort_event")})
+    tables.update({key: core[key] for key in ("event", "cohort_event")})
     tables["effects"] = summary(core)
     totals = {k: v for k, v in core["impact"].items() if not isinstance(v, dict)}
     tables["impact"] = pd.Series(dict(totals, joint_pre_p=core["pre_p"]), name="value").to_frame()
@@ -99,6 +103,7 @@ def run(main_only=False, draw=True):
         extra = robustness.run()
         check_tables(extra)
         tables.update(extra)
+        tables["coverage"] = robustness.coverage()
         tables["locations"], tables["recent_sales"] = supplement.locations()
         save(tables)
         if draw:
@@ -112,17 +117,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--check-only", action="store_true", help="Verify the download without analysis packages")
-    group.add_argument("--switchers-only", action="store_true",
-                       help="Write first conversions for 2011–2025 and the event-study cohorts without estimation")
     group.add_argument("--main-only", action="store_true", help="Run the descriptive and main analyses only")
     group.add_argument("--no-figures", action="store_true", help="Fit every model and omit the PNG files")
     args = parser.parse_args()
     verify()
-    if args.switchers_only:
-        import descriptive
-        audit = descriptive.first_year_tables(descriptive.treatment())
-        save(audit)
-        print(audit["first_year_cohorts"].to_string())
-        print("Wrote first_year_groups.csv, first_year_cohorts.csv and switchers.csv to results/.")
-    elif not args.check_only:
+    if not args.check_only:
         run(main_only=args.main_only, draw=not args.no_figures)

@@ -118,11 +118,6 @@ def composition(cells):
         switchers=("switchers", "sum"), controls=("controls", "max"),
         total_gap=("total_gap", "sum"),
     )
-    recent = cells[cells.cohort.ge(2020)].groupby("event_year")[["switchers", "total_gap"]].sum()
-    recent = recent.reindex(counts.index, fill_value=0)
-    counts["recent_groups"] = recent.switchers
-    counts["recent_share"] = recent.switchers / counts.switchers
-    counts["recent_contribution"] = recent.total_gap / counts.switchers
     return counts
 
 
@@ -178,9 +173,9 @@ def estimate(panel):
                   switches=int(cohorts.ne(NEVER).sum()), never=int(cohorts.eq(NEVER).sum()),
                   in_sample=int(study.conversions.sum()), plots=int(panel.conversions.sum()),
                   mean=headline["treated_group_years"] / int(cohorts.ne(NEVER).sum()))
-    return dict(headline=headline, sample=sample, event=event, cohort_event=cells,
+    return dict(headline=headline, sample=sample, event=event, cohort_event=cells[cells.event_year >= 0].reset_index(drop=True),
                 pre_p=float(fit["did_multiplegt_dyn"]["p_jointplacebo"]),
-                composition=counts, impact=impact(study, headline, event))
+                impact=impact(study, headline, event))
 
 
 if __name__ == "__main__":

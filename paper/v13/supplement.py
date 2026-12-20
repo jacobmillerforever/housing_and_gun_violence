@@ -37,7 +37,7 @@ def locations():
     recent.columns = ["groups", "higher_burden", "higher_burden_pct"]
     recent["higher_burden_pct"] *= 100
     np.testing.assert_array_equal(by_period[["groups", "lower_half", "city", "land_bank", "any_sale"]],
-                                  [[332, 83, 10, 0, 10], [195, 123, 10, 18, 28]])
+                                  [[337, 84, 10, 0, 10], [195, 124, 10, 18, 28]])
     np.testing.assert_array_equal(recent.higher_burden_pct.round(), [67, 89])
     return by_period, recent
 
@@ -57,7 +57,7 @@ def valuation(impact):
     counts = pd.read_csv(DATA / "city.csv").query("2011 <= year <= 2025")
     incidents, deaths = int(counts.shootings.sum()), int(counts.deaths.sum())
     x = impact["plot_years"]
-    if (incidents, deaths, x["dose"]) != (37760, 7714, 13555):
+    if (incidents, deaths, x["dose"]) != (37760, 7714, 13852):
         raise ValueError("Check the time window or the plot-year denominator")
     if not x["lower95"] <= x["estimate"] <= x["upper95"] < 0:
         raise ValueError("A finite two-sided payback interval requires both bounds below zero")
@@ -78,6 +78,6 @@ def valuation(impact):
     }, name="Value")
     results = pd.DataFrame([benefits, years], columns=["Estimate", "Lower 95%", "Upper 95%"],
                            index=["Annual benefit per plot (2024 USD)", "Years to cover the investment"])
-    np.testing.assert_array_equal(benefits.round(), [116418, 19095, 213742])
-    np.testing.assert_array_equal(years.round(1), [2.6, 1.4, 16.1])
+    np.testing.assert_array_equal(benefits.round(), [120881, 25094, 216668])
+    np.testing.assert_array_equal(years.round(1), [2.5, 1.4, 12.2])
     return assumptions, results

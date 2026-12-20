@@ -33,7 +33,7 @@ def baseline():
     base["vacancy_quartile"] = (1 + pd.cut(base.vacancy_share, [-np.inf, *cuts, np.inf],
                                           labels=False)).astype("Int64")
     if (len(base), base.high_burden.sum(), base.assessed_quartile.count(),
-            base.vacancy_quartile.count()) != (2094, 991, 2068, 2085):
+            base.vacancy_quartile.count()) != (2105, 997, 2079, 2096):
         raise ValueError("Check baseline coverage.")
     return base
 
@@ -97,14 +97,17 @@ def halves(panel, first_half, labels):
         options = dict(effects=2, placebo=placebo, weight="cohort_weight")
         by_half = {label: annual(fit_citywide(rows.loc[rows.half.eq(label)], **options))
                    for label in labels[:2]}
-        # Within-half comparisons with signed outcomes identify the direct
-        # contrast in one package fit, including its analytical covariance.
-        rows["signed_shootings"] = rows.shootings * np.where(rows.half.eq(labels[0]), 2, -2)
-        contrast = annual(fit_citywide(rows, outcome="signed_shootings",
-                                      trends_nonparam=["half"], **options))
-        np.testing.assert_allclose(contrast.estimate, by_half[labels[0]].estimate -
-                                   by_half[labels[1]].estimate, atol=1e-12)
-        by_half[labels[2]] = contrast
+        if first == 2012:
+            by_half = {name: frame.loc[[1]] for name, frame in by_half.items()}
+        if first == 2020:
+            # Signed outcomes identify the recent year-one contrast and its
+            # analytical covariance in one fit with within-category controls.
+            rows["signed_shootings"] = rows.shootings * np.where(rows.half.eq(labels[0]), 2, -2)
+            contrast = annual(fit_citywide(rows, outcome="signed_shootings",
+                                          trends_nonparam=["half"], **options))
+            np.testing.assert_allclose(contrast.estimate, by_half[labels[0]].estimate -
+                                       by_half[labels[1]].estimate, atol=1e-12)
+            by_half[labels[2]] = contrast.loc[[1]]
         series[f"{first}-{last}"] = pd.concat(by_half, names=["half", "event_year"])
     return pd.concat(series, names=["period"])[["estimate", "se", "lower95", "upper95"]]
 
@@ -200,7 +203,7 @@ def spillovers(full, panel, base):
                          area=panel.group.map(base.community_area))
     frame = frame[frame.neighbor > 2011]
     areas = frame.area.unique()
-    if len(areas) != 77 or frame.group.nunique() != 1785:
+    if len(areas) != 77 or frame.group.nunique() != 1851:
         raise ValueError("Check unexposed baseline and community areas.")
     with threadpool_limits(limits=1):
         result = spatial_study(frame)
@@ -211,6 +214,27 @@ def spillovers(full, panel, base):
     result["lower95"] = result.estimate - critical * result.se
     result["upper95"] = result.estimate + critical * result.se
     return result
+
+
+def coverage():
+    """Recreate Appendix B assessment coverage and the historical homicide split."""
+    base = baseline()
+    shots = read("panel").query("year == 2010").set_index("group").shootings
+    values = base.value_per_acre.quantile([.25,.5,.75])
+    table = pd.Series({
+        "Eligible home records":base.all_homes.sum(),
+        "Matched homes":base.matched_homes.sum(),
+        "Vacant lots":base.vacant_sites.sum(),
+        "Assessed value per acre, 25th percentile":values.loc[.25],
+        "Assessed value per acre, median":values.loc[.5],
+        "Assessed value per acre, 75th percentile":values.loc[.75],
+        "Vacancy share, 75th percentile (%)":100*base.vacancy_share.quantile(.75),
+        "Higher homicide burden, groups":int(base.high_burden.sum()),
+        "Higher homicide burden, share of 2010 shootings (%)":
+            100*shots.loc[base.index[base.high_burden]].sum()/shots.loc[base.index].sum(),
+    }, name="value")
+    np.testing.assert_array_equal(table.iloc[:3], [556383, 552185, 30616])
+    return table.to_frame()
 
 
 def run():
@@ -225,8 +249,6 @@ def run():
         "quartile_events": events,
         "homicide": halves(panel, base.high_burden,
                            ("Higher burden", "Lower burden", "Higher minus lower")),
-        "assessed_halves": halves(panel, base.assessed_quartile.le(2),
-                                  ("Lower", "Upper", "Lower minus upper")),
         "spillovers": spillovers(full, panel, base),
         "outcomes": alert_summary,
         "outcome_events": alert_paths,

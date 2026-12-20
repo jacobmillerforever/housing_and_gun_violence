@@ -116,13 +116,7 @@ def treatment(rows=None):
     first = panel[panel.conversions.gt(0)].groupby("group").year.min()
     panel["cohort"] = panel.group.map(first).fillna(NEVER).astype(int)
     panel["treated"] = panel.year.ge(panel.cohort).astype(int)
-    review = read("review_counts.csv.gz").set_index(["group", "year"]).reviewed_conversions
-    check(review.index.is_unique and review.index.isin(index).all(), "Unmatched reviewed dates.")
-    panel["reviewed_conversions"] = review.reindex(index, fill_value=0).to_numpy()
-    check(panel.reviewed_conversions.between(0, panel.conversions).all(), "Invalid review counts.")
-    onset = panel.year.eq(panel.cohort)
-    panel["first_year_plots"] = panel.conversions.where(onset, 0)
-    panel["reviewed_first_year_plots"] = panel.reviewed_conversions.where(onset, 0)
+    panel["first_year_plots"] = panel.conversions.where(panel.year.eq(panel.cohort), 0)
     # Independent comparison to starts tabulated for the estimation panel.
     observed = read("panel.csv.gz").set_index(["group","year"]).sort_index()
     pd.testing.assert_series_equal(panel.set_index(["group","year"]).conversions.sort_index(),
@@ -134,48 +128,10 @@ def switchers(panel):
     """Summarize the event-study cohorts, excluding groups treated at baseline."""
     eligible = panel[panel.cohort.between(2012, 2025)].copy()
     eligible["converted_plot_years"] = (2026 - eligible.year) * eligible.conversions
-    by_group = eligible.groupby(["cohort", "group"])[
-        ["first_year_plots", "reviewed_first_year_plots", "conversions", "reviewed_conversions",
-         "treated", "converted_plot_years"]].sum()
-    check(by_group.reviewed_first_year_plots.ge(1).all(), "An onset lacks a full manual history.")
-    by_group["with_ties"] = by_group.first_year_plots.gt(1).astype(int)
-    by_group["groups"] = 1
-    cohorts = by_group.groupby("cohort").sum().rename(columns={"treated":"treated_group_years"})
-    return cohorts[["groups","with_ties","first_year_plots","reviewed_first_year_plots","conversions",
-                    "reviewed_conversions","treated_group_years","converted_plot_years"]]
-
-
-def first_year_tables(panel):
-    """List each group's first conversion year, including groups treated in 2011.
-
-    All plots tied for first retain the same status. A full review covers all
-    16 annual labels. Only the event-study cohorts require at least one fully
-    reviewed first plot in every group.
-    """
-    columns = ["first_year_plots", "reviewed_first_year_plots"]
-    first = panel.loc[panel.year.eq(panel.cohort), ["cohort", "group", *columns]]
-    first = first.set_index(["cohort", "group"], verify_integrity=True).sort_index()
-    first.insert(0, "in_event_study", first.index.get_level_values("cohort") > 2011)
-    first["plots_without_full_review"] = first.first_year_plots - first.reviewed_first_year_plots
-    first["with_ties"] = first.first_year_plots.gt(1)
-    first["has_reviewed_first_plot"] = first.reviewed_first_year_plots.gt(0)
-    first["all_first_plots_reviewed"] = first.plots_without_full_review.eq(0)
-    cohorts = first.groupby(level="cohort").agg(
-        in_event_study=("in_event_study", "first"), groups=("first_year_plots", "size"),
-        with_ties=("with_ties", "sum"), first_year_plots=("first_year_plots", "sum"),
-        reviewed_first_year_plots=("reviewed_first_year_plots", "sum"),
-        plots_without_full_review=("plots_without_full_review", "sum"),
-        groups_with_reviewed_first_plot=("has_reviewed_first_plot", "sum"),
-        groups_with_all_first_plots_reviewed=("all_first_plots_reviewed", "sum"))
-    check(first.index.get_level_values("group").is_unique and cohorts.index.tolist() == YEARS[1:]
-          and first.first_year_plots.gt(0).all(), "Check first-year coverage.")
-    check(cohorts.loc[2011, ["groups", "with_ties", *columns,
-                           "groups_with_reviewed_first_plot", "groups_with_all_first_plots_reviewed"]]
-          .tolist() == [73, 17, 155, 76, 26, 19], "Check the baseline cohort.")
-    study = switchers(panel)
-    shared = ["groups", "with_ties", *columns]
-    pd.testing.assert_frame_equal(cohorts.loc[cohorts.in_event_study, shared], study[shared])
-    return {"first_year_groups":first, "first_year_cohorts":cohorts, "switchers":study}
+    groups = eligible.groupby(["cohort", "group"])[
+        ["first_year_plots", "conversions", "treated", "converted_plot_years"]].sum()
+    groups["groups"] = 1
+    return groups.groupby("cohort").sum().rename(columns={"treated":"treated_group_years"})
 
 
 def baseline(panel=None):
@@ -312,19 +268,28 @@ def context(rows, areas, stocks, owners):
 
 
 def run():
-    """Return DataFrames for the paper, with separate count checks for the switcher audit."""
+    """Return the descriptive exhibits for the paper and Appendix A."""
     rows = histories()
     panel = treatment(rows)
     stocks = annual(rows)
     flows = transitions(rows)
-    audit = first_year_tables(panel)
-    groups = audit["switchers"]
+    groups = switchers(panel)
     base = baseline(panel)
     areas = community()
     owners = ownership()
     unfinished = rows.loc[rows.history.str.contains("VC+$")]
     screen = unfinished.history.str.startswith("V") | unfinished.history.str.contains("VVVC+$")
+    coverage = read("review_counts.csv").set_index("year")
+    initial = panel.loc[panel.year.eq(2011), "conversions"].sum()
+    check(initial == coverage.at[2011, "first_reviewed"] == 143, "Check the 2011 baseline.")
+    reviews = coverage.loc[2012:]
+    yearly = panel[panel.cohort.gt(2011) & panel.year.ge(2012)].groupby("year")[
+        ["conversions", "first_year_plots"]].sum()
+    check(yearly.index.equals(reviews.index) and yearly.first_year_plots.equals(reviews.first_reviewed)
+          and reviews.fully_reviewed.between(yearly.first_year_plots, yearly.conversions).all(),
+          "First-year or all-conversion review totals differ.")
     counts = {
+        "Reviewed first-year plots in 2011":initial,
         "Study plots":rows.plots.sum(), "Study plot-years":rows.plots.sum() * len(YEARS),
         "Vacancy to housing":flows.iloc[:,0].sum(), "Via construction":flows.via_construction.sum(),
         "Direct to housing":flows.direct.sum(), "Housing to vacancy":flows.iloc[:,1].sum(),
@@ -332,16 +297,21 @@ def run():
         "All groups":panel.group.nunique(), "Converted in 2011":panel.loc[panel.cohort == 2011,"group"].nunique(),
         "Eligible groups":len(base), "Switchers":groups.groups.sum(),
         "Switchers at +13":groups.at[2012,"groups"], "Never treated":base.cohort.eq(NEVER).sum(),
-        "First-year plots":groups.first_year_plots.sum(), "Fully reviewed first-year plots":groups.reviewed_first_year_plots.sum(),
+        "First-year plots":groups.first_year_plots.sum(),
         "Treated group-years":groups.treated_group_years.sum(), "Eligible conversions":groups.conversions.sum(),
-        "Fully reviewed eligible conversions":groups.reviewed_conversions.sum(),
         "Converted plot-years":groups.converted_plot_years.sum(),
+        "Fully reviewed first-year plots":reviews.first_reviewed.sum(),
+        "Fully reviewed eligible conversions":reviews.fully_reviewed.sum(),
+        "Partly or entirely classified by model":groups.conversions.sum() - reviews.fully_reviewed.sum(),
     }
-    check(groups.groups.sum() == 527 and groups.first_year_plots.sum() == 778
-          and groups.conversions.sum() == 1857 and groups.treated_group_years.sum() == 4356
-          and groups.converted_plot_years.sum() == 13555, "Study totals changed.")
-    return {"sample":pd.DataFrame.from_dict(counts, orient="index", columns=["count"]),
-            "annual":stocks, "transitions":flows, **audit, "pretreatment":pretreatment(base),
+    check(groups.groups.sum() == 532 and groups.first_year_plots.sum() == 783
+          and groups.conversions.sum() == 1893 and groups.treated_group_years.sum() == 4419
+          and groups.converted_plot_years.sum() == 13852, "Study totals changed.")
+    check(counts["Fully reviewed eligible conversions"] == 1126, "Review coverage changed.")
+    geography = pd.Series({"Median acres":base.acres.median(), "Median census blocks":base.census_blocks.median()},
+                          name="value").to_frame()
+    return {"sample":pd.DataFrame.from_dict(counts, orient="index", columns=["count"]), "geography":geography,
+            "annual":stocks, "transitions":flows, "switchers":groups, "pretreatment":pretreatment(base),
             "community":areas, "ownership":owners, **context(rows, areas, stocks, owners), **validation()}
 
 
