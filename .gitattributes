@@ -2,6 +2,7 @@
 *.ipynb text eol=lf
 *.parquet binary
 *.gz binary
+*.zip binary
 *.pdf binary
 *.xlsx binary
 

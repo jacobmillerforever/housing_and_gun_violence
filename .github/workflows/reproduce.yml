@@ -1,4 +1,4 @@
-name: Check the published edition
+name: Check the published editions
 
 on:
   pull_request:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  published-edition:
+  original-v12:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -26,3 +26,30 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/estimate"
           "$RUNNER_TEMP/estimate/bin/python" -m pip install -c paper/replication/requirements.txt py-did-multiplegt-dyn
           "$RUNNER_TEMP/estimate/bin/python" tests/test_paper_headline.py
+
+  current-v13:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the V13 paper and download
+        run: |
+          python3 paper/v13/reproduce.py --check-only
+          python3 scripts/package_release.py paper
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          with ZipFile("dist/v13-replication.zip") as built, ZipFile("paper/v13-replication.zip") as published:
+              if built.namelist() != published.namelist() or any(
+                  built.read(name) != published.read(name) for name in built.namelist()
+              ):
+                  raise ValueError("Published ZIP and current V13 packet differ")
+          PY
+      - name: Reproduce V13 estimates from the grouped histories
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          POLARS_MAX_THREADS: "2"
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v13"
+          "$RUNNER_TEMP/v13/bin/python" -m pip install -r paper/v13/requirements.txt
+          "$RUNNER_TEMP/v13/bin/python" paper/v13/reproduce.py --no-figures

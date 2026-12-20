@@ -36,7 +36,24 @@ def public_files():
     return [(name, ROOT / name, frozen.get(name)) for name in sorted(listed)]
 
 
-def build_paper(output):
+def build_paper(output, edition="v13"):
+    if edition == "v13":
+        packet = ROOT / "paper/v13"
+        receipt = packet / "SHA256SUMS"
+        manifest = {}
+        for line in receipt.read_text(encoding="utf-8").splitlines():
+            checksum, name = line.split("  ", 1)
+            if name in manifest or name == receipt.name:
+                raise ValueError(f"Duplicate release path: {name}")
+            manifest[safe_name(name)] = checksum
+        if not {"Paper.pdf", "Replication.ipynb", "reproduce.py", "data/panel.csv.gz"} <= manifest.keys():
+            raise ValueError("Incomplete V13 manifest")
+        manifest[receipt.name] = hashlib.sha256(receipt.read_bytes()).hexdigest()
+        files = [(f"Chicago housing replication V13/{name}", packet / name, checksum)
+                 for name, checksum in sorted(manifest.items())]
+        return build(files, output, packet)
+    if edition != "v12":
+        raise ValueError(f"Unknown edition: {edition}")
     packet = ROOT / "paper/replication"
     manifest = json.loads((ROOT / "paper/release.json").read_bytes())["files"]
     files = [(f"Chicago housing replication/{safe_name(name)}", packet / name, checksum)
@@ -175,7 +192,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="kind", required=True)
     paper = sub.add_parser("paper", help="standalone manuscript and verified offline replication notebook")
-    paper.add_argument("--output", type=Path, default=ROOT / "output/Chicago housing replication.zip")
+    paper.add_argument("--edition", choices=("v13", "v12"), default="v13")
+    paper.add_argument("--output", type=Path)
     public = sub.add_parser("public", help="paper, replication data, model and viewer source")
     public.add_argument("--ref", help="Git commit or tag; defaults to HEAD")
     public.add_argument("--output", type=Path, default=ROOT / "dist/chicago-construction-2010-2025.zip")
@@ -188,7 +206,8 @@ def main():
     indexes.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.kind == "paper":
-        build_paper(args.output)
+        default = "dist/v13-replication.zip" if args.edition == "v13" else "output/Chicago housing replication.zip"
+        build_paper(args.output or ROOT / default, args.edition)
     elif args.kind == "public":
         build_public(args.output, args.ref)
     elif args.kind == "model-inputs":

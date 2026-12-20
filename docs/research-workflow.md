@@ -1,5 +1,7 @@
 # Working on the study
 
+The [current public paper packet](../paper/v13/) is versioned separately from the original model and paper. Keep the frozen V12 materials intact when updating a later edition.
+
 Use `main` for the version of the model and paper you would hand to a reader. A Git branch lets you pursue a question in the same checkout, with the same data, and return to the paper whenever you want. A Git tag names the exact commit behind a paper edition.
 
 In the author's checkout, `archive/legacy-workspace/` holds the earlier experiments and their original scripts. The local archive guide is `archive/README.md`. Existing data and saved outputs are shared across branches, so give each new run its own output directory. The archive and bulk data need their own backup alongside the Git repository.

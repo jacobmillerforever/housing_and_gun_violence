@@ -1,5 +1,7 @@
 # Reproduce the V12 land-use model
 
+This model reproduces the original V12 edition. The [current V13 paper and replication](../paper/v13/) use reviewed annual land-use histories and a different treatment sample.
+
 V12 assigns an annual physical use to each of 488,506 Chicago plots in the fixed 2010 residential cohort. The paper uses these histories to date construction after vacancy. To run the paper directly from released histories, start with the [paper replication guide](../paper/README.md).
 
 ## Follow one plot

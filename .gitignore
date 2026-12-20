@@ -36,3 +36,7 @@ token.json
 *.tmp
 *.inprogress
 /.chart-data-*/
+
+# V13 replication outputs
+/paper/v13/results/
+!/paper/v13-replication.zip
