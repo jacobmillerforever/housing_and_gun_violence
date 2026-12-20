@@ -131,7 +131,7 @@ def treatment(rows=None):
 
 
 def switchers(panel):
-    """Audit every cohort, retaining all tied plots and excluding 2011 baseline groups."""
+    """Summarize the event-study cohorts, excluding groups treated at baseline."""
     eligible = panel[panel.cohort.between(2012, 2025)].copy()
     eligible["converted_plot_years"] = (2026 - eligible.year) * eligible.conversions
     by_group = eligible.groupby(["cohort", "group"])[
@@ -143,6 +143,39 @@ def switchers(panel):
     cohorts = by_group.groupby("cohort").sum().rename(columns={"treated":"treated_group_years"})
     return cohorts[["groups","with_ties","first_year_plots","reviewed_first_year_plots","conversions",
                     "reviewed_conversions","treated_group_years","converted_plot_years"]]
+
+
+def first_year_tables(panel):
+    """List each group's first conversion year, including groups treated in 2011.
+
+    All plots tied for first retain the same status. A full review covers all
+    16 annual labels. Only the event-study cohorts require at least one fully
+    reviewed first plot in every group.
+    """
+    columns = ["first_year_plots", "reviewed_first_year_plots"]
+    first = panel.loc[panel.year.eq(panel.cohort), ["cohort", "group", *columns]]
+    first = first.set_index(["cohort", "group"], verify_integrity=True).sort_index()
+    first.insert(0, "in_event_study", first.index.get_level_values("cohort") > 2011)
+    first["plots_without_full_review"] = first.first_year_plots - first.reviewed_first_year_plots
+    first["with_ties"] = first.first_year_plots.gt(1)
+    first["has_reviewed_first_plot"] = first.reviewed_first_year_plots.gt(0)
+    first["all_first_plots_reviewed"] = first.plots_without_full_review.eq(0)
+    cohorts = first.groupby(level="cohort").agg(
+        in_event_study=("in_event_study", "first"), groups=("first_year_plots", "size"),
+        with_ties=("with_ties", "sum"), first_year_plots=("first_year_plots", "sum"),
+        reviewed_first_year_plots=("reviewed_first_year_plots", "sum"),
+        plots_without_full_review=("plots_without_full_review", "sum"),
+        groups_with_reviewed_first_plot=("has_reviewed_first_plot", "sum"),
+        groups_with_all_first_plots_reviewed=("all_first_plots_reviewed", "sum"))
+    check(first.index.get_level_values("group").is_unique and cohorts.index.tolist() == YEARS[1:]
+          and first.first_year_plots.gt(0).all(), "Check first-year coverage.")
+    check(cohorts.loc[2011, ["groups", "with_ties", *columns,
+                           "groups_with_reviewed_first_plot", "groups_with_all_first_plots_reviewed"]]
+          .tolist() == [73, 17, 155, 76, 26, 19], "Check the baseline cohort.")
+    study = switchers(panel)
+    shared = ["groups", "with_ties", *columns]
+    pd.testing.assert_frame_equal(cohorts.loc[cohorts.in_event_study, shared], study[shared])
+    return {"first_year_groups":first, "first_year_cohorts":cohorts, "switchers":study}
 
 
 def baseline(panel=None):
@@ -284,7 +317,8 @@ def run():
     panel = treatment(rows)
     stocks = annual(rows)
     flows = transitions(rows)
-    groups = switchers(panel)
+    audit = first_year_tables(panel)
+    groups = audit["switchers"]
     base = baseline(panel)
     areas = community()
     owners = ownership()
@@ -307,7 +341,7 @@ def run():
           and groups.conversions.sum() == 1857 and groups.treated_group_years.sum() == 4356
           and groups.converted_plot_years.sum() == 13555, "Study totals changed.")
     return {"sample":pd.DataFrame.from_dict(counts, orient="index", columns=["count"]),
-            "annual":stocks, "transitions":flows, "switchers":groups, "pretreatment":pretreatment(base),
+            "annual":stocks, "transitions":flows, **audit, "pretreatment":pretreatment(base),
             "community":areas, "ownership":owners, **context(rows, areas, stocks, owners), **validation()}
 
 

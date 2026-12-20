@@ -2,7 +2,7 @@
 
 **Jacob Miller · V13 edition · Chicago, 2010–2025**
 
-[Paper](Paper.pdf) · [Executed notebook](Replication.ipynb) · [Download the complete packet](https://raw.githubusercontent.com/jacobmillerforever/housing_and_gun_violence/paper-2010-2025-v13/paper/v13-replication.zip)
+[Paper](Paper.pdf) · [Executed notebook](Replication.ipynb) · [Download the complete packet](https://raw.githubusercontent.com/jacobmillerforever/housing_and_gun_violence/paper-2010-2025-v13-r2/paper/v13-replication.zip)
 
 The paper estimates **0.130 fewer shooting incidents per treated block group per year** over 4,356 group-years of follow-up. The estimated difference is −0.1304, with a block-group clustered standard error of 0.0557 and a 95% interval of −0.2396 to −0.0212. The corresponding total is 568 fewer incidents across 527 block groups.
 
@@ -26,6 +26,18 @@ The full run writes CSV tables to `results/` and 14 PNGs to `results/figures/`. 
 
 For an interactive run, install `python -m pip install -r notebook-requirements.txt` and open `python -m jupyter lab Replication.ipynb`. The notebook already includes results. Run the cells in order to recalculate them. The analysis runs offline after installation and requires no cloud account.
 
+## Check all first conversions, including 2011
+
+Run `python reproduce.py --switchers-only` to reconstruct the switcher review without fitting a model. The [2011 cohort](https://afterinfill.com/switchers.html#cohort-2011) is available on the password-protected website. The following tables are public and require no website access.
+
+| Output in `results/` | Coverage |
+| --- | --- |
+| `first_year_groups.csv` | All 600 switching groups, sorted by first year, with tie and review counts and an `in_event_study` flag |
+| `first_year_cohorts.csv` | All 15 cohorts, covering 933 first-year plots, including every tie |
+| `switchers.csv` | The paper’s 527 switching groups in the 2012–2025 cohorts |
+
+In 2011, 155 plots first converted across 73 groups. Of those plots, 76 have complete human histories and 79 use V13 alone. In 26 of the 73 groups at least one first-year plot has a full human review. The other 47 groups have only model classifications for the first conversion. These counts document the source of the labels. They do not independently validate the underlying photographs. The event study requires 2011 as an untreated baseline and excludes all 73 groups.
+
 ## Find a result
 
 | In the paper | What to inspect in `results/` |
@@ -43,7 +55,7 @@ For an interactive run, install `python -m pip install -r notebook-requirements.
 
 [descriptive.py](descriptive.py) follows the **488,506 plots in the 2010 CMAP cohort** for 16 years. The annual states use reviewed decisions where available and V13 otherwise. It applies the paper’s vacancy and completion criteria to grouped sequences. The first qualifying start sets the block group’s treatment year. A direct transition to housing counts in the first year housing appears. If construction intervenes, the first construction year counts.
 
-There are 2,454 qualifying conversions. Removing the 73 groups already treated in 2011 leaves 2,094 groups, including 527 switchers and 1,567 never treated. All plots tied for the first start count toward the 778 first-year plots. Each switching group has at least one fully reviewed first-year plot. Of the 778, 771 have a fully reviewed history. The estimation sample has 1,857 converted plots and 13,555 converted plot-years. The wider inventory from five CMAP vintages is used separately for the 2025 ownership statistics.
+There are 2,454 qualifying conversions. Removing the 73 groups already treated in 2011 leaves 2,094 groups, including 527 switchers and 1,567 never treated. All plots tied for the first start count toward the 778 first-year plots. Each of the 527 switching groups in the event study has at least one fully reviewed first-year plot. Of the 778, 771 have a fully reviewed history. The estimation sample has 1,857 converted plots and 13,555 converted plot-years. The wider inventory from five CMAP vintages is used separately for the 2025 ownership statistics.
 
 [main.py](main.py) fits the de Chaisemartin and D’Haultfœuille dynamic difference-in-differences estimator with `py-did-multiplegt-dyn==0.1.8`. It uses the authors’ analytical covariance clustered by block group. Event year 0 marks the start of construction and −1 is the omitted year. The program checks that independently estimated cohort contributions recover the pooled event path.
 
@@ -73,4 +85,4 @@ The state codes are R for housing, V for unused vacant land, C for construction 
 
 The public analysis starts with grouped land-use histories and administrative counts. It reconstructs treatment and estimates from these inputs. It does not retrain the classifier, repeat individual reviews, geocode source records or reconstruct parcel ownership links. The street ranking, validation, tax comparisons and parcel-area bounds start from aggregated counts or areas. The parcel maps in Figures 2–3 and the photographs in Table 7 are available in the PDF. The underlying imagery, precise incident locations, parcel identifiers and individual review records are excluded from this packet.
 
-The [repository tag](https://github.com/jacobmillerforever/housing_and_gun_violence/tree/paper-2010-2025-v13) identifies this edition. `SHA256SUMS` covers the distributed code, paper, notebook, data and reference tables. The V12 model and earlier replication packet belong to a separate edition.
+The [repository tag](https://github.com/jacobmillerforever/housing_and_gun_violence/tree/paper-2010-2025-v13-r2) identifies this edition. `SHA256SUMS` covers the distributed code, paper, notebook, data and reference tables. The V12 model and earlier replication packet belong to a separate edition.

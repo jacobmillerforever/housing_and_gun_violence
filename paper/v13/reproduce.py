@@ -112,9 +112,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--check-only", action="store_true", help="Verify the download without analysis packages")
+    group.add_argument("--switchers-only", action="store_true",
+                       help="Write first conversions for 2011–2025 and the event-study cohorts without estimation")
     group.add_argument("--main-only", action="store_true", help="Run the descriptive and main analyses only")
     group.add_argument("--no-figures", action="store_true", help="Fit every model and omit the PNG files")
     args = parser.parse_args()
     verify()
-    if not args.check_only:
+    if args.switchers_only:
+        import descriptive
+        audit = descriptive.first_year_tables(descriptive.treatment())
+        save(audit)
+        print(audit["first_year_cohorts"].to_string())
+        print("Wrote first_year_groups.csv, first_year_cohorts.csv and switchers.csv to results/.")
+    elif not args.check_only:
         run(main_only=args.main_only, draw=not args.no_figures)
