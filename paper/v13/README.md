@@ -1,8 +1,8 @@
 # Residential Construction on Vacant Land and Shooting Incidents in Chicago
 
-**Jacob Miller · V13 r5 · Chicago, 2010–2025**
+**Jacob Miller · V13 r6 · Chicago, 2010–2025**
 
-[Paper](Paper.pdf) · [Executed notebook](Replication.ipynb) · [Download the complete packet](https://raw.githubusercontent.com/jacobmillerforever/housing_and_gun_violence/paper-2010-2025-v13-r5/paper/v13-replication.zip)
+[Paper](Paper.pdf) · [Executed notebook](Replication.ipynb) · [Download the complete packet](https://raw.githubusercontent.com/jacobmillerforever/housing_and_gun_violence/paper-2010-2025-v13-r6/paper/v13-replication.zip)
 
 The paper estimates **0.136 fewer shooting incidents per treated block group per year**. Across 532 switching block groups and 4,419 treated group-years, the estimate is −0.1364, with a block group clustered standard error of 0.0552 and a 95% confidence interval of −0.2446 to −0.0281. The implied total is 603 fewer shooting incidents.
 
@@ -79,4 +79,4 @@ The state codes are R for housing, V for unused vacant land, C for construction 
 
 The public analysis starts with grouped land-use histories and administrative counts. It reconstructs treatment and estimates from these inputs. It does not retrain the classifier, repeat individual reviews, geocode source records or reconstruct parcel ownership links. The street ranking, validation, tax comparisons and parcel-area bounds start from aggregated counts or areas. The parcel maps in Figures 2–3 and the photographs in Table 7 are available in the PDF. The underlying imagery, precise incident locations, parcel identifiers and individual review records are excluded from this packet.
 
-The [repository tag](https://github.com/jacobmillerforever/housing_and_gun_violence/tree/paper-2010-2025-v13-r5) identifies this edition. `SHA256SUMS` covers the distributed code, paper, notebook, data and reference tables.
+The [repository tag](https://github.com/jacobmillerforever/housing_and_gun_violence/tree/paper-2010-2025-v13-r6) identifies this edition. `SHA256SUMS` covers the distributed code, paper, notebook, data and reference tables.

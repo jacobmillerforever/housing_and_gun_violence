@@ -2,7 +2,7 @@
 
 **Jacob Miller · Department of Economics, University of Illinois Chicago · 2026**
 
-[**Read the paper**](paper/v13/Paper.pdf) · [**Download the replication ZIP**](https://raw.githubusercontent.com/jacobmillerforever/housing_and_gun_violence/paper-2010-2025-v13-r5/paper/v13-replication.zip) · [View the executed notebook](paper/v13/Replication.ipynb)
+[**Read the paper**](paper/v13/Paper.pdf) · [**Download the replication ZIP**](https://raw.githubusercontent.com/jacobmillerforever/housing_and_gun_violence/paper-2010-2025-v13-r6/paper/v13-replication.zip) · [View the executed notebook](paper/v13/Replication.ipynb)
 
 How do shootings change when housing construction begins on previously vacant land? The study follows 488,506 Chicago plots from 2010 through 2025. Across 532 census block groups with a first conversion during follow-up, the estimated change is **−0.136 shooting incidents per block group per year** (95% confidence interval −0.245 to −0.028). That amounts to an estimated 603 fewer incidents over 4,419 treated block-group years.
 
@@ -26,7 +26,7 @@ The [After Infill website](https://afterinfill.com/) offers the paper, map and c
 
 | Edition | Materials |
 | --- | --- |
-| [Current · V13](https://github.com/jacobmillerforever/housing_and_gun_violence/tree/paper-2010-2025-v13-r5) | [Paper](paper/v13/Paper.pdf) · [Analysis and data](paper/v13/) · [Notebook](paper/v13/Replication.ipynb) |
+| [Current · V13](https://github.com/jacobmillerforever/housing_and_gun_violence/tree/paper-2010-2025-v13-r6) | [Paper](paper/v13/Paper.pdf) · [Analysis and data](paper/v13/) · [Notebook](paper/v13/Replication.ipynb) |
 | [Previous · V12](https://github.com/jacobmillerforever/housing_and_gun_violence/tree/paper-2010-2025-v12) | [Earlier paper](paper/replication/Paper.pdf) · [Frozen replication](paper/replication/) · [V12 model](model/README.md) · [Earlier website source](sites/chicago-land/README.md) |
 
 Each edition uses its own treatment histories and sample. The current paper uses reviewed decisions where available and V13 for the remaining annual states. The earlier V12 files remain available for the original study.
