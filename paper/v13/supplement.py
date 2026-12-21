@@ -42,11 +42,10 @@ def locations():
     return by_period, recent
 
 
-# HHS, Standard Values for Regulatory Analysis (2025), table 1. The mortality
-# risk reduction and the project costs are both expressed in 2024 US dollars.
+# HHS, Standard Values for Regulatory Analysis (2025), table 1, in 2024 dollars.
 VSL = 13_600_000
-CPI_U = {2024: 313.689, 2025: 321.943}
 # Chicago redevelopment agreement 340454, section 3.13(a) and Exhibit A.
+# Appendix C uses the stated 2025 amounts for the seven two-flats.
 LOT_VALUES = (15_600, 18_714, 12_485, 12_474, 18_710, 18_819, 10_000)
 SUBSIDY = 2_100_000
 PRICE_PER_LOT = 1
@@ -61,23 +60,26 @@ def valuation(impact):
         raise ValueError("Check the time window or the plot-year denominator")
     if not x["lower95"] <= x["estimate"] <= x["upper95"] < 0:
         raise ValueError("A finite two-sided payback interval requires both bounds below zero")
-    factor = CPI_U[2024] / CPI_U[2025]
-    land = (sum(LOT_VALUES) - len(LOT_VALUES) * PRICE_PER_LOT) * factor
-    grant = SUBSIDY * factor
-    per_plot = (grant + land) / len(LOT_VALUES)
+    land = sum(LOT_VALUES) - len(LOT_VALUES) * PRICE_PER_LOT
+    contribution = SUBSIDY + land
+    per_plot = contribution / len(LOT_VALUES)
+    np.testing.assert_array_equal([land, contribution, round(per_plot)], [106795, 2206795, 315256])
     per_incident = VSL * deaths / incidents
     benefits = np.array([-x["estimate"], -x["upper95"], -x["lower95"]]) * per_incident
     # Reciprocals reverse the interval. Only the shooting estimate varies.
     years = per_plot / benefits[[0, 2, 1]]
     assumptions = pd.Series({
         "Shooting incidents": incidents, "Deaths": deaths,
-        "Deaths per incident": deaths / incidents, "Dollars per prevented incident": per_incident,
-        "Maximum subsidy": grant, "Land net of sale price": land,
-        "City contribution": grant + land, "City contribution per building": per_plot,
+        "Deaths per incident": deaths / incidents,
+        "Value of a statistical life (2024 USD)": VSL,
+        "Benefit per prevented incident (2024 USD)": per_incident,
+        "Maximum subsidy (2025 USD)": SUBSIDY, "Land net of sale price (2025 USD)": land,
+        "City contribution (2025 USD)": contribution,
+        "City contribution per plot (2025 USD)": per_plot,
         "Mean years of follow-up": x["dose"] / impact["plots"]["dose"],
     }, name="Value")
     results = pd.DataFrame([benefits, years], columns=["Estimate", "Lower 95%", "Upper 95%"],
                            index=["Annual benefit per plot (2024 USD)", "Years to cover the investment"])
     np.testing.assert_array_equal(benefits.round(), [120881, 25094, 216668])
-    np.testing.assert_array_equal(years.round(1), [2.5, 1.4, 12.2])
+    np.testing.assert_array_equal(years.round(1), [2.6, 1.5, 12.6])
     return assumptions, results

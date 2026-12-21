@@ -544,15 +544,15 @@ def draw_all(panel, study, extra):
     vacant = base.dropna(subset=["vacancy_quartile"]).rename(columns={"vacancy_quartile":"quartile"})
     vacant = vacant.assign(first_year=years.where(years.lt(9999)))
     cuts = vacant.vacancy_share.quantile([.25,.5,.75]).tolist()
-    value_map(years, city, assess)
     vacancy_map(city, years, vacant, cuts)
+    value_map(years, city, assess)
 
     def endpoints(df):
         return df.reset_index().rename(columns={"lower95":"lower", "upper95":"upper"})
 
-    quartiles(endpoints(extra["quartile_events"].loc["assessed"]), assess)
     vacancy_panel(endpoints(extra["quartile_events"].loc["vacancy"]), vacant, cuts,
                   extra["quartiles"].loc["vacancy"])
+    quartiles(endpoints(extra["quartile_events"].loc["assessed"]), assess)
     counts = {}
     for start, end in [(2014, 2019), (2020, 2024)]:
         high = base.high_burden[years.reindex(base.index).between(start, end)]

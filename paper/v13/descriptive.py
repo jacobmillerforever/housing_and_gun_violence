@@ -89,7 +89,7 @@ def transitions(rows=None):
             audit.at[year, screen] += plots
     audit.insert(0, "Housing to unused vacancy", audit.three_years + audit.vacant_2025_only)
     audit.insert(0, "Unused vacancy to housing", audit.direct + audit.via_construction)
-    return audit.rename_axis("Year")
+    return audit.iloc[:, :2].rename_axis("Year")
 
 
 def treatment(rows=None):
@@ -199,12 +199,21 @@ def validation():
     codes = saved["classes"]
     matrix = pd.DataFrame(saved["matrix"], index=codes, columns=codes).rename_axis(
         index="Reviewed", columns="Predicted")
-    rows = pd.DataFrame({key:saved[key] for key in ["conversions","one_way"]}).T
+    # Compare plot-level detection in the full sample and after excluding plots
+    # used in the earlier image model. A correct date is a separate test below.
+    n = saved["plots"]
+    rows = pd.DataFrame.from_dict({
+        "All held-out plots": dict(plots=n, **saved["conversions"]),
+        "Without prior image model exposure": dict(
+            plots=n - saved["prior_exposure"], **saved["conversions_without_prior_exposure"]),
+    }, orient="index").rename_axis("Validation sample")
     rows["recall"] = rows.correct / rows.human
     rows["precision"] = rows.correct / rows.flagged
     rows["f1"] = 2 * rows.correct / (rows.human + rows.flagged)
-    n = saved["plots"]
+    np.testing.assert_array_equal(rows.plots, [556, 544])
+    np.testing.assert_array_equal((100 * rows.f1).round(1), [93.0, 93.2])
     count = matrix.to_numpy().sum()
+    check(count == 16 * n and np.trace(matrix.to_numpy()) == 8018, "Validation counts changed.")
     observed = saved["conversions"]["human"]
     rates = pd.DataFrame({
         "Annual state": (np.trace(matrix.to_numpy()), count),
@@ -214,7 +223,7 @@ def validation():
         "Housing arrival within one year": (saved["arrivals_within_one"], observed),
     }, index=["correct","total"]).T
     rates["fraction"] = rates.correct / rates.total
-    counts = {**saved["plots_by_split"], "test in study cohort": n,
+    counts = {"test in study cohort": n,
               "prior image model exposure": saved["prior_exposure"],
               "manually reviewed plots": saved["manual_plots"],
               "manually reviewed plot-years": saved["manual_plot_years"]}
@@ -249,10 +258,7 @@ def context(rows, areas, stocks, owners):
           and areas.vacant_plot_years.sum() == stocks["Unused vacant land"].sum(), "Wrong citywide scope.")
     comparison = info["comparison_2023"]
     sqft = comparison["zoned_vacant_sqft"]
-    other = {"2023 study vacancies":stocks.at[2023,"Unused vacant land"],
-             "2023 CMAP vacancies":comparison["cmap_vacant"],
-             "2023 assessor vacancies":comparison["assessor_vacant"],
-             "2023 residential zoning, vacant acres":sqft / 43560,
+    other = {"2023 residential zoning, vacant acres":sqft / 43560,
              "Assessor misses, lower (%)":100 * (1 - comparison["possibly_covered_sqft"] / sqft),
              "Assessor misses, upper (%)":100 * comparison["not_certainly_covered_sqft"] / sqft,
              "2025 study vacancies":stocks.at[2025,"Unused vacant land"],
@@ -277,8 +283,6 @@ def run():
     base = baseline(panel)
     areas = community()
     owners = ownership()
-    unfinished = rows.loc[rows.history.str.contains("VC+$")]
-    screen = unfinished.history.str.startswith("V") | unfinished.history.str.contains("VVVC+$")
     coverage = read("review_counts.csv").set_index("year")
     initial = panel.loc[panel.year.eq(2011), "conversions"].sum()
     check(initial == coverage.at[2011, "first_reviewed"] == 143, "Check the 2011 baseline.")
@@ -288,12 +292,18 @@ def run():
     check(yearly.index.equals(reviews.index) and yearly.first_year_plots.equals(reviews.first_reviewed)
           and reviews.fully_reviewed.between(yearly.first_year_plots, yearly.conversions).all(),
           "First-year or all-conversion review totals differ.")
+    observed = read("panel.csv.gz").query("year >= 2011")
+    city = read("city.csv").query("year >= 2011")
+    incidents = [city.shootings.sum(), observed.shootings.sum(),
+                 observed.loc[observed.group.isin(base.group), "shootings"].sum()]
+    np.testing.assert_array_equal(incidents, [37760, 37699, 36819])
     counts = {
+        "Shooting incidents, 2011–2025":incidents[0],
+        "Assigned to a Chicago block group":incidents[1],
+        "Assigned to an eligible block group":incidents[2],
         "Reviewed first-year plots in 2011":initial,
         "Study plots":rows.plots.sum(), "Study plot-years":rows.plots.sum() * len(YEARS),
-        "Vacancy to housing":flows.iloc[:,0].sum(), "Via construction":flows.via_construction.sum(),
-        "Direct to housing":flows.direct.sum(), "Housing to vacancy":flows.iloc[:,1].sum(),
-        "Unfinished":unfinished.plots.sum(), "Unfinished meeting vacancy screen":unfinished.loc[screen,"plots"].sum(),
+        "Vacancy to housing":flows.iloc[:,0].sum(), "Housing to vacancy":flows.iloc[:,1].sum(),
         "All groups":panel.group.nunique(), "Converted in 2011":panel.loc[panel.cohort == 2011,"group"].nunique(),
         "Eligible groups":len(base), "Switchers":groups.groups.sum(),
         "Switchers at +13":groups.at[2012,"groups"], "Never treated":base.cohort.eq(NEVER).sum(),
@@ -307,6 +317,10 @@ def run():
     check(groups.groups.sum() == 532 and groups.first_year_plots.sum() == 783
           and groups.conversions.sum() == 1893 and groups.treated_group_years.sum() == 4419
           and groups.converted_plot_years.sum() == 13852, "Study totals changed.")
+    check(counts["Vacancy to housing"] == 2435 and counts["Housing to vacancy"] > 0,
+          "Annual transition totals changed.")
+    check(counts["Eligible groups"] == 2105 and counts["Converted in 2011"] == 62,
+          "Baseline restriction changed.")
     check(counts["Fully reviewed eligible conversions"] == 1126, "Review coverage changed.")
     geography = pd.Series({"Median acres":base.acres.median(), "Median census blocks":base.census_blocks.median()},
                           name="value").to_frame()

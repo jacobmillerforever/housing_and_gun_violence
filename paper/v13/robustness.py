@@ -53,7 +53,7 @@ def quartiles(panel, base):
     """Four separate comparisons, a pooled within-rank fit, and a common-control fit."""
     from main import fit_citywide, average_total_effect
     summaries, paths = {}, {}
-    for measure in ("assessed", "vacancy"):
+    for measure in ("vacancy", "assessed"):
         rank = base[measure + "_quartile"].dropna().astype(int).rename("quartile")
         ranked = panel.join(rank, on="group", how="inner", validate="many_to_one")
         samples = {f"Q{q}": rows for q, rows in ranked.groupby("quartile")}
@@ -225,6 +225,9 @@ def coverage():
         "Eligible home records":base.all_homes.sum(),
         "Matched homes":base.matched_homes.sum(),
         "Vacant lots":base.vacant_sites.sum(),
+        "Groups without study plots":base.vacancy_share.isna().sum(),
+        "Groups with no vacant plots":base.vacancy_share.eq(0).sum(),
+        "Groups without matched homes":base.value_per_acre.isna().sum(),
         "Assessed value per acre, 25th percentile":values.loc[.25],
         "Assessed value per acre, median":values.loc[.5],
         "Assessed value per acre, 75th percentile":values.loc[.75],
@@ -233,7 +236,7 @@ def coverage():
         "Higher homicide burden, share of 2010 shootings (%)":
             100*shots.loc[base.index[base.high_burden]].sum()/shots.loc[base.index].sum(),
     }, name="value")
-    np.testing.assert_array_equal(table.iloc[:3], [556383, 552185, 30616])
+    np.testing.assert_array_equal(table.iloc[:6], [556383, 552185, 30616, 9, 863, 26])
     return table.to_frame()
 
 

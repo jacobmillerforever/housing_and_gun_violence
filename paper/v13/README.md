@@ -1,10 +1,12 @@
 # Residential Construction on Vacant Land and Shooting Incidents in Chicago
 
-**Jacob Miller · V13 edition · Chicago, 2010–2025**
+**Jacob Miller · V13 r5 · Chicago, 2010–2025**
 
-[Paper](Paper.pdf) · [Executed notebook](Replication.ipynb) · [Download the complete packet](https://raw.githubusercontent.com/jacobmillerforever/housing_and_gun_violence/paper-2010-2025-v13-r4/paper/v13-replication.zip)
+[Paper](Paper.pdf) · [Executed notebook](Replication.ipynb) · [Download the complete packet](https://raw.githubusercontent.com/jacobmillerforever/housing_and_gun_violence/paper-2010-2025-v13-r5/paper/v13-replication.zip)
 
 The paper estimates **0.136 fewer shooting incidents per treated block group per year**. Across 532 switching block groups and 4,419 treated group-years, the estimate is −0.1364, with a block group clustered standard error of 0.0552 and a 95% confidence interval of −0.2446 to −0.0281. The implied total is 603 fewer shooting incidents.
+
+The replication uses the reviewed plot histories behind the paper and all its appendices. Appendix A compares the original predictions with manual classifications. The F1 score for detecting a conversion is 93.0% across 556 plots and 93.2% after omitting the 12 plots used to train the earlier image model. Exact start years match for 214 of the 248 reviewed conversions. See `classification.csv` for detection and `accuracy.csv` for timing.
 
 ## Run the replication
 
@@ -34,8 +36,8 @@ For an interactive run, install `python -m pip install -r notebook-requirements.
 | Tables 3–5 and Figure 4 | `transitions.csv`, `pretreatment.csv`, `sample.csv`, `switchers.csv`, `geography.csv` |
 | Main effect, Figures 5–6 and Table 9 | `effects.csv`, `impact.csv`, `event.csv`, `cohort_event.csv` |
 | Figures 7–8 and Table 6 | `locations.csv`, `recent_sales.csv`, `homicide.csv` |
-| Table 8 and Figure 9 | `annual.csv`, `eligibility.csv`, `review.csv`, `confusion.csv`, `accuracy.csv`, `classification.csv` |
-| Figures 10–13 and Tables 10–11 | `quartiles.csv`, `quartile_events.csv`, `coverage.csv` |
+| Appendix A, Table 8 and Figure 9 | `annual.csv`, `eligibility.csv`, `review.csv`, `confusion.csv`, `accuracy.csv`, `classification.csv` |
+| Vacancy and assessed value, Figures 10–13 and Tables 10–11 | `quartiles.csv`, `quartile_events.csv`, `coverage.csv` |
 | Figures 14–16 | `spillovers.csv`, `outcomes.csv`, `outcome_events.csv` |
 | Appendix C | `assumptions.csv`, `valuation.csv` |
 
@@ -51,6 +53,10 @@ The study records 2,435 conversions. The 62 block groups with first construction
 
 [supplement.py](supplement.py) computes the public-sale comparisons and the mortality-benefit calculation. [figures.py](figures.py) draws the analytical figures. [reproduce.py](reproduce.py) compares the newly fitted results to saved benchmarks under `reference/`, including the 21 citywide event estimates, 105 cohort-by-horizon estimates and 339 rows for the subgroup, spatial and alternative outcome analyses. These files are used only to check results.
 
+The vacancy and assessed-value analyses use the 2010 distribution of each measure across eligible block groups. The nine groups without study plots have no vacancy share. All 863 groups with zero initial vacancy stay in the first quartile. The assessed-value sample excludes 26 groups without a matched home. Both samples retain all 532 switchers.
+
+Appendix C compares the annual mortality benefit of \$120,881 per plot in 2024 dollars with the City’s maximum contribution of \$315,256 per plot under the 2025 North Lawndale agreement. Using the stated 2025 amounts for construction and land, the estimated time to cover the investment is approximately 2.6 years (1.5–12.6 years using the bounds on the shooting estimate).
+
 ## Data guide
 
 CSV files ending in `.gz` are gzip-compressed. Read `group` as a 12-character census block group GEOID. Observation years are calendar years. Missing values indicate unavailable measurements or denominators. A zero in the annual panel is a count of zero.
@@ -62,7 +68,7 @@ CSV files ending in `.gz` are gzip-compressed. Read `group` as a 12-character ce
 | `panel.csv.gz`, `city.csv` | Annual construction starts and shooting incidents in 2,167 groups, plus citywide shootings and deaths. The city totals include incidents without a study group. |
 | `baseline.csv.gz`, `community.csv` | Group-level population, age sums, demographic counts, income, land, permits and distance to downtown. Community-area totals include resident-years, victims and vacant plot-years. |
 | `ownership.csv`, `setting.json` | 2025 ownership and tax status, sample screens, Wilcox totals, street rankings, and aggregate land-area comparisons. |
-| `validation.json` | Tabulated review and validation counts for the accuracy calculations. |
+| `validation.json` | Tabulated counts of manual reviews, annual classification errors, conversion timing, and conversion detection with and without the 12 plots used by the earlier image model. |
 | `robustness.csv.gz`, `sales.csv` | Historical homicide burden, assessed values, areas in square feet, baseline plot and vacancy counts, and group indicators for City and Land Bank sales linked to first conversions. |
 | `neighbors.csv.gz`, `block_group_maps.csv.gz`, `community_areas.csv.gz` | Undirected group adjacency pairs and polygon boundaries in well-known text. |
 | `shotspotter.csv.gz`, `proactive.csv.gz` | Annual counts for covered groups and years in the 2018–2023 alert and 2022–2025 call analyses. |
@@ -73,4 +79,4 @@ The state codes are R for housing, V for unused vacant land, C for construction 
 
 The public analysis starts with grouped land-use histories and administrative counts. It reconstructs treatment and estimates from these inputs. It does not retrain the classifier, repeat individual reviews, geocode source records or reconstruct parcel ownership links. The street ranking, validation, tax comparisons and parcel-area bounds start from aggregated counts or areas. The parcel maps in Figures 2–3 and the photographs in Table 7 are available in the PDF. The underlying imagery, precise incident locations, parcel identifiers and individual review records are excluded from this packet.
 
-The [repository tag](https://github.com/jacobmillerforever/housing_and_gun_violence/tree/paper-2010-2025-v13-r4) identifies this edition. `SHA256SUMS` covers the distributed code, paper, notebook, data and reference tables.
+The [repository tag](https://github.com/jacobmillerforever/housing_and_gun_violence/tree/paper-2010-2025-v13-r5) identifies this edition. `SHA256SUMS` covers the distributed code, paper, notebook, data and reference tables.

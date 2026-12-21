@@ -101,17 +101,12 @@
     "flagged": 268,
     "correct": 240
   },
-  "one_way": {
-    "human": 231,
-    "flagged": 246,
-    "correct": 223
-  },
   "prior_exposure": 12,
-  "plots_by_split": {
-    "train": 1062,
-    "validation": 143,
-    "test": 584
-  },
   "manual_plots": 2795,
-  "manual_plot_years": 44606
+  "manual_plot_years": 44606,
+  "conversions_without_prior_exposure": {
+    "human": 242,
+    "flagged": 260,
+    "correct": 234
+  }
 }
