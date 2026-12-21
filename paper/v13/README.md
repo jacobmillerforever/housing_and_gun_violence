@@ -1,16 +1,18 @@
 # Residential Construction on Vacant Land and Shooting Incidents in Chicago
 
-**Jacob Miller · V13 r7 · Chicago, 2010–2025**
+**Jacob Miller · V13 r8 · Chicago, 2010–2025**
 
-[Paper](Paper.pdf) · [Executed notebook](Replication.ipynb) · [Download the complete packet](https://raw.githubusercontent.com/jacobmillerforever/housing_and_gun_violence/paper-2010-2025-v13-r7/paper/v13-replication.zip)
+[Paper](Paper.pdf) · [Code and results](Replication.ipynb) · [Download the complete packet](https://raw.githubusercontent.com/jacobmillerforever/housing_and_gun_violence/paper-2010-2025-v13-r8/paper/v13-replication.zip)
 
 The paper estimates **0.136 fewer shooting incidents per treated block group per year**. Across 532 switching block groups and 4,419 treated group-years, the estimate is −0.1364, with a block group clustered standard error of 0.0552 and a 95% confidence interval of −0.2446 to −0.0281. The implied total is 603 fewer shooting incidents.
 
 The replication uses the reviewed plot histories behind the paper and all its appendices. Appendix A compares the original predictions with manual classifications. The F1 score for detecting a conversion is 93.0% across 556 plots and 93.2% after omitting the 12 plots used to train the earlier image model. Exact start years match for 214 of the 248 reviewed conversions. See `classification.csv` for detection and `accuracy.csv` for timing.
 
-## Run the replication
+## Read or run the notebook
 
-Extract the ZIP and open a terminal in the folder containing `Paper.pdf`. Use Python 3.12. The first command verifies the distributed files without installing anything. Run it before saving edits to the notebook.
+[Replication.ipynb](Replication.ipynb) contains the Python analysis and its saved results. Run the first five code cells for the main estimate. The fifth calls the authors’ `DidMultiplegtDyn` estimator directly. The next two cells work through the 2016 cohort and check the estimate using all 105 cohort and follow-up year comparisons. The eight tables under `reference/` are opened only after estimation.
+
+To recalculate the results, extract the ZIP and open a terminal in the folder containing `Replication.ipynb`. Use Python 3.12. The first command verifies the complete distribution. Run it before saving any edits.
 
 ```sh
 python reproduce.py --check-only
@@ -20,13 +22,22 @@ python -m venv .venv
 Activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS or Linux. Then run
 
 ```sh
+python -m pip install -r notebook-requirements.txt
+python -m jupyter lab Replication.ipynb
+```
+
+Restart the kernel and run all cells in order. Once the dependencies are installed, the notebook needs only `data/` and `reference/` beside it. It runs offline and contains its own analysis and plotting code. A full run writes 31 CSV tables to `results/` and 14 PNGs to `results/figures/`.
+
+## Run from the command line
+
+The scripts provide a second way to reproduce the same results. With the environment active, run
+
+```sh
 python -m pip install -r requirements.txt
 python reproduce.py
 ```
 
-The full run writes 31 CSV tables to `results/` and 14 PNGs to `results/figures/`. To reproduce only the sample, citywide estimates, cohort decomposition and valuation, run `python reproduce.py --main-only`. To run all models without rendering figures, use `--no-figures`.
-
-For an interactive run, install `python -m pip install -r notebook-requirements.txt` and open `python -m jupyter lab Replication.ipynb`. The notebook already includes results. Run the cells in order to recalculate them. The analysis runs offline after installation and requires no cloud account.
+For only the sample, citywide estimates, cohort decomposition and valuation, use `python reproduce.py --main-only`. To run all models without drawing figures, use `python reproduce.py --no-figures`.
 
 ## Find a result
 
@@ -79,4 +90,4 @@ The state codes are R for housing, V for unused vacant land, C for construction 
 
 The public analysis starts with grouped land-use histories and administrative counts. It reconstructs treatment and estimates from these inputs. It does not retrain the classifier, repeat individual reviews, geocode source records or reconstruct parcel ownership links. The street ranking, validation, tax comparisons and parcel-area bounds start from aggregated counts or areas. The parcel maps in Figures 2–3 and the photographs in Table 7 are available in the PDF. The underlying imagery, precise incident locations, parcel identifiers and individual review records are excluded from this packet.
 
-The [repository tag](https://github.com/jacobmillerforever/housing_and_gun_violence/tree/paper-2010-2025-v13-r7) identifies this edition. `SHA256SUMS` covers the distributed code, paper, notebook, data and reference tables.
+The [repository tag](https://github.com/jacobmillerforever/housing_and_gun_violence/tree/paper-2010-2025-v13-r8) identifies this edition. `SHA256SUMS` covers the distributed code, paper, notebook, data and reference tables.
