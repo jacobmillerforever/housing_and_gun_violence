@@ -2,7 +2,7 @@
 
 ## Current paper · V13
 
-[Paper](v13/Paper.pdf) · [Replication guide](v13/README.md) · [Executed notebook](v13/Replication.ipynb) · [Replication ZIP](https://raw.githubusercontent.com/jacobmillerforever/housing_and_gun_violence/paper-2010-2025-v13-r3/paper/v13-replication.zip)
+[Paper](v13/Paper.pdf) · [Replication guide](v13/README.md) · [Executed notebook](v13/Replication.ipynb) · [Replication ZIP](https://raw.githubusercontent.com/jacobmillerforever/housing_and_gun_violence/paper-2010-2025-v13-r4/paper/v13-replication.zip)
 
 The current study follows 532 switching block groups and estimates 0.136 fewer shooting incidents per treated group per year. The V13 folder contains the complete public packet. To verify it from the repository root, run `python paper/v13/reproduce.py --check-only`. To build its ZIP, run `python scripts/package_release.py paper`.
 
